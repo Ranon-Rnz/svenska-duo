@@ -1,0 +1,12 @@
+{
+  "appId": "com.personal.svenskaduo",
+  "appName": "SvenskaDuo",
+  "webDir": "dist",
+  "plugins": {
+    "StatusBar": {
+      "overlaysWebView": false,
+      "style": "DARK",
+      "backgroundColor": "#131F24"
+    }
+  }
+}
