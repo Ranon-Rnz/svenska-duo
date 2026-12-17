@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#131F24" />
+    <title>SvenskaDuo</title>
+    <script>
+      (() => {
+        try {
+          const raw = localStorage.getItem('svenskaduo-prefs')
+          let theme = 'dark'
+          if (raw) {
+            const parsed = JSON.parse(raw)
+            if (parsed && parsed.state && (parsed.state.theme === 'light' || parsed.state.theme === 'dark')) {
+              theme = parsed.state.theme
+            }
+          }
+          const root = document.documentElement
+          root.classList.toggle('dark', theme === 'dark')
+          const metaScheme = document.querySelector('meta[name="color-scheme"]')
+          if (metaScheme) metaScheme.setAttribute('content', theme)
+          const metaTheme = document.querySelector('meta[name="theme-color"]')
+          if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#131F24' : '#FFFFFF')
+        } catch {
+          document.documentElement.classList.add('dark')
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
