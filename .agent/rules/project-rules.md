@@ -20,6 +20,14 @@
 - `src/ui/` — Shared Duolingo-inspired design system (`DuoButton`, `DuoCard`, `ProgressBar`, `MasteryBar`, `TopBar`, `BottomNav`, `MobileShell`).
 - `src/i18n/` — Localization config (`i18next`) and translation JSON files.
 
+## FSRS-7, Audio & Dexie Invariants
+- **`ts-fsrs@6.0.1` (`FSRS-7`) State:** Initialize `DefaultScheduler({ version: 'FSRS-7', enableFuzz: true })` via an async singleton and always persist `stabilityFast`, `learningStep`, `weakScore`, and real `elapsedDays` on `fsrsCards`.
+- **Dexie Transaction Safety:** Resolve `await getFsrsScheduler()` *before* opening `db.transaction('rw', ...)` so IndexedDB transactions never auto-commit (`TransactionInactiveError`).
+- **Backward-Compatible Migrations & Seeding:** Increment `db.version(...)` with `.upgrade()` backfills; keep `seedCurriculumIfNeeded()` idempotent without overwriting user progress (migrate obsolete node IDs and recompute `streakDays` from `reviewLogs` on new days).
+- **Offline Audio Paths & Slow Mode:** Resolve bundled MP3s via `${import.meta.env.BASE_URL}audio/sv/<file>` (Vite + Capacitor compatible) and set `preservesPitch = true` (`webkitPreservesPitch = true`) for `0.72x` slow playback.
+- **Rapid-Tap Audio Safety:** Guard `catch`/cleanup logic with `this.activeAudio === audio` so an aborted older clip's `AbortError` never kills a newer clip.
+- **i18n Hygiene:** Keep all user-facing copy and pluralized keys (`_one`/`_other`) in `src/i18n/en.json`—never hardcode UI strings in React components.
+
 ## Verification Gate
-- Never declare a task complete until both `npx tsc --noEmit` and `npm run build` pass with `0` errors.
-- For UI changes, verify the running app at `390x844` in Chrome DevTools (Dark & Light mode) with zero console errors and zero horizontal overflow.
+- Never declare a task complete until `npx tsc --noEmit`, `npm run build`, and `node --test tests/fsrsEngine.test.ts` pass with `0` errors.
+- For UI changes, verify the running app at `390x844` (Dark & Light mode) with zero console errors and zero horizontal overflow via Chrome DevTools MCP or the Playwright fallback (`python tests/verify_mobile.py`, `python tests/test_runtime_integration.py`, using `taskkill /F /T` for Windows child-process cleanup).
