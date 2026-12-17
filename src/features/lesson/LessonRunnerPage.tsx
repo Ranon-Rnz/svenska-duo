@@ -34,8 +34,10 @@ import {
   recordExerciseResult,
 } from '../../core/fsrs'
 import {
+  triggerLessonCompleteHaptic,
   triggerLightHaptic,
-  triggerMediumHaptic,
+  triggerSelectionHaptic,
+  triggerWrongHaptic,
 } from '../../core/haptics/hapticsService'
 import type { LessonNodeSpec, Lexeme } from '../../core/types/domain'
 import { db } from '../../data/db'
@@ -43,6 +45,7 @@ import { seedCurriculumIfNeeded } from '../../data/seed/seedData'
 import { useAppStore } from '../../data/stores/useAppStore'
 import { DuoButton } from '../../ui/components/DuoButton'
 import { DuoCard } from '../../ui/components/DuoCard'
+import { useBackButtonHandler } from '../../ui/hooks/useAndroidBackButton'
 import { cn } from '../../ui/utils/cn'
 import { IntroExerciseCard } from './components/IntroExerciseCard'
 import { ListeningExercise } from './components/ListeningExercise'
@@ -103,6 +106,26 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
   const [exitConfirmOpen, setExitConfirmOpen] = useState(false)
   const exitDialogRef = useRef<HTMLDialogElement>(null)
   const pressedOutsideRef = useRef(false)
+
+  useBackButtonHandler(() => {
+    if (exitConfirmOpen) {
+      setExitConfirmOpen(false)
+      return true
+    }
+    const hasProgress =
+      queueState.phase === 'mistakes_intro' ||
+      queueState.phase === 'mistakes_retry' ||
+      queueState.mainIndex > 0 ||
+      mainGradedCount > 0
+    if (queueState.phase === 'complete' || loadError || !hasProgress) {
+      audioService.stop()
+      navigate(backRoute)
+      return true
+    }
+    audioService.stop()
+    setExitConfirmOpen(true)
+    return true
+  }, true)
 
   // Anti-double-penalty refs for Match Pairs & completion persistence
   const penalizedMatchLexemesRef = useRef<Set<string>>(new Set())
@@ -260,7 +283,7 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
     setEarnedXp(totalXp)
 
     sfxService.playLessonCompleteFanfare()
-    if (hapticsEnabled) void triggerLightHaptic()
+    if (hapticsEnabled) void triggerLessonCompleteHaptic()
 
     setSavingCompletion(true)
     void completeLessonSession({
@@ -343,7 +366,7 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
     if (!currentItem || currentItem.kind !== 'intro' || submitting) return
     audioService.stop()
     sfxService.playTapClick()
-    if (hapticsEnabled) void triggerLightHaptic()
+    if (hapticsEnabled) void triggerSelectionHaptic()
     const { nextState } = recordQueueOutcome(queueState, currentItem, true)
     setQueueState(nextState)
   }, [currentItem, hapticsEnabled, queueState, submitting])
@@ -395,7 +418,12 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
       const graded = gradeTypedAnswer(typedValue, currentItem.acceptedAnswers)
       isCorrect = graded.correct
       correctAnswerDisplay = currentItem.primaryAnswer
-      if (graded.usedAccentFallback && graded.accentTip) {
+      if (graded.matchQuality === 'typo' && graded.typoTip) {
+        accentTip = t('lesson.typoTip', { answer: graded.typoTip })
+      } else if (
+        (graded.matchQuality === 'accent_tip' || graded.usedAccentFallback) &&
+        graded.accentTip
+      ) {
         accentTip = t('lesson.accentTip', { answer: graded.accentTip })
       }
       literalNote = currentItem.literalNote
@@ -427,7 +455,7 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
       } else {
         setStreakInLesson(0)
         sfxService.playWrongThud()
-        if (hapticsEnabled) void triggerMediumHaptic()
+        if (hapticsEnabled) void triggerWrongHaptic()
       }
 
       setFeedback({
@@ -703,10 +731,16 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
                 )}
 
                 {streakInLesson >= 2 && (
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-duo-gold/20 px-2 py-0.5 text-[11px] font-extrabold text-duo-gold">
+                  <motion.span
+                    key={streakInLesson}
+                    initial={{ scale: 0.78, opacity: 0.6 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ type: 'spring', stiffness: 420, damping: 20 }}
+                    className="inline-flex shrink-0 items-center gap-1 rounded-full bg-duo-gold/20 px-2 py-0.5 text-[11px] font-extrabold text-duo-gold"
+                  >
                     <Flame className="h-3 w-3 fill-current" aria-hidden="true" />
                     {t('lesson.comboBadge', { count: streakInLesson })}
-                  </span>
+                  </motion.span>
                 )}
               </div>
             </div>
@@ -790,70 +824,77 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
           (queueState.phase === 'main' || queueState.phase === 'mistakes_retry') &&
           currentItem && (
             <>
-              <main className="flex-1 pb-36">
-                {currentItem.kind === 'intro' && (
-                  <IntroExerciseCard exercise={currentItem} />
-                )}
+              <main className="flex-1 overflow-x-hidden pb-36">
+                <motion.div
+                  key={`${queueState.phase}-${currentItem.id}`}
+                  initial={{ opacity: 0, x: 18 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.16, ease: 'easeOut' }}
+                >
+                  {currentItem.kind === 'intro' && (
+                    <IntroExerciseCard exercise={currentItem} />
+                  )}
 
-                {currentItem.kind === 'multiple_choice' && (
-                  <MultipleChoiceExercise
-                    exercise={currentItem}
-                    selectedOptionId={selectedOptionId}
-                    locked={feedback !== null}
-                    isCorrectResult={feedback ? feedback.correct : null}
-                    onSelect={setSelectedOptionId}
-                  />
-                )}
+                  {currentItem.kind === 'multiple_choice' && (
+                    <MultipleChoiceExercise
+                      exercise={currentItem}
+                      selectedOptionId={selectedOptionId}
+                      locked={feedback !== null}
+                      isCorrectResult={feedback ? feedback.correct : null}
+                      onSelect={setSelectedOptionId}
+                    />
+                  )}
 
-                {currentItem.kind === 'tile_assembly' && (
-                  <TileAssemblyExercise
-                    exercise={currentItem}
-                    selectedTokenIds={selectedTokenIds}
-                    locked={feedback !== null}
-                    isCorrectResult={feedback ? feedback.correct : null}
-                    onToggleToken={toggleToken}
-                    onClearTokens={() => setSelectedTokenIds([])}
-                  />
-                )}
+                  {currentItem.kind === 'tile_assembly' && (
+                    <TileAssemblyExercise
+                      exercise={currentItem}
+                      selectedTokenIds={selectedTokenIds}
+                      locked={feedback !== null}
+                      isCorrectResult={feedback ? feedback.correct : null}
+                      onToggleToken={toggleToken}
+                      onClearTokens={() => setSelectedTokenIds([])}
+                    />
+                  )}
 
-                {currentItem.kind === 'listening' && (
-                  <ListeningExercise
-                    exercise={currentItem}
-                    selectedOptionId={selectedOptionId}
-                    selectedTokenIds={selectedTokenIds}
-                    locked={feedback !== null}
-                    isCorrectResult={feedback ? feedback.correct : null}
-                    onSelectOption={setSelectedOptionId}
-                    onToggleToken={toggleToken}
-                    onClearTokens={() => setSelectedTokenIds([])}
-                  />
-                )}
+                  {currentItem.kind === 'listening' && (
+                    <ListeningExercise
+                      exercise={currentItem}
+                      selectedOptionId={selectedOptionId}
+                      selectedTokenIds={selectedTokenIds}
+                      locked={feedback !== null}
+                      isCorrectResult={feedback ? feedback.correct : null}
+                      onSelectOption={setSelectedOptionId}
+                      onToggleToken={toggleToken}
+                      onClearTokens={() => setSelectedTokenIds([])}
+                    />
+                  )}
 
-                {currentItem.kind === 'match_pairs' && (
-                  <MatchPairsExercise
-                    exercise={currentItem}
-                    locked={feedback !== null}
-                    onPairMistake={handleMatchPairMistake}
-                    onAllMatched={() => void handleMatchAllMatched()}
-                  />
-                )}
+                  {currentItem.kind === 'match_pairs' && (
+                    <MatchPairsExercise
+                      exercise={currentItem}
+                      locked={feedback !== null}
+                      onPairMistake={handleMatchPairMistake}
+                      onAllMatched={() => void handleMatchAllMatched()}
+                    />
+                  )}
 
-                {currentItem.kind === 'type_answer' && (
-                  <TypeAnswerExercise
-                    exercise={currentItem}
-                    value={typedValue}
-                    locked={feedback !== null}
-                    isCorrectResult={feedback ? feedback.correct : null}
-                    onChange={setTypedValue}
-                    onSubmitOrContinue={() => {
-                      if (feedback) {
-                        handleContinue()
-                      } else if (typedValue.trim().length > 0 && !submitting) {
-                        void handleCheck()
-                      }
-                    }}
-                  />
-                )}
+                  {currentItem.kind === 'type_answer' && (
+                    <TypeAnswerExercise
+                      exercise={currentItem}
+                      value={typedValue}
+                      locked={feedback !== null}
+                      isCorrectResult={feedback ? feedback.correct : null}
+                      onChange={setTypedValue}
+                      onSubmitOrContinue={() => {
+                        if (feedback) {
+                          handleContinue()
+                        } else if (typedValue.trim().length > 0 && !submitting) {
+                          void handleCheck()
+                        }
+                      }}
+                    />
+                  )}
+                </motion.div>
               </main>
 
               {/* Sticky Bottom Tactile Action / Feedback Drawer */}
@@ -999,7 +1040,35 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
             style={{ paddingBottom: 'max(20px, var(--safe-bottom))' }}
           >
             <div className="space-y-5">
-              <div className="text-center">
+              <div className="relative text-center">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-6 flex justify-center"
+                >
+                  {[
+                    { tx: '-56px', ty: '-54px', rot: '-120deg', bg: 'bg-duo-gold' },
+                    { tx: '-28px', ty: '-68px', rot: '90deg', bg: 'bg-duo-green' },
+                    { tx: '28px', ty: '-68px', rot: '-90deg', bg: 'bg-duo-blue' },
+                    { tx: '56px', ty: '-54px', rot: '140deg', bg: 'bg-duo-purple' },
+                    { tx: '-42px', ty: '-22px', rot: '70deg', bg: 'bg-duo-blue' },
+                    { tx: '42px', ty: '-22px', rot: '-70deg', bg: 'bg-duo-gold' },
+                  ].map((dot, idx) => (
+                    <span
+                      key={idx}
+                      style={
+                        {
+                          '--tx': dot.tx,
+                          '--ty': dot.ty,
+                          '--rot': dot.rot,
+                        } as React.CSSProperties
+                      }
+                      className={cn(
+                        'animate-duo-confetti absolute h-2.5 w-2.5 rounded-sm',
+                        dot.bg,
+                      )}
+                    />
+                  ))}
+                </div>
                 <motion.div
                   initial={{ scale: 0.75, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}

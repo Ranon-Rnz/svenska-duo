@@ -1,10 +1,11 @@
 import { Volume2 } from 'lucide-react'
+import { motion } from 'framer-motion'
 import { useEffect, useId, useLayoutEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { audioService } from '../../../core/audio/audioService'
 import { sfxService } from '../../../core/audio/sfxService'
 import type { TypeAnswerExercise as TypeAnswerModel } from '../../../core/exercises/exerciseEngine'
-import { triggerLightHaptic } from '../../../core/haptics/hapticsService'
+import { triggerSelectionHaptic } from '../../../core/haptics/hapticsService'
 import { useAppStore } from '../../../data/stores/useAppStore'
 import { DuoCard } from '../../../ui/components/DuoCard'
 import { cn } from '../../../ui/utils/cn'
@@ -56,7 +57,7 @@ export function TypeAnswerExercise({
 
   const insertSwedishChar = (char: string) => {
     if (locked) return
-    if (hapticsEnabled) void triggerLightHaptic()
+    if (hapticsEnabled) void triggerSelectionHaptic()
     sfxService.playTapClick()
 
     const input = inputRef.current
@@ -105,7 +106,7 @@ export function TypeAnswerExercise({
             <button
               type="button"
               onClick={() => {
-                if (hapticsEnabled) void triggerLightHaptic()
+                if (hapticsEnabled) void triggerSelectionHaptic()
                 if (exercise.audioTextSv) {
                   void audioService.playWord(exercise.audioTextSv, exercise.audioFile, {
                     speed: 'normal',
@@ -150,7 +151,15 @@ export function TypeAnswerExercise({
           ))}
         </div>
 
-        <div className="space-y-1.5">
+        <motion.div
+          animate={
+            locked && isCorrectResult === false
+              ? { x: [0, -6, 6, -4, 4, 0] }
+              : { x: 0 }
+          }
+          transition={{ duration: 0.32 }}
+          className="space-y-1.5"
+        >
           <label
             htmlFor={inputId}
             className="block text-xs font-extrabold tracking-wide text-[#777777] uppercase dark:text-[#AFAFAF]"
@@ -183,7 +192,7 @@ export function TypeAnswerExercise({
                   : 'border-border-light bg-card-light text-[#3C3C3C] focus:border-duo-blue dark:border-border-dark dark:bg-card-dark dark:text-white dark:focus:border-duo-blue',
             )}
           />
-        </div>
+        </motion.div>
       </form>
     </div>
   )

@@ -8,6 +8,7 @@ import type { LessonNode, Lexeme } from '../../core/types/domain'
 import { useAppStore } from '../../data/stores/useAppStore'
 import { DuoButton } from '../../ui/components/DuoButton'
 import { DuoCard } from '../../ui/components/DuoCard'
+import { useBackButtonHandler } from '../../ui/hooks/useAndroidBackButton'
 import { cn } from '../../ui/utils/cn'
 
 export interface LessonPreviewModalProps {
@@ -27,6 +28,12 @@ export function LessonPreviewModal({
   const dialogRef = useRef<HTMLDialogElement>(null)
   const pressedOutsideRef = useRef(false)
   const [playingId, setPlayingId] = useState<string | null>(null)
+
+  useBackButtonHandler(() => {
+    audioService.stop()
+    onClose()
+    return true
+  }, Boolean(node))
 
   useEffect(() => {
     const dialog = dialogRef.current

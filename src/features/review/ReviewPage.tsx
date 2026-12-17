@@ -1,9 +1,17 @@
-import { Brain, Dumbbell, Layers, Sparkles } from 'lucide-react'
+import { Brain, Dumbbell, Ear, Layers, Sparkles } from 'lucide-react'
+import { useLiveQuery } from 'dexie-react-hooks'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { isCardDue } from '../../core/fsrs'
+import { summarizeMinimalPairStats } from '../../core/minimalPairs/minimalPairsEngine'
+import {
+  MINIMAL_PAIR_STATS_META_KEY,
+  parseMinimalPairStats,
+} from '../../core/minimalPairs/minimalPairsService'
 import type { FSRSCardRecord } from '../../core/types/domain'
+import { db } from '../../data/db'
+import { STARTER_MINIMAL_PAIRS } from '../../data/seed/seedData'
 import { DuoButton } from '../../ui/components/DuoButton'
 import { DuoCard } from '../../ui/components/DuoCard'
 
@@ -22,6 +30,21 @@ const RATING_PILLS = [
 export function ReviewPage({ cards, totalLexemesCount }: ReviewPageProps) {
   const { t } = useTranslation()
   const navigate = useNavigate()
+
+  const minimalPairsCount = useLiveQuery(
+    () => db.minimalPairs.count(),
+    [],
+    STARTER_MINIMAL_PAIRS.length,
+  )
+  const minimalPairMeta = useLiveQuery(
+    () => db.metadata.get(MINIMAL_PAIR_STATS_META_KEY),
+    [],
+    undefined,
+  )
+  const minimalPairSummary = useMemo(
+    () => summarizeMinimalPairStats(parseMinimalPairStats(minimalPairMeta?.value)),
+    [minimalPairMeta?.value],
+  )
 
   const stats = useMemo(() => {
     const now = new Date()
@@ -127,6 +150,46 @@ export function ReviewPage({ cards, totalLexemesCount }: ReviewPageProps) {
             </p>
           </div>
         </div>
+      </DuoCard>
+
+      {/* Minimal Pairs Ear Trainer Card */}
+      <DuoCard
+        elevated
+        className="space-y-3 border-duo-purple/50 bg-duo-purple/10 dark:border-duo-purple/40 dark:bg-duo-purple/10"
+      >
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h2 className="text-base font-extrabold text-[#3C3C3C] dark:text-white">
+              {t('review.minimalPairsCard.title')}
+            </h2>
+            <p className="mt-0.5 text-xs font-bold text-duo-purple">
+              {minimalPairSummary.accuracyPercent !== null
+                ? t('review.minimalPairsCard.statsTrained', {
+                    total: minimalPairsCount,
+                    accuracy: minimalPairSummary.accuracyPercent,
+                  })
+                : t('review.minimalPairsCard.statsNew', {
+                    total: minimalPairsCount,
+                  })}
+            </p>
+          </div>
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-duo-purple/25 text-duo-purple">
+            <Ear className="h-6 w-6" aria-hidden="true" />
+          </div>
+        </div>
+
+        <DuoButton
+          variant="purple"
+          size="lg"
+          fullWidth
+          onClick={() => navigate('/review/minimal-pairs')}
+        >
+          <Ear className="h-5 w-5" aria-hidden="true" />
+          <span>{t('review.minimalPairsCard.cta')}</span>
+        </DuoButton>
+        <p className="text-center text-xs font-semibold text-[#777777] dark:text-[#AFAFAF]">
+          {t('review.minimalPairsCard.hint')}
+        </p>
       </DuoCard>
 
       {/* 4-Button FSRS Scale Preview */}

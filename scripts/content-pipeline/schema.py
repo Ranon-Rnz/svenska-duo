@@ -9,7 +9,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
-CefrLevel = Literal["A1", "A2", "B1"]
+CefrLevel = Literal["A0", "A1", "A2", "B1"]
 WordGender = Literal["en", "ett"]
 PartOfSpeech = Literal[
     "noun",

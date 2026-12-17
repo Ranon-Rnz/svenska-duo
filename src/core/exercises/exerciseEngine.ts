@@ -134,11 +134,16 @@ export interface GenerateLessonSessionInput {
   targetCount?: number
 }
 
+export type TypedAnswerMatchQuality = 'exact' | 'accent_tip' | 'typo' | 'wrong'
+
 export interface TypedAnswerGradeResult {
   correct: boolean
   usedAccentFallback: boolean
   matchedAnswer: string
   accentTip?: string
+  usedTypoFallback?: boolean
+  typoTip?: string
+  matchQuality?: TypedAnswerMatchQuality
 }
 
 // ---------------------------------------------------------------------------
@@ -257,6 +262,42 @@ export function buildAcceptedAnswers(lexeme: Lexeme): string[] {
   return [...answers]
 }
 
+export function damerauLevenshtein(a: string, b: string): number {
+  const m = a.length
+  const n = b.length
+  if (m === 0) return n
+  if (n === 0) return m
+
+  const dp: number[][] = Array.from({ length: m + 1 }, () =>
+    new Array<number>(n + 1).fill(0),
+  )
+
+  for (let i = 0; i <= m; i += 1) dp[i][0] = i
+  for (let j = 0; j <= n; j += 1) dp[0][j] = j
+
+  for (let i = 1; i <= m; i += 1) {
+    for (let j = 1; j <= n; j += 1) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1
+      let best = Math.min(
+        dp[i - 1][j] + 1,
+        dp[i][j - 1] + 1,
+        dp[i - 1][j - 1] + cost,
+      )
+      if (
+        i > 1 &&
+        j > 1 &&
+        a[i - 1] === b[j - 2] &&
+        a[i - 2] === b[j - 1]
+      ) {
+        best = Math.min(best, dp[i - 2][j - 2] + 1)
+      }
+      dp[i][j] = best
+    }
+  }
+
+  return dp[m][n]
+}
+
 export function gradeTypedAnswer(
   userInput: string,
   acceptedAnswers: readonly string[],
@@ -271,9 +312,20 @@ export function gradeTypedAnswer(
     }
   }
 
-  // 1. Exact normalized match
+  const compactUser = normalizedUser.replace(/\s+/g, '')
+
+  // 1. Exact normalized match (including compound space differences like "hej då" <-> "hejdå")
   for (const candidate of acceptedAnswers) {
-    if (normalizeTypedAnswer(candidate) === normalizedUser) {
+    const normalizedCandidate = normalizeTypedAnswer(candidate)
+    if (normalizedCandidate === normalizedUser) {
+      return {
+        correct: true,
+        usedAccentFallback: false,
+        matchedAnswer: candidate,
+      }
+    }
+    const compactCandidate = normalizedCandidate.replace(/\s+/g, '')
+    if (compactCandidate.length >= 4 && compactCandidate === compactUser) {
       return {
         correct: true,
         usedAccentFallback: false,
@@ -282,16 +334,69 @@ export function gradeTypedAnswer(
     }
   }
 
-  // 2. Diacritic-folded match (å/ä -> a, ö -> o)
+  // 2. Diacritic-folded match (å/ä -> a, ö -> o), including compound spacing
   const foldedUser = foldSwedishDiacritics(normalizedUser)
+  const foldedCompactUser = foldedUser.replace(/\s+/g, '')
   for (const candidate of acceptedAnswers) {
     const normalizedCandidate = normalizeTypedAnswer(candidate)
-    if (foldSwedishDiacritics(normalizedCandidate) === foldedUser) {
+    const foldedCandidate = foldSwedishDiacritics(normalizedCandidate)
+    if (foldedCandidate === foldedUser) {
       return {
         correct: true,
         usedAccentFallback: true,
         matchedAnswer: candidate,
         accentTip: candidate,
+        matchQuality: 'accent_tip',
+      }
+    }
+    const foldedCompactCandidate = foldedCandidate.replace(/\s+/g, '')
+    if (
+      foldedCompactCandidate.length >= 4 &&
+      foldedCompactCandidate === foldedCompactUser
+    ) {
+      return {
+        correct: true,
+        usedAccentFallback: true,
+        matchedAnswer: candidate,
+        accentTip: candidate,
+        matchQuality: 'accent_tip',
+      }
+    }
+  }
+
+  // 3. Generous typo tolerance (Damerau-Levenshtein: 1 edit for len >= 4, 2 edits for len >= 12)
+  // Short words (len <= 3 like ja, nej, en, ett, du, vi) never forgive typos.
+  for (const candidate of acceptedAnswers) {
+    const normalizedCandidate = normalizeTypedAnswer(candidate)
+    const bareLength = normalizedCandidate
+      .replace(/^(en|ett|att)\s+/i, '')
+      .trim().length
+    if (bareLength < 4 || normalizedUser.length < 3) {
+      continue
+    }
+
+    const maxEdits = bareLength >= 12 ? 2 : 1
+    const foldedCandidate = foldSwedishDiacritics(normalizedCandidate)
+
+    const distExact = damerauLevenshtein(normalizedUser, normalizedCandidate)
+    const distFolded = damerauLevenshtein(foldedUser, foldedCandidate)
+    const distCompactFolded =
+      normalizedCandidate.includes(' ') || normalizedUser.includes(' ')
+        ? damerauLevenshtein(
+            foldedCompactUser,
+            foldedCandidate.replace(/\s+/g, ''),
+          )
+        : Number.POSITIVE_INFINITY
+
+    const bestDist = Math.min(distExact, distFolded, distCompactFolded)
+    if (bestDist <= maxEdits) {
+      return {
+        correct: true,
+        usedAccentFallback: false,
+        usedTypoFallback: true,
+        matchedAnswer: candidate,
+        typoTip: candidate,
+        matchQuality: 'typo',
       }
     }
   }
@@ -300,6 +405,7 @@ export function gradeTypedAnswer(
     correct: false,
     usedAccentFallback: false,
     matchedAnswer: primaryAnswer,
+    matchQuality: 'wrong',
   }
 }
 
@@ -951,10 +1057,18 @@ export function generateLessonSession(
   const nonTypeSlots = remainingSlots - typeCount
 
   // Build Phase D (placed at the end after recognition & construction)
+  const rawPhaseDPool = introLexemes.length > 0 ? introLexemes : shuffledTargets
+  const phaseDPool = [
+    ...rawPhaseDPool.filter(
+      (l) => l.sv.replace(/^(en|ett|att)\s+/i, '').trim().length >= 4,
+    ),
+    ...rawPhaseDPool.filter(
+      (l) => l.sv.replace(/^(en|ett|att)\s+/i, '').trim().length < 4,
+    ),
+  ]
   for (let i = 0; i < typeCount; i += 1) {
     // Prefer introduced or target lexemes for typing
-    const sourcePool = introLexemes.length > 0 ? introLexemes : shuffledTargets
-    const lex = sourcePool[(sourcePool.length - 1 - i + sourcePool.length) % sourcePool.length]
+    const lex = phaseDPool[i % phaseDPool.length]
     phaseD.push(buildTypeAnswerExercise(nextId('type'), lex, i % 2 === 1))
   }
 
@@ -1040,6 +1154,8 @@ export function generateLessonSession(
 
     // Prioritize hybridReview lexemes in middle slots so review words always appear
     const reviewQueue = [...hybridReview]
+    let mcCount = 0
+    let tileCount = 0
 
     for (let i = 0; i < orderedKinds.length; i += 1) {
       const kind = orderedKinds[i]
@@ -1060,7 +1176,8 @@ export function generateLessonSession(
       }
 
       if (kind === 'multiple_choice') {
-        const dir: ExerciseDirection = i % 2 === 0 ? 'sv_to_en' : 'en_to_sv'
+        const dir: ExerciseDirection = mcCount % 2 === 0 ? 'sv_to_en' : 'en_to_sv'
+        mcCount += 1
         phaseBAndC.push(
           buildMultipleChoiceExercise(
             nextId('mc'),
@@ -1084,7 +1201,8 @@ export function generateLessonSession(
           ),
         )
       } else {
-        const dir: ExerciseDirection = i % 2 === 0 ? 'sv_to_en' : 'en_to_sv'
+        const dir: ExerciseDirection = tileCount % 2 === 0 ? 'en_to_sv' : 'sv_to_en'
+        tileCount += 1
         phaseBAndC.push(
           buildTileAssemblyExercise(nextId('tile'), lex, dir, allLexemes, rng),
         )
@@ -1199,11 +1317,21 @@ export function startMistakesRetryPass(state: LessonQueueState): LessonQueueStat
   }
 }
 
+function getSectionRank(sectionId?: string): number {
+  if (!sectionId) return 1
+  const match = /^sec(\d+)$/i.exec(sectionId.trim())
+  return match ? Number(match[1]) : 99
+}
+
 export function buildOrderedPathNodes(
-  units: readonly { id: string; order: number }[],
+  units: readonly { id: string; sectionId?: string; order: number }[],
   nodes: readonly LessonNodeSpec[],
 ): LessonNodeSpec[] {
-  const sortedUnits = [...units].sort((a, b) => a.order - b.order)
+  const sortedUnits = [...units].sort((a, b) => {
+    const secDiff = getSectionRank(a.sectionId) - getSectionRank(b.sectionId)
+    if (secDiff !== 0) return secDiff
+    return a.order - b.order
+  })
   const nodesByUnit = new Map<string, LessonNodeSpec[]>()
   for (const node of nodes) {
     const bucket = nodesByUnit.get(node.unitId) ?? []

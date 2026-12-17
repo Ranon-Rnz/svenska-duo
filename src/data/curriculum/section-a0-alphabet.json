@@ -1,0 +1,1229 @@
+{
+  "version": 1,
+  "curriculumId": "svenska-a0-alphabet-v1",
+  "sections": [
+    {
+      "id": "sec0",
+      "cefr": "A0",
+      "title": "Section 0: A0 Alphabet & Sounds",
+      "description": "Master Swedish vowels (å, ä, ö), long vs short vowel length, and soft vs hard consonant clusters.",
+      "units": [
+        {
+          "id": "sec0-unit1",
+          "sectionId": "sec0",
+          "order": 1,
+          "cefr": "A0",
+          "title": "Special Vowels (Å, Ä, Ö) & Length",
+          "subtitle": "Long vs short vowels & Nordic letters",
+          "theme": "Alphabet & Vowel Length",
+          "accentColor": "purple",
+          "guidebook": [
+            {
+              "id": "gb-u0-1-1",
+              "title": "The Three Extra Letters: Å, Ä, Ö",
+              "summary": "Å, Ä, and Ö are separate letters at the end of the Swedish alphabet — not accented versions of A or O.",
+              "ruleBullets": [
+                "Å sounds like the 'aw' in 'law' with rounded lips (åka, båt).",
+                "Ä sounds like the 'ai' in 'air' or 'e' in 'bed' (älg, äta).",
+                "Ö sounds like the 'u' in 'fur' or 'i' in 'bird' with rounded lips (öga, öra)."
+              ],
+              "examples": [
+                {
+                  "id": "gb-u0-1-ex1",
+                  "sv": "Vi åker båt till ön.",
+                  "en": "We travel by boat to the island.",
+                  "audioFile": "gb-u0-1-ex1.mp3"
+                },
+                {
+                  "id": "gb-u0-1-ex2",
+                  "sv": "En älg ser med ett öga.",
+                  "en": "A moose sees with one eye.",
+                  "audioFile": "gb-u0-1-ex2.mp3"
+                }
+              ]
+            },
+            {
+              "id": "gb-u0-1-2",
+              "title": "Long vs Short Vowels (Double Consonants)",
+              "summary": "In stressed syllables, 1 consonant makes the vowel LONG; 2 consonants make the vowel SHORT and crisp.",
+              "ruleBullets": [
+                "Long vowel + 1 consonant: glas (glass), tak (roof), mat (food), vila (rest).",
+                "Short vowel + 2 consonants: glass (ice cream), tack (thanks), matt (exhausted), villa (house).",
+                "Hearing this length difference changes word meaning completely!"
+              ],
+              "examples": [
+                {
+                  "id": "gb-u0-1-ex3",
+                  "sv": "Ett glas med kall glass.",
+                  "en": "A glass with cold ice cream.",
+                  "audioFile": "gb-u0-1-ex3.mp3"
+                },
+                {
+                  "id": "gb-u0-1-ex4",
+                  "sv": "Taket på vår villa är rött.",
+                  "en": "The roof on our house is red.",
+                  "audioFile": "gb-u0-1-ex4.mp3"
+                }
+              ]
+            }
+          ],
+          "nodes": [
+            {
+              "id": "sec0-unit1-node1",
+              "unitId": "sec0-unit1",
+              "order": 1,
+              "title": "Long vs Short Vowels",
+              "subtitle": "glass, tak, mat, vila, villa",
+              "kind": "lesson",
+              "xpReward": 15,
+              "offsetX": 0,
+              "lexemeIds": [
+                "sv-glass",
+                "sv-tak",
+                "sv-mat",
+                "sv-matt",
+                "sv-vila",
+                "sv-villa"
+              ]
+            },
+            {
+              "id": "sec0-unit1-node2",
+              "unitId": "sec0-unit1",
+              "order": 2,
+              "title": "Å, Ä & Ö Vowels",
+              "subtitle": "åka, båt, älg, öga, öra",
+              "kind": "lesson",
+              "xpReward": 15,
+              "offsetX": -36,
+              "lexemeIds": [
+                "sv-aka",
+                "sv-bat",
+                "sv-alg",
+                "sv-oga",
+                "sv-ora"
+              ]
+            },
+            {
+              "id": "sec0-unit1-node3",
+              "unitId": "sec0-unit1",
+              "order": 3,
+              "title": "Vowels Sound Review",
+              "subtitle": "Listening & vowel length",
+              "kind": "review",
+              "xpReward": 20,
+              "offsetX": 32,
+              "lexemeIds": [
+                "sv-glass",
+                "sv-tak",
+                "sv-mat",
+                "sv-aka",
+                "sv-bat",
+                "sv-oga"
+              ]
+            },
+            {
+              "id": "sec0-unit1-node4",
+              "unitId": "sec0-unit1",
+              "order": 4,
+              "title": "Unit 0.1 Challenge",
+              "subtitle": "Master Å, Ä, Ö & length",
+              "kind": "chest",
+              "xpReward": 30,
+              "offsetX": 0,
+              "lexemeIds": [
+                "sv-glass",
+                "sv-tak",
+                "sv-mat",
+                "sv-matt",
+                "sv-vila",
+                "sv-villa",
+                "sv-aka",
+                "sv-bat",
+                "sv-alg",
+                "sv-oga",
+                "sv-ora"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sec0-unit2",
+          "sectionId": "sec0",
+          "order": 2,
+          "cefr": "A0",
+          "title": "Soft vs Hard Vowels & Clusters",
+          "subtitle": "sj, tj, sk, k, g & lj sounds",
+          "theme": "Consonant Clusters",
+          "accentColor": "blue",
+          "guidebook": [
+            {
+              "id": "gb-u0-2-1",
+              "title": "Hard vs Soft Vowels (K, G, SK)",
+              "summary": "The vowel AFTER k, g, or sk decides whether the consonant is hard or soft!",
+              "ruleBullets": [
+                "Hard vowels (a, o, u, å): k = /k/ (kaffe), g = /g/ (gata), sk = /sk/ (skola).",
+                "Soft vowels (e, i, y, ä, ö): k = /ɕ/ 'tj' (kök), g = /j/ 'y' (gärna), sk = /ɧ/ 'sj' (sked)."
+              ],
+              "examples": [
+                {
+                  "id": "gb-u0-2-ex1",
+                  "sv": "Vi har ett ljust kök.",
+                  "en": "We have a bright kitchen.",
+                  "audioFile": "gb-u0-2-ex1.mp3"
+                },
+                {
+                  "id": "gb-u0-2-ex2",
+                  "sv": "Skolan ligger på vår gata.",
+                  "en": "The school is on our street.",
+                  "audioFile": "gb-u0-2-ex2.mp3"
+                }
+              ]
+            },
+            {
+              "id": "gb-u0-2-2",
+              "title": "Tricky Clusters: SJ, TJ & Silent L (LJ)",
+              "summary": "Swedish clusters spell single smooth sounds rather than separate consonants.",
+              "ruleBullets": [
+                "SJ / SKJ / STJ all make the airy Swedish /ɧ/ sound: sju (7), skjorta (shirt), stjärna (star).",
+                "TJ and soft K make the crisp /ɕ/ sound (like 'sh' with tongue forward): tjugo (20), kök.",
+                "LJ drops the 'l' and sounds just like English 'y': ljus (bright)."
+              ],
+              "examples": [
+                {
+                  "id": "gb-u0-2-ex3",
+                  "sv": "Sju stjärnor lyser i natten.",
+                  "en": "Seven stars shine in the night.",
+                  "audioFile": "gb-u0-2-ex3.mp3"
+                },
+                {
+                  "id": "gb-u0-2-ex4",
+                  "sv": "Han köper tjugo vita skjortor.",
+                  "en": "He buys twenty white shirts.",
+                  "audioFile": "gb-u0-2-ex4.mp3"
+                }
+              ]
+            }
+          ],
+          "nodes": [
+            {
+              "id": "sec0-unit2-node1",
+              "unitId": "sec0-unit2",
+              "order": 1,
+              "title": "Soft vs Hard K, G, SK",
+              "subtitle": "kök, gata, gärna, skola, sked",
+              "kind": "lesson",
+              "xpReward": 15,
+              "offsetX": -28,
+              "lexemeIds": [
+                "sv-kok",
+                "sv-gata",
+                "sv-garna",
+                "sv-skola",
+                "sv-sked"
+              ]
+            },
+            {
+              "id": "sec0-unit2-node2",
+              "unitId": "sec0-unit2",
+              "order": 2,
+              "title": "SJ, TJ & LJ Clusters",
+              "subtitle": "sju, tjugo, stjärna, ljus, skjorta",
+              "kind": "lesson",
+              "xpReward": 15,
+              "offsetX": 34,
+              "lexemeIds": [
+                "sv-sju",
+                "sv-tjugo",
+                "sv-stjarna",
+                "sv-ljus",
+                "sv-skjorta"
+              ]
+            },
+            {
+              "id": "sec0-unit2-node3",
+              "unitId": "sec0-unit2",
+              "order": 3,
+              "title": "Clusters Sound Review",
+              "subtitle": "Ear & spelling practice",
+              "kind": "review",
+              "xpReward": 20,
+              "offsetX": -24,
+              "lexemeIds": [
+                "sv-kok",
+                "sv-garna",
+                "sv-sked",
+                "sv-sju",
+                "sv-tjugo",
+                "sv-stjarna"
+              ]
+            },
+            {
+              "id": "sec0-unit2-node4",
+              "unitId": "sec0-unit2",
+              "order": 4,
+              "title": "Section A0 Trophy",
+              "subtitle": "Complete reading foundations",
+              "kind": "chest",
+              "xpReward": 30,
+              "offsetX": 0,
+              "lexemeIds": [
+                "sv-kok",
+                "sv-gata",
+                "sv-garna",
+                "sv-skola",
+                "sv-sked",
+                "sv-sju",
+                "sv-tjugo",
+                "sv-stjarna",
+                "sv-ljus",
+                "sv-skjorta"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "lexemes": [
+    {
+      "id": "sv-glass",
+      "sv": "glass",
+      "en": "ice cream",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A0",
+      "inflections": {
+        "definite": "glassen",
+        "plural": "glassar",
+        "definitePlural": "glassarna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ɡlasː/",
+      "frequencyRank": 113,
+      "unitId": "sec0-unit1",
+      "audioFile": "sv-glass.mp3",
+      "distractors": [
+        "ett glas",
+        "kaffe",
+        "ett bröd"
+      ],
+      "chunks": [
+        {
+          "id": "sv-glass-c1",
+          "sv": "Jag vill ha glass idag.",
+          "en": "I want ice cream today.",
+          "audioFile": "sv-glass-c1.mp3"
+        },
+        {
+          "id": "sv-glass-c2",
+          "sv": "God glass smakar sött.",
+          "en": "Good ice cream tastes sweet.",
+          "audioFile": "sv-glass-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-tak",
+      "sv": "ett tak",
+      "en": "a roof / ceiling",
+      "partOfSpeech": "noun",
+      "gender": "ett",
+      "cefr": "A0",
+      "inflections": {
+        "definite": "taket",
+        "plural": "tak",
+        "definitePlural": "taken",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/tɑːk/",
+      "frequencyRank": 114,
+      "unitId": "sec0-unit1",
+      "audioFile": "sv-tak.mp3",
+      "distractors": [
+        "tack",
+        "ett hus",
+        "en villa"
+      ],
+      "chunks": [
+        {
+          "id": "sv-tak-c1",
+          "sv": "Huset har ett rött tak.",
+          "en": "The house has a red roof.",
+          "audioFile": "sv-tak-c1.mp3"
+        },
+        {
+          "id": "sv-tak-c2",
+          "sv": "Titta upp mot vårt tak.",
+          "en": "Look up toward our ceiling.",
+          "audioFile": "sv-tak-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-mat",
+      "sv": "mat",
+      "en": "food",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A0",
+      "inflections": {
+        "definite": "maten",
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/mɑːt/",
+      "frequencyRank": 115,
+      "unitId": "sec0-unit1",
+      "audioFile": "sv-mat.mp3",
+      "distractors": [
+        "matt",
+        "vatten",
+        "en frukost"
+      ],
+      "chunks": [
+        {
+          "id": "sv-mat-c1",
+          "sv": "Vi lagar god mat ikväll.",
+          "en": "We are cooking good food tonight.",
+          "audioFile": "sv-mat-c1.mp3"
+        },
+        {
+          "id": "sv-mat-c2",
+          "sv": "Varm mat gör mig glad.",
+          "en": "Warm food makes me happy.",
+          "audioFile": "sv-mat-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-matt",
+      "sv": "matt",
+      "en": "exhausted / faint",
+      "partOfSpeech": "adjective",
+      "gender": null,
+      "cefr": "A0",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": "matt",
+        "pluralAdj": "matta"
+      },
+      "ipa": "/matː/",
+      "frequencyRank": 116,
+      "unitId": "sec0-unit1",
+      "audioFile": "sv-matt.mp3",
+      "distractors": [
+        "mat",
+        "hungrig",
+        "kall"
+      ],
+      "chunks": [
+        {
+          "id": "sv-matt-c1",
+          "sv": "Jag känner mig lite matt.",
+          "en": "I feel a little exhausted.",
+          "audioFile": "sv-matt-c1.mp3"
+        },
+        {
+          "id": "sv-matt-c2",
+          "sv": "Efter resan var han matt.",
+          "en": "After the trip he was exhausted.",
+          "audioFile": "sv-matt-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-vila",
+      "sv": "att vila",
+      "en": "to rest",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A0",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "vilar",
+        "past": "vilade",
+        "supine": "vilat",
+        "imperative": "vila",
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈviːla/",
+      "frequencyRank": 117,
+      "unitId": "sec0-unit1",
+      "audioFile": "sv-vila.mp3",
+      "distractors": [
+        "en villa",
+        "att sova",
+        "att arbeta"
+      ],
+      "chunks": [
+        {
+          "id": "sv-vila-c1",
+          "sv": "Jag behöver vila en timme.",
+          "en": "I need to rest for an hour.",
+          "audioFile": "sv-vila-c1.mp3"
+        },
+        {
+          "id": "sv-vila-c2",
+          "sv": "Vi vilar hemma på kvällen.",
+          "en": "We rest at home in the evening.",
+          "audioFile": "sv-vila-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-villa",
+      "sv": "en villa",
+      "en": "a detached house",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A0",
+      "inflections": {
+        "definite": "villan",
+        "plural": "villor",
+        "definitePlural": "villorna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈvɪlːa/",
+      "frequencyRank": 118,
+      "unitId": "sec0-unit1",
+      "audioFile": "sv-villa.mp3",
+      "distractors": [
+        "att vila",
+        "ett hus",
+        "en gata"
+      ],
+      "chunks": [
+        {
+          "id": "sv-villa-c1",
+          "sv": "De bor i en vit villa.",
+          "en": "They live in a white detached house.",
+          "audioFile": "sv-villa-c1.mp3"
+        },
+        {
+          "id": "sv-villa-c2",
+          "sv": "Villan ligger vid en skola.",
+          "en": "The house is next to a school.",
+          "audioFile": "sv-villa-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-aka",
+      "sv": "att åka",
+      "en": "to travel / go by vehicle",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A0",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "åker",
+        "past": "åkte",
+        "supine": "åkt",
+        "imperative": "åk",
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈoːka/",
+      "frequencyRank": 119,
+      "unitId": "sec0-unit1",
+      "audioFile": "sv-aka.mp3",
+      "distractors": [
+        "att gå",
+        "att komma",
+        "att bo"
+      ],
+      "chunks": [
+        {
+          "id": "sv-aka-c1",
+          "sv": "Vi åker båt till ön.",
+          "en": "We travel by boat to the island.",
+          "audioFile": "sv-aka-c1.mp3"
+        },
+        {
+          "id": "sv-aka-c2",
+          "sv": "Imorgon åker jag till Malmö.",
+          "en": "Tomorrow I am going to Malmö.",
+          "audioFile": "sv-aka-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-bat",
+      "sv": "en båt",
+      "en": "a boat",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A0",
+      "inflections": {
+        "definite": "båten",
+        "plural": "båtar",
+        "definitePlural": "båtarna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/boːt/",
+      "frequencyRank": 120,
+      "unitId": "sec0-unit1",
+      "audioFile": "sv-bat.mp3",
+      "distractors": [
+        "att åka",
+        "ett hus",
+        "en gata"
+      ],
+      "chunks": [
+        {
+          "id": "sv-bat-c1",
+          "sv": "En blå båt glider fram.",
+          "en": "A blue boat glides forward.",
+          "audioFile": "sv-bat-c1.mp3"
+        },
+        {
+          "id": "sv-bat-c2",
+          "sv": "Båten väntar vid bryggan.",
+          "en": "The boat is waiting at the dock.",
+          "audioFile": "sv-bat-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-alg",
+      "sv": "en älg",
+      "en": "a moose",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A0",
+      "inflections": {
+        "definite": "älgen",
+        "plural": "älgar",
+        "definitePlural": "älgarna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ɛlj/",
+      "frequencyRank": 121,
+      "unitId": "sec0-unit1",
+      "audioFile": "sv-alg.mp3",
+      "distractors": [
+        "ett ägg",
+        "en hund",
+        "en katt"
+      ],
+      "chunks": [
+        {
+          "id": "sv-alg-c1",
+          "sv": "En stor älg står i skogen.",
+          "en": "A big moose stands in the forest.",
+          "audioFile": "sv-alg-c1.mp3"
+        },
+        {
+          "id": "sv-alg-c2",
+          "sv": "Såg du älgen igår kväll?",
+          "en": "Did you see the moose last night?",
+          "audioFile": "sv-alg-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-oga",
+      "sv": "ett öga",
+      "en": "an eye",
+      "partOfSpeech": "noun",
+      "gender": "ett",
+      "cefr": "A0",
+      "inflections": {
+        "definite": "ögat",
+        "plural": "ögon",
+        "definitePlural": "ögonen",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈøːɡa/",
+      "frequencyRank": 122,
+      "unitId": "sec0-unit1",
+      "audioFile": "sv-oga.mp3",
+      "distractors": [
+        "ett öra",
+        "ett år",
+        "ett äpple"
+      ],
+      "chunks": [
+        {
+          "id": "sv-oga-c1",
+          "sv": "Hon blinkar med ett öga.",
+          "en": "She blinks with one eye.",
+          "audioFile": "sv-oga-c1.mp3"
+        },
+        {
+          "id": "sv-oga-c2",
+          "sv": "Barnets öga är klarblått.",
+          "en": "The child's eye is bright blue.",
+          "audioFile": "sv-oga-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-ora",
+      "sv": "ett öra",
+      "en": "an ear",
+      "partOfSpeech": "noun",
+      "gender": "ett",
+      "cefr": "A0",
+      "inflections": {
+        "definite": "örat",
+        "plural": "öron",
+        "definitePlural": "öronen",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈøːra/",
+      "frequencyRank": 123,
+      "unitId": "sec0-unit1",
+      "audioFile": "sv-ora.mp3",
+      "distractors": [
+        "ett öga",
+        "att höra",
+        "ett namn"
+      ],
+      "chunks": [
+        {
+          "id": "sv-ora-c1",
+          "sv": "Hunden har ett mjukt öra.",
+          "en": "The dog has a soft ear.",
+          "audioFile": "sv-ora-c1.mp3"
+        },
+        {
+          "id": "sv-ora-c2",
+          "sv": "Han viskar i mitt öra.",
+          "en": "He whispers in my ear.",
+          "audioFile": "sv-ora-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-kok",
+      "sv": "ett kök",
+      "en": "a kitchen",
+      "partOfSpeech": "noun",
+      "gender": "ett",
+      "cefr": "A0",
+      "inflections": {
+        "definite": "köket",
+        "plural": "kök",
+        "definitePlural": "köken",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ɕøːk/",
+      "frequencyRank": 124,
+      "unitId": "sec0-unit2",
+      "audioFile": "sv-kok.mp3",
+      "distractors": [
+        "kaffe",
+        "kött",
+        "ett hus"
+      ],
+      "chunks": [
+        {
+          "id": "sv-kok-c1",
+          "sv": "Vi har ett ljust kök.",
+          "en": "We have a bright kitchen.",
+          "audioFile": "sv-kok-c1.mp3"
+        },
+        {
+          "id": "sv-kok-c2",
+          "sv": "Kaffet står inne i köket.",
+          "en": "The coffee is inside the kitchen.",
+          "audioFile": "sv-kok-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-gata",
+      "sv": "en gata",
+      "en": "a street",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A0",
+      "inflections": {
+        "definite": "gatan",
+        "plural": "gator",
+        "definitePlural": "gatorna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈɡɑːta/",
+      "frequencyRank": 125,
+      "unitId": "sec0-unit2",
+      "audioFile": "sv-gata.mp3",
+      "distractors": [
+        "en skola",
+        "gärna",
+        "en villa"
+      ],
+      "chunks": [
+        {
+          "id": "sv-gata-c1",
+          "sv": "De går längs en lugn gata.",
+          "en": "They walk along a quiet street.",
+          "audioFile": "sv-gata-c1.mp3"
+        },
+        {
+          "id": "sv-gata-c2",
+          "sv": "Vår gata ligger i centrum.",
+          "en": "Our street is in the center.",
+          "audioFile": "sv-gata-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-garna",
+      "sv": "gärna",
+      "en": "gladly / willingly",
+      "partOfSpeech": "adverb",
+      "gender": null,
+      "cefr": "A0",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈjæːɳa/",
+      "frequencyRank": 126,
+      "unitId": "sec0-unit2",
+      "audioFile": "sv-garna.mp3",
+      "distractors": [
+        "en stjärna",
+        "alltid",
+        "ofta"
+      ],
+      "chunks": [
+        {
+          "id": "sv-garna-c1",
+          "sv": "Jag dricker gärna en kopp te.",
+          "en": "I would gladly drink a cup of tea.",
+          "audioFile": "sv-garna-c1.mp3"
+        },
+        {
+          "id": "sv-garna-c2",
+          "sv": "Hon hjälper gärna sina vänner.",
+          "en": "She gladly helps her friends.",
+          "audioFile": "sv-garna-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-skola",
+      "sv": "en skola",
+      "en": "a school",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A0",
+      "inflections": {
+        "definite": "skolan",
+        "plural": "skolor",
+        "definitePlural": "skolorna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈskuːla/",
+      "frequencyRank": 127,
+      "unitId": "sec0-unit2",
+      "audioFile": "sv-skola.mp3",
+      "distractors": [
+        "en sked",
+        "en gata",
+        "en bok"
+      ],
+      "chunks": [
+        {
+          "id": "sv-skola-c1",
+          "sv": "Barnen går till en skola.",
+          "en": "The children go to a school.",
+          "audioFile": "sv-skola-c1.mp3"
+        },
+        {
+          "id": "sv-skola-c2",
+          "sv": "Skolan börjar klockan åtta.",
+          "en": "School starts at eight o'clock.",
+          "audioFile": "sv-skola-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-sked",
+      "sv": "en sked",
+      "en": "a spoon",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A0",
+      "inflections": {
+        "definite": "skeden",
+        "plural": "skedar",
+        "definitePlural": "skedarna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ɧeːd/",
+      "frequencyRank": 128,
+      "unitId": "sec0-unit2",
+      "audioFile": "sv-sked.mp3",
+      "distractors": [
+        "en skola",
+        "en kopp",
+        "ett glas"
+      ],
+      "chunks": [
+        {
+          "id": "sv-sked-c1",
+          "sv": "Jag äter soppan med en sked.",
+          "en": "I eat the soup with a spoon.",
+          "audioFile": "sv-sked-c1.mp3"
+        },
+        {
+          "id": "sv-sked-c2",
+          "sv": "Lägg skeden bredvid koppen.",
+          "en": "Put the spoon beside the cup.",
+          "audioFile": "sv-sked-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-sju",
+      "sv": "sju",
+      "en": "seven",
+      "partOfSpeech": "numeral",
+      "gender": null,
+      "cefr": "A0",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ɧʉː/",
+      "frequencyRank": 129,
+      "unitId": "sec0-unit2",
+      "audioFile": "sv-sju.mp3",
+      "distractors": [
+        "tjugo",
+        "en skjorta",
+        "en timme"
+      ],
+      "chunks": [
+        {
+          "id": "sv-sju-c1",
+          "sv": "En vecka har sju dagar.",
+          "en": "A week has seven days.",
+          "audioFile": "sv-sju-c1.mp3"
+        },
+        {
+          "id": "sv-sju-c2",
+          "sv": "Frukosten serveras klockan sju.",
+          "en": "Breakfast is served at seven o'clock.",
+          "audioFile": "sv-sju-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-tjugo",
+      "sv": "tjugo",
+      "en": "twenty",
+      "partOfSpeech": "numeral",
+      "gender": null,
+      "cefr": "A0",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈɕʉːɡʊ/",
+      "frequencyRank": 130,
+      "unitId": "sec0-unit2",
+      "audioFile": "sv-tjugo.mp3",
+      "distractors": [
+        "sju",
+        "en dag",
+        "en månad"
+      ],
+      "chunks": [
+        {
+          "id": "sv-tjugo-c1",
+          "sv": "Jag har tjugo nya böcker.",
+          "en": "I have twenty new books.",
+          "audioFile": "sv-tjugo-c1.mp3"
+        },
+        {
+          "id": "sv-tjugo-c2",
+          "sv": "Vi väntar i tjugo minuter.",
+          "en": "We wait for twenty minutes.",
+          "audioFile": "sv-tjugo-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-stjarna",
+      "sv": "en stjärna",
+      "en": "a star",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A0",
+      "inflections": {
+        "definite": "stjärnan",
+        "plural": "stjärnor",
+        "definitePlural": "stjärnorna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈɧæːɳa/",
+      "frequencyRank": 131,
+      "unitId": "sec0-unit2",
+      "audioFile": "sv-stjarna.mp3",
+      "distractors": [
+        "gärna",
+        "ljus",
+        "en natt"
+      ],
+      "chunks": [
+        {
+          "id": "sv-stjarna-c1",
+          "sv": "En klar stjärna lyser ikväll.",
+          "en": "A bright star shines tonight.",
+          "audioFile": "sv-stjarna-c1.mp3"
+        },
+        {
+          "id": "sv-stjarna-c2",
+          "sv": "Stjärnan syns på mörk himmel.",
+          "en": "The star is visible in the dark sky.",
+          "audioFile": "sv-stjarna-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-ljus",
+      "sv": "ljus",
+      "en": "bright / light",
+      "partOfSpeech": "adjective",
+      "gender": null,
+      "cefr": "A0",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": "ljust",
+        "pluralAdj": "ljusa"
+      },
+      "ipa": "/jʉːs/",
+      "frequencyRank": 132,
+      "unitId": "sec0-unit2",
+      "audioFile": "sv-ljus.mp3",
+      "distractors": [
+        "ny",
+        "stor",
+        "varm"
+      ],
+      "chunks": [
+        {
+          "id": "sv-ljus-c1",
+          "sv": "Sommaren i Sverige är ljus.",
+          "en": "Summer in Sweden is bright.",
+          "audioFile": "sv-ljus-c1.mp3"
+        },
+        {
+          "id": "sv-ljus-c2",
+          "sv": "Vi sitter i ett ljust rum.",
+          "en": "We are sitting in a bright room.",
+          "audioFile": "sv-ljus-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-skjorta",
+      "sv": "en skjorta",
+      "en": "a shirt",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A0",
+      "inflections": {
+        "definite": "skjortan",
+        "plural": "skjortor",
+        "definitePlural": "skjortorna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈɧʊʈːa/",
+      "frequencyRank": 133,
+      "unitId": "sec0-unit2",
+      "audioFile": "sv-skjorta.mp3",
+      "distractors": [
+        "en sked",
+        "sju",
+        "en stjärna"
+      ],
+      "chunks": [
+        {
+          "id": "sv-skjorta-c1",
+          "sv": "Han köper en vit skjorta.",
+          "en": "He buys a white shirt.",
+          "audioFile": "sv-skjorta-c1.mp3"
+        },
+        {
+          "id": "sv-skjorta-c2",
+          "sv": "Den nya skjortan är skön.",
+          "en": "The new shirt is comfortable.",
+          "audioFile": "sv-skjorta-c2.mp3"
+        }
+      ]
+    }
+  ],
+  "minimalPairs": [
+    {
+      "id": "mp-hal-hall",
+      "unitId": "sec0-unit1",
+      "contrastType": "Long a vs Short a",
+      "tip": "Single 'l' keeps the vowel long (/hɑːl/ slippery); double 'll' makes it short and crisp (/halː/ hallway).",
+      "wordA": "hal",
+      "ipaA": "/hɑːl/",
+      "enA": "slippery",
+      "audioA": "mp-hal.mp3",
+      "wordB": "hall",
+      "ipaB": "/halː/",
+      "enB": "hallway",
+      "audioB": "mp-hall.mp3"
+    },
+    {
+      "id": "mp-kal-kall",
+      "unitId": "sec0-unit1",
+      "contrastType": "Long a vs Short a",
+      "tip": "Long 'a' in 'kal' (/kɑːl/ bare) vs short 'a' in 'kall' (/kalː/ cold) before double 'll'.",
+      "wordA": "kal",
+      "ipaA": "/kɑːl/",
+      "enA": "bare / bald",
+      "audioA": "mp-kal.mp3",
+      "wordB": "kall",
+      "ipaB": "/kalː/",
+      "enB": "cold",
+      "audioB": "mp-kall.mp3"
+    },
+    {
+      "id": "mp-kar-skar",
+      "unitId": "sec0-unit2",
+      "contrastType": "tj (/ɕ/) vs sj (/ɧ/)",
+      "tip": "Soft 'k' before 'ä' gives the crisp /ɕ/ sound (kär); soft 'sk' before 'ä' gives the airy /ɧ/ sound (skär).",
+      "wordA": "kär",
+      "ipaA": "/ɕæːr/",
+      "enA": "dear / in love",
+      "audioA": "mp-kar.mp3",
+      "wordB": "skär",
+      "ipaB": "/ɧæːr/",
+      "enB": "cuts / pink",
+      "audioB": "mp-skar.mp3"
+    },
+    {
+      "id": "mp-skot-tjot",
+      "unitId": "sec0-unit2",
+      "contrastType": "sj (/ɧ/) vs tj (/ɕ/)",
+      "tip": "'sk' before 'ö' is the back/airy /ɧ/ sound (sköt); 'tj' is the front/hissing /ɕ/ sound (tjöt).",
+      "wordA": "sköt",
+      "ipaA": "/ɧøːt/",
+      "enA": "pushed / shot",
+      "audioA": "mp-skot.mp3",
+      "wordB": "tjöt",
+      "ipaB": "/ɕøːt/",
+      "enB": "howled",
+      "audioB": "mp-tjot.mp3"
+    }
+  ]
+}

@@ -31,7 +31,7 @@ def wait_for_server(url: str, timeout_s: float = 25.0) -> None:
 def run_tests() -> None:
     npx_cmd = "npx.cmd" if os.name == "nt" else "npx"
     server = subprocess.Popen(
-        [npx_cmd, "vite", "--host", "127.0.0.1", "--port", str(PORT), "--strictPort"],
+        [npx_cmd, "vite", "--host", "127.0.0.1", "--port", str(PORT), "--strictPort", "--bypass-lock"],
         cwd=str(REPO_ROOT),
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
@@ -137,7 +137,7 @@ def run_tests() -> None:
             # 2. Test rapid consecutive audioService.playWord calls do not abort the newer playback
             # Simulate user gesture first so autoplay policy permits audio.play()
             page.get_by_role("link", name="Words").click()
-            page.get_by_text("112 Swedish A1 core words").wait_for(timeout=5000)
+            page.get_by_text("133 Swedish A0–A1 core words").wait_for(timeout=5000)
 
             audio_report = page.evaluate(
                 """async () => {

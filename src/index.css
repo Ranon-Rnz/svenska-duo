@@ -79,3 +79,58 @@ dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
 }
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@keyframes duo-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes duo-confetti-burst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.6) rotate(0deg);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 0px), var(--ty, -64px), 0) scale(1.1) rotate(var(--rot, 160deg));
+  }
+}
+
+.animate-duo-shake {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: duo-shake 0.34s ease-in-out;
+  }
+}
+
+.animate-duo-confetti {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: duo-confetti-burst 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    opacity: 0;
+  }
+}

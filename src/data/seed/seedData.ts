@@ -7,7 +7,6 @@ import {
 } from '../../core/fsrs'
 import type {
   CourseUnit,
-  CurriculumBundle,
   FSRSCardRecord,
   LessonNodeSpec,
   LessonProgress,
@@ -15,24 +14,26 @@ import type {
   MinimalPair,
   UserStats,
 } from '../../core/types/domain'
-import rawStarterBundle from '../curriculum/section-a1-starter.json'
+import {
+  MERGED_CURRICULUM_BUNDLE,
+  MERGED_LEXEMES,
+  MERGED_MINIMAL_PAIRS,
+  MERGED_NODES,
+  MERGED_UNITS,
+} from '../curriculum/curriculumRegistry'
 import { db } from '../db'
 
-export const CURRICULUM_VERSION = '2026-phase1-a1-v1'
+export const CURRICULUM_VERSION = '2026-phase3a-a0a1-v1'
 
-export const STARTER_BUNDLE = rawStarterBundle as CurriculumBundle
+export const STARTER_BUNDLE = MERGED_CURRICULUM_BUNDLE
 
-export const STARTER_UNITS: CourseUnit[] = STARTER_BUNDLE.sections.flatMap(
-  (section) => section.units,
-)
+export const STARTER_UNITS: CourseUnit[] = MERGED_UNITS
 
-export const STARTER_NODES: LessonNodeSpec[] = STARTER_UNITS.flatMap(
-  (unit) => unit.nodes,
-)
+export const STARTER_NODES: LessonNodeSpec[] = MERGED_NODES
 
-export const STARTER_LEXEMES: Lexeme[] = STARTER_BUNDLE.lexemes
+export const STARTER_LEXEMES: Lexeme[] = MERGED_LEXEMES
 
-export const STARTER_MINIMAL_PAIRS: MinimalPair[] = STARTER_BUNDLE.minimalPairs
+export const STARTER_MINIMAL_PAIRS: MinimalPair[] = MERGED_MINIMAL_PAIRS
 
 export const DEFAULT_USER_STATS: UserStats = createInitialUserStats()
 
@@ -139,7 +140,13 @@ async function runSeedCurriculum(): Promise<void> {
         await db.lessonProgress.bulkPut(migratedProgress)
       }
 
-      const hasAnyActiveOrCompleted = STARTER_NODES.some((node) => {
+      const sec0HasAnyActiveOrCompleted = STARTER_NODES.some((node) => {
+        if (!node.unitId.startsWith('sec0-')) return false
+        const row = progressByNode.get(node.id)
+        return row?.status === 'active' || row?.status === 'completed'
+      })
+      const sec1HasAnyActiveOrCompleted = STARTER_NODES.some((node) => {
+        if (!node.unitId.startsWith('sec1-')) return false
         const row = progressByNode.get(node.id)
         return row?.status === 'active' || row?.status === 'completed'
       })
@@ -147,7 +154,9 @@ async function runSeedCurriculum(): Promise<void> {
       const missingProgress: LessonProgress[] = []
       for (const node of STARTER_NODES) {
         if (progressByNode.has(node.id)) continue
-        const isInitialActive = !hasAnyActiveOrCompleted && node.id === 'sec1-unit1-node1'
+        const isInitialActive =
+          (!sec0HasAnyActiveOrCompleted && node.id === 'sec0-unit1-node1') ||
+          (!sec1HasAnyActiveOrCompleted && node.id === 'sec1-unit1-node1')
         missingProgress.push({
           nodeId: node.id,
           unitId: node.unitId,

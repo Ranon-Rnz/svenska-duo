@@ -1,6 +1,7 @@
 import { Capacitor } from '@capacitor/core'
 import { StatusBar, Style } from '@capacitor/status-bar'
 import { useLiveQuery } from 'dexie-react-hooks'
+import { MotionConfig } from 'framer-motion'
 import { useEffect } from 'react'
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { sfxService } from './core/audio/sfxService'
@@ -17,8 +18,10 @@ import { LearnPage } from './features/learn/LearnPage'
 import { LessonRunnerPage } from './features/lesson/LessonRunnerPage'
 import { ProfilePage } from './features/profile/ProfilePage'
 import { FlashcardsPage } from './features/review/FlashcardsPage'
+import { MinimalPairsPage } from './features/review/MinimalPairsPage'
 import { ReviewPage } from './features/review/ReviewPage'
 import { WordsPage } from './features/words/WordsPage'
+import { useAndroidBackButton } from './ui/hooks/useAndroidBackButton'
 import { MobileShell } from './ui/layout/MobileShell'
 
 function useSyncDocumentTheme() {
@@ -52,12 +55,8 @@ function useSyncDocumentTheme() {
   }, [theme])
 }
 
-export default function App() {
-  useSyncDocumentTheme()
-
-  useEffect(() => {
-    void seedCurriculumIfNeeded()
-  }, [])
+function AppRoutes() {
+  useAndroidBackButton()
 
   const units = useLiveQuery(
     () => db.units.orderBy('order').toArray(),
@@ -89,58 +88,73 @@ export default function App() {
   const activeStats = stats ?? DEFAULT_USER_STATS
 
   return (
-    <HashRouter>
-      <Routes>
-        <Route path="/lesson/:nodeId" element={<LessonRunnerPage mode="lesson" />} />
-        <Route
-          path="/review/weak-drill"
-          element={<LessonRunnerPage mode="weak-drill" />}
-        />
-        <Route path="/review/flashcards" element={<FlashcardsPage />} />
-        <Route
-          path="*"
-          element={
-            <MobileShell
-              cefr={activeStats.currentCefr}
-              streakDays={activeStats.streakDays}
-              dailyXp={activeStats.dailyXp}
-              dailyGoalXp={activeStats.dailyGoalXp}
-            >
-              <Routes>
-                <Route
-                  path="/"
-                  element={
-                    <LearnPage
-                      units={units}
-                      nodes={lessonNodes}
-                      progress={lessonProgress}
-                      lexemes={lexemes}
-                    />
-                  }
-                />
-                <Route
-                  path="/review"
-                  element={
-                    <ReviewPage
-                      cards={cards}
-                      totalLexemesCount={lexemes.length}
-                    />
-                  }
-                />
-                <Route
-                  path="/words"
-                  element={<WordsPage lexemes={lexemes} cards={cards} />}
-                />
-                <Route
-                  path="/profile"
-                  element={<ProfilePage stats={activeStats} />}
-                />
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Routes>
-            </MobileShell>
-          }
-        />
-      </Routes>
-    </HashRouter>
+    <Routes>
+      <Route path="/lesson/:nodeId" element={<LessonRunnerPage mode="lesson" />} />
+      <Route
+        path="/review/weak-drill"
+        element={<LessonRunnerPage mode="weak-drill" />}
+      />
+      <Route path="/review/flashcards" element={<FlashcardsPage />} />
+      <Route path="/review/minimal-pairs" element={<MinimalPairsPage />} />
+      <Route
+        path="*"
+        element={
+          <MobileShell
+            cefr={activeStats.currentCefr}
+            streakDays={activeStats.streakDays}
+            dailyXp={activeStats.dailyXp}
+            dailyGoalXp={activeStats.dailyGoalXp}
+          >
+            <Routes>
+              <Route
+                path="/"
+                element={
+                  <LearnPage
+                    units={units}
+                    nodes={lessonNodes}
+                    progress={lessonProgress}
+                    lexemes={lexemes}
+                  />
+                }
+              />
+              <Route
+                path="/review"
+                element={
+                  <ReviewPage
+                    cards={cards}
+                    totalLexemesCount={lexemes.length}
+                  />
+                }
+              />
+              <Route
+                path="/words"
+                element={<WordsPage lexemes={lexemes} cards={cards} />}
+              />
+              <Route
+                path="/profile"
+                element={<ProfilePage stats={activeStats} />}
+              />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </MobileShell>
+        }
+      />
+    </Routes>
+  )
+}
+
+export default function App() {
+  useSyncDocumentTheme()
+
+  useEffect(() => {
+    void seedCurriculumIfNeeded()
+  }, [])
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <HashRouter>
+        <AppRoutes />
+      </HashRouter>
+    </MotionConfig>
   )
 }

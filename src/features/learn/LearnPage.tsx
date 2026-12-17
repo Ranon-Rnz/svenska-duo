@@ -1,8 +1,8 @@
-import { BookOpen, Check, Lock, Play, Star, Trophy } from 'lucide-react'
+import { BookOpen, Check, ChevronDown, Lock, Play, Star, Trophy, X } from 'lucide-react'
 import { motion } from 'framer-motion'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { triggerLightHaptic } from '../../core/haptics/hapticsService'
+import { triggerSelectionHaptic } from '../../core/haptics/hapticsService'
 import type {
   CourseUnit,
   LessonNode,
@@ -11,7 +11,10 @@ import type {
   Lexeme,
   UnitAccentColor,
 } from '../../core/types/domain'
-import { useAppStore } from '../../data/stores/useAppStore'
+import { CURRICULUM_SECTION_SLOTS } from '../../data/curriculum/curriculumRegistry'
+import { useAppStore, type ActiveSectionId } from '../../data/stores/useAppStore'
+import { DuoCard } from '../../ui/components/DuoCard'
+import { useBackButtonHandler } from '../../ui/hooks/useAndroidBackButton'
 import { cn } from '../../ui/utils/cn'
 import { GuidebookModal } from './GuidebookModal'
 import { LessonPreviewModal } from './LessonPreviewModal'
@@ -60,8 +63,29 @@ const BANNER_STYLES: Record<
 export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
   const { t } = useTranslation()
   const hapticsEnabled = useAppStore((s) => s.hapticsEnabled)
+  const activeSectionId = useAppStore((s) => s.activeSectionId)
+  const setActiveSectionId = useAppStore((s) => s.setActiveSectionId)
+
   const [selectedGuideUnit, setSelectedGuideUnit] = useState<CourseUnit | null>(null)
   const [selectedNode, setSelectedNode] = useState<LessonNode | null>(null)
+  const [switcherOpen, setSwitcherOpen] = useState(false)
+  const switcherDialogRef = useRef<HTMLDialogElement>(null)
+  const pressedOutsideRef = useRef(false)
+
+  useBackButtonHandler(() => {
+    setSwitcherOpen(false)
+    return true
+  }, switcherOpen)
+
+  useEffect(() => {
+    const dialog = switcherDialogRef.current
+    if (!dialog) return
+    if (switcherOpen && !dialog.open) {
+      dialog.showModal()
+    } else if (!switcherOpen && dialog.open) {
+      dialog.close()
+    }
+  }, [switcherOpen])
 
   const progressMap = useMemo(
     () => new Map(progress.map((row) => [row.nodeId, row])),
@@ -73,20 +97,31 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
     [lexemes],
   )
 
-  const sortedUnits = useMemo(
-    () => [...units].sort((a, b) => a.order - b.order),
-    [units],
+  const activeSlot = useMemo(
+    () =>
+      CURRICULUM_SECTION_SLOTS.find((s) => s.id === activeSectionId) ??
+      CURRICULUM_SECTION_SLOTS[1],
+    [activeSectionId],
+  )
+
+  const visibleUnits = useMemo(
+    () =>
+      units
+        .filter((u) => (u.sectionId || 'sec1') === activeSectionId)
+        .sort((a, b) => a.order - b.order),
+    [activeSectionId, units],
   )
 
   const nodesByUnit = useMemo(() => {
     const grouped = new Map<string, LessonNode[]>()
     const sourceNodes =
-      nodes.length > 0 ? nodes : sortedUnits.flatMap((u) => u.nodes)
+      nodes.length > 0 ? nodes : visibleUnits.flatMap((u) => u.nodes)
 
     for (const spec of sourceNodes) {
       const prog = progressMap.get(spec.id)
-      const status =
-        prog?.status ?? (spec.id === 'sec1-unit1-node1' ? 'active' : 'locked')
+      const defaultActive =
+        spec.id === 'sec1-unit1-node1' || spec.id === 'sec0-unit1-node1'
+      const status = prog?.status ?? (defaultActive ? 'active' : 'locked')
       const progressPercent =
         status === 'completed'
           ? 100
@@ -106,7 +141,7 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
       list.sort((a, b) => a.order - b.order)
     }
     return grouped
-  }, [nodes, progressMap, sortedUnits])
+  }, [nodes, progressMap, visibleUnits])
 
   const selectedNodeLexemes = useMemo(() => {
     if (!selectedNode) return []
@@ -117,16 +152,93 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
 
   const handleNodeClick = (node: LessonNode) => {
     if (hapticsEnabled) {
-      void triggerLightHaptic()
+      void triggerSelectionHaptic()
     }
     if (node.status === 'active' || node.status === 'completed') {
       setSelectedNode(node)
     }
   }
 
+  const isPointerOutsideSwitcher = (e: React.PointerEvent<HTMLDialogElement>) => {
+    const dialog = switcherDialogRef.current
+    if (!dialog) return false
+    const rect = dialog.getBoundingClientRect()
+    return (
+      e.clientX < rect.left ||
+      e.clientX > rect.right ||
+      e.clientY < rect.top ||
+      e.clientY > rect.bottom
+    )
+  }
+
   return (
-    <div className="space-y-8 pb-4">
-      {sortedUnits.map((unit, unitIndex) => {
+    <div className="space-y-6 pb-4">
+      {/* Compact Course Section Switcher Header */}
+      <DuoCard className="flex items-center justify-between gap-2.5 p-3">
+        <button
+          type="button"
+          onClick={() => {
+            if (hapticsEnabled) void triggerSelectionHaptic()
+            setSwitcherOpen(true)
+          }}
+          aria-label={t('learn.sections.changeSection')}
+          className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2.5 rounded-xl text-left select-none"
+        >
+          <span
+            className={cn(
+              'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-b-2 text-xs font-extrabold uppercase',
+              activeSlot.id === 'sec0'
+                ? 'border-duo-purple-lip bg-duo-purple text-[#1F1726]'
+                : 'border-duo-green-lip bg-duo-green text-white',
+            )}
+          >
+            {activeSlot.cefr}
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-xs font-extrabold text-[#3C3C3C] dark:text-white">
+              {t(activeSlot.titleKey)}
+            </p>
+            <p className="truncate text-[11px] font-semibold text-[#777777] dark:text-[#AFAFAF]">
+              {t(activeSlot.subtitleKey)}
+            </p>
+          </div>
+          <ChevronDown
+            className="h-4 w-4 shrink-0 text-[#777777] dark:text-[#AFAFAF]"
+            aria-hidden="true"
+          />
+        </button>
+
+        <div className="flex shrink-0 items-center gap-1 rounded-xl border-2 border-border-light bg-canvas-light p-0.5 dark:border-border-dark dark:bg-canvas-dark">
+          {(['sec0', 'sec1'] as const).map((secId) => {
+            const isSelected = activeSectionId === secId
+            return (
+              <button
+                key={secId}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => {
+                  if (hapticsEnabled) void triggerSelectionHaptic()
+                  setActiveSectionId(secId)
+                }}
+                className={cn(
+                  'min-h-[44px] min-w-[44px] rounded-lg px-2.5 text-xs font-extrabold uppercase select-none transition-colors',
+                  isSelected
+                    ? secId === 'sec0'
+                      ? 'bg-duo-purple text-[#1F1726]'
+                      : 'bg-duo-green text-white'
+                    : 'text-[#777777] hover:text-[#3C3C3C] dark:text-[#AFAFAF] dark:hover:text-white',
+                )}
+              >
+                {secId === 'sec0'
+                  ? t('learn.sections.sec0Badge')
+                  : t('learn.sections.sec1Badge')}
+              </button>
+            )
+          })}
+        </div>
+      </DuoCard>
+
+      {visibleUnits.map((unit, unitIndex) => {
         const theme = BANNER_STYLES[unit.accentColor] ?? BANNER_STYLES.green
         const unitNodes = nodesByUnit.get(unit.id) ?? []
 
@@ -147,7 +259,10 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
                       theme.subtitle,
                     )}
                   >
-                    {t('learn.sectionUnit', { order: unit.order })}
+                    {t('learn.sectionUnit', {
+                      sectionOrder: activeSlot.order,
+                      order: unit.order,
+                    })}
                   </p>
                   {unitIndex === 0 ? (
                     <h1 className="line-clamp-2 text-base font-extrabold leading-tight">
@@ -162,7 +277,7 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
                 <button
                   type="button"
                   onClick={() => {
-                    if (hapticsEnabled) void triggerLightHaptic()
+                    if (hapticsEnabled) void triggerSelectionHaptic()
                     setSelectedGuideUnit(unit)
                   }}
                   aria-label={`${t('learn.guidebook')} — ${unit.title}`}
@@ -304,6 +419,107 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
           </section>
         )
       })}
+
+      {/* Section Switcher Modal */}
+      <dialog
+        ref={switcherDialogRef}
+        aria-labelledby="section-switcher-title"
+        closedby="any"
+        onClose={() => setSwitcherOpen(false)}
+        onPointerDown={(e) => {
+          pressedOutsideRef.current = isPointerOutsideSwitcher(e)
+        }}
+        onPointerUp={(e) => {
+          if (pressedOutsideRef.current && isPointerOutsideSwitcher(e)) {
+            setSwitcherOpen(false)
+          }
+          pressedOutsideRef.current = false
+        }}
+        className="m-auto w-[calc(100%-24px)] max-w-md rounded-3xl border-2 border-border-light bg-canvas-light p-5 text-[#3C3C3C] shadow-2xl dark:border-border-dark dark:bg-canvas-dark dark:text-white"
+      >
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <h1
+            id="section-switcher-title"
+            className="text-lg font-extrabold text-[#3C3C3C] dark:text-white"
+          >
+            {t('learn.sections.switcherLabel')}
+          </h1>
+          <button
+            type="button"
+            onClick={() => setSwitcherOpen(false)}
+            aria-label={t('learn.sections.closeSwitcher')}
+            className="flex h-11 w-11 items-center justify-center rounded-xl text-[#777777] hover:bg-black/5 dark:text-[#AFAFAF] dark:hover:bg-white/10"
+          >
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="space-y-2.5">
+          {CURRICULUM_SECTION_SLOTS.map((slot) => {
+            const isActive = activeSectionId === slot.id
+            return (
+              <button
+                key={slot.id}
+                type="button"
+                disabled={!slot.available}
+                onClick={() => {
+                  if (!slot.available) return
+                  if (hapticsEnabled) void triggerSelectionHaptic()
+                  setActiveSectionId(slot.id as ActiveSectionId)
+                  setSwitcherOpen(false)
+                }}
+                className={cn(
+                  'flex min-h-[60px] w-full items-center justify-between gap-3 rounded-2xl border-2 border-b-4 px-3.5 py-2.5 text-left select-none transition-colors',
+                  !slot.available
+                    ? 'cursor-not-allowed border-border-light/60 bg-card-light/50 opacity-65 dark:border-border-dark/60 dark:bg-card-dark/50'
+                    : isActive
+                      ? 'border-duo-blue bg-duo-blue/15'
+                      : 'border-border-light bg-card-light hover:border-duo-blue/50 dark:border-border-dark dark:bg-card-dark',
+                )}
+              >
+                <div className="flex min-w-0 items-center gap-3">
+                  <span
+                    className={cn(
+                      'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold uppercase',
+                      !slot.available
+                        ? 'bg-border-light text-[#777777] dark:bg-border-dark dark:text-[#AFAFAF]'
+                        : slot.id === 'sec0'
+                          ? 'bg-duo-purple text-[#1F1726]'
+                          : 'bg-duo-green text-white',
+                    )}
+                  >
+                    {slot.cefr}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-extrabold text-[#3C3C3C] dark:text-white">
+                      {t(slot.titleKey)}
+                    </p>
+                    <p className="truncate text-xs font-semibold text-[#777777] dark:text-[#AFAFAF]">
+                      {t(slot.subtitleKey)}
+                    </p>
+                  </div>
+                </div>
+                <span
+                  className={cn(
+                    'shrink-0 rounded-lg px-2 py-1 text-[10px] font-extrabold uppercase',
+                    !slot.available
+                      ? 'bg-border-light text-[#777777] dark:bg-border-dark dark:text-[#AFAFAF]'
+                      : isActive
+                        ? 'bg-duo-blue text-white'
+                        : 'bg-black/5 text-[#777777] dark:bg-white/10 dark:text-[#AFAFAF]',
+                  )}
+                >
+                  {!slot.available
+                    ? t('learn.sections.comingSoon')
+                    : isActive
+                      ? t('learn.sections.activeBadge')
+                      : slot.cefr}
+                </span>
+              </button>
+            )
+          })}
+        </div>
+      </dialog>
 
       <GuidebookModal
         unit={selectedGuideUnit}

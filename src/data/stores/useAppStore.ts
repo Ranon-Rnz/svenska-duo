@@ -2,16 +2,20 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { AppLanguage, ThemeMode } from '../../core/types/domain'
 
+export type ActiveSectionId = 'sec0' | 'sec1'
+
 interface AppPreferencesState {
   theme: ThemeMode
   language: AppLanguage
   hapticsEnabled: boolean
   sfxEnabled: boolean
+  activeSectionId: ActiveSectionId
   setTheme: (theme: ThemeMode) => void
   toggleTheme: () => void
   setLanguage: (language: AppLanguage) => void
   setHapticsEnabled: (enabled: boolean) => void
   setSfxEnabled: (enabled: boolean) => void
+  setActiveSectionId: (sectionId: ActiveSectionId) => void
 }
 
 export const useAppStore = create<AppPreferencesState>()(
@@ -21,11 +25,13 @@ export const useAppStore = create<AppPreferencesState>()(
       language: 'en',
       hapticsEnabled: true,
       sfxEnabled: true,
+      activeSectionId: 'sec1',
       setTheme: (theme) => set({ theme }),
       toggleTheme: () => set({ theme: get().theme === 'dark' ? 'light' : 'dark' }),
       setLanguage: (language) => set({ language }),
       setHapticsEnabled: (hapticsEnabled) => set({ hapticsEnabled }),
       setSfxEnabled: (sfxEnabled) => set({ sfxEnabled }),
+      setActiveSectionId: (activeSectionId) => set({ activeSectionId }),
     }),
     {
       name: 'svenskaduo-prefs',

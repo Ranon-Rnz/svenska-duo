@@ -1,4 +1,4 @@
-export type CefrLevel = 'A1' | 'A2' | 'B1'
+export type CefrLevel = 'A0' | 'A1' | 'A2' | 'B1'
 
 export type WordGender = 'en' | 'ett' | null
 

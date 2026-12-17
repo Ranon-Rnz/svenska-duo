@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
-import { triggerLightHaptic } from '../../core/haptics/hapticsService'
+import { triggerSelectionHaptic } from '../../core/haptics/hapticsService'
 import { useAppStore } from '../../data/stores/useAppStore'
 import { cn } from '../utils/cn'
 
@@ -59,7 +59,7 @@ export function DuoButton({
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     if (!disabled && withHaptic && hapticsEnabled) {
-      void triggerLightHaptic()
+      void triggerSelectionHaptic()
     }
     onClick?.(event)
   }

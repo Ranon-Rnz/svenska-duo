@@ -475,7 +475,12 @@ export async function getUnlockedReviewPool(nodeId: string): Promise<Lexeme[]> {
   ])
 
   const orderedNodes = buildOrderedPathNodes(units, nodes)
+  const unitById = new Map(units.map((u) => [u.id, u]))
   const currentIdx = orderedNodes.findIndex((n) => n.id === nodeId)
+  const currentSectionId =
+    currentIdx >= 0
+      ? (unitById.get(orderedNodes[currentIdx].unitId)?.sectionId ?? 'sec1')
+      : 'sec1'
   const currentLexemeIds = new Set(
     currentIdx >= 0 ? orderedNodes[currentIdx].lexemeIds : [],
   )
@@ -486,6 +491,8 @@ export async function getUnlockedReviewPool(nodeId: string): Promise<Lexeme[]> {
   for (let i = 0; i < orderedNodes.length; i += 1) {
     const n = orderedNodes[i]
     if (n.id === nodeId) continue
+    const nodeSectionId = unitById.get(n.unitId)?.sectionId ?? 'sec1'
+    if (nodeSectionId !== currentSectionId) continue
     const prog = progressByNode.get(n.id)
     const isEarlier = currentIdx >= 0 && i < currentIdx
     const isCompleted = prog?.status === 'completed'

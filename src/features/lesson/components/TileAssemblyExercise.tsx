@@ -1,13 +1,15 @@
 import { RotateCcw, Volume2 } from 'lucide-react'
+import { motion } from 'framer-motion'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { audioService } from '../../../core/audio/audioService'
 import { sfxService } from '../../../core/audio/sfxService'
+import { resolveSwedishWordAudio } from '../../../core/audio/wordAudioMap'
 import type {
   TileAssemblyExercise as TileAssemblyModel,
   TileToken,
 } from '../../../core/exercises/exerciseEngine'
-import { triggerLightHaptic } from '../../../core/haptics/hapticsService'
+import { triggerSelectionHaptic } from '../../../core/haptics/hapticsService'
 import { useAppStore } from '../../../data/stores/useAppStore'
 import { DuoCard } from '../../../ui/components/DuoCard'
 import { cn } from '../../../ui/utils/cn'
@@ -52,11 +54,20 @@ export function TileAssemblyExercise({
     .map((id) => tokenById.get(id))
     .filter((tok): tok is TileToken => Boolean(tok))
 
-  const handleTapToken = (tokenId: string) => {
+  const handleTapToken = (tok: TileToken) => {
     if (locked) return
-    if (hapticsEnabled) void triggerLightHaptic()
-    sfxService.playTapClick()
-    onToggleToken(tokenId)
+    if (hapticsEnabled) void triggerSelectionHaptic()
+    if (exercise.direction === 'en_to_sv') {
+      const tileAudio = resolveSwedishWordAudio(tok.text)
+      if (tileAudio) {
+        void audioService.playWord(tok.text, tileAudio, { speed: 'normal' })
+      } else {
+        sfxService.playTapClick()
+      }
+    } else {
+      sfxService.playTapClick()
+    }
+    onToggleToken(tok.id)
   }
 
   return (
@@ -78,7 +89,7 @@ export function TileAssemblyExercise({
           <button
             type="button"
             onClick={() => {
-              if (hapticsEnabled) void triggerLightHaptic()
+              if (hapticsEnabled) void triggerSelectionHaptic()
               void audioService.playWord(
                 exercise.sourceSentence,
                 exercise.audioFile,
@@ -94,7 +105,13 @@ export function TileAssemblyExercise({
       </DuoCard>
 
       {/* Answer Tray */}
-      <div
+      <motion.div
+        animate={
+          locked && isCorrectResult === false
+            ? { x: [0, -6, 6, -4, 4, 0] }
+            : { x: 0 }
+        }
+        transition={{ duration: 0.32 }}
         className={cn(
           'min-h-[104px] rounded-2xl border-2 border-dashed p-3 transition-colors',
           locked && isCorrectResult === true
@@ -112,7 +129,7 @@ export function TileAssemblyExercise({
             <button
               type="button"
               onClick={() => {
-                if (hapticsEnabled) void triggerLightHaptic()
+                if (hapticsEnabled) void triggerSelectionHaptic()
                 onClearTokens()
               }}
               className="inline-flex min-h-[44px] items-center gap-1 px-2 text-xs font-extrabold text-duo-blue uppercase"
@@ -129,7 +146,7 @@ export function TileAssemblyExercise({
               key={tok.id}
               type="button"
               disabled={locked}
-              onClick={() => handleTapToken(tok.id)}
+              onClick={() => handleTapToken(tok)}
               aria-label={t('lesson.tiles.removeToken', { token: tok.text })}
               lang={exercise.direction === 'en_to_sv' ? 'sv' : 'en'}
               className="min-h-[44px] min-w-[44px] rounded-xl border-2 border-b-4 border-duo-blue bg-canvas-light px-3.5 py-2 text-sm font-extrabold text-[#3C3C3C] select-none transition-transform active:translate-y-[2px] dark:bg-canvas-dark dark:text-white"
@@ -138,7 +155,7 @@ export function TileAssemblyExercise({
             </button>
           ))}
         </div>
-      </div>
+      </motion.div>
 
       {/* Word Bank */}
       <div className="flex flex-wrap justify-center gap-2 pt-2">
@@ -149,7 +166,7 @@ export function TileAssemblyExercise({
               key={tok.id}
               type="button"
               disabled={locked || isUsed}
-              onClick={() => handleTapToken(tok.id)}
+              onClick={() => handleTapToken(tok)}
               aria-label={t('lesson.tiles.addToken', { token: tok.text })}
               lang={exercise.direction === 'en_to_sv' ? 'sv' : 'en'}
               className={cn(

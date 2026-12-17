@@ -14,6 +14,7 @@ import type {
   ReviewLogRecord,
   UserStats,
 } from '../../core/types/domain'
+import { MERGED_CURRICULUM_BUNDLE } from '../curriculum/curriculumRegistry'
 import { db } from '../db'
 
 export interface SyncSnapshot {
@@ -142,7 +143,10 @@ function normalizeImportedLexeme(raw: Record<string, unknown>): Lexeme | null {
   const gender =
     raw.gender === 'en' || raw.gender === 'ett' ? raw.gender : null
   const cefr =
-    raw.cefr === 'A1' || raw.cefr === 'A2' || raw.cefr === 'B1'
+    raw.cefr === 'A0' ||
+    raw.cefr === 'A1' ||
+    raw.cefr === 'A2' ||
+    raw.cefr === 'B1'
       ? raw.cefr
       : 'A1'
 
@@ -336,6 +340,7 @@ export function validateSyncSnapshot(input: unknown): SyncSnapshot {
     userStats = {
       id: typeof rawStats.id === 'string' && rawStats.id ? rawStats.id : 'local-user',
       currentCefr:
+        rawStats.currentCefr === 'A0' ||
         rawStats.currentCefr === 'A1' ||
         rawStats.currentCefr === 'A2' ||
         rawStats.currentCefr === 'B1'
@@ -447,7 +452,7 @@ export class LocalOnlySyncAdapter implements SyncAdapter {
     return {
       version: 2,
       exportedAt: new Date().toISOString(),
-      curriculumId: 'svenska-a1-starter-v1',
+      curriculumId: MERGED_CURRICULUM_BUNDLE.curriculumId,
       units,
       lessonNodes,
       minimalPairs,

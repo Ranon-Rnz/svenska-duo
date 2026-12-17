@@ -253,7 +253,7 @@ def run_verification() -> None:
                   });
                 }"""
             )
-            assert idb_state["lexemeCount"] == 112, f"Expected 112 lexemes, got {idb_state['lexemeCount']}"
+            assert idb_state["lexemeCount"] == 133, f"Expected 133 lexemes, got {idb_state['lexemeCount']}"
             assert len(idb_state["logs"]) == 4, f"Expected 4 reviewLogs, got {len(idb_state['logs'])}"
             assert len(idb_state["mistakes"]) == 1, f"Expected 1 mistakeLog, got {len(idb_state['mistakes'])}"
             assert idb_state["stats"]["totalXp"] == 35, f"Expected totalXp 35, got {idb_state['stats']}"
@@ -276,7 +276,7 @@ def run_verification() -> None:
 
             # 3. Words tab (/words): count, search, filter, audio, expand
             page.get_by_role("link", name="Words").click()
-            page.get_by_text("112 Swedish A1 core words").wait_for(timeout=5000)
+            page.get_by_text("133 Swedish A0–A1 core words").wait_for(timeout=5000)
             assert_no_horizontal_overflow(page, "Words Dark")
             assert_shell_chrome(page, "Words Dark")
 
@@ -311,7 +311,7 @@ def run_verification() -> None:
                 download.save_as(str(export_path))
                 exported = json.loads(export_path.read_text(encoding="utf-8"))
                 assert exported["version"] == 2
-                assert len(exported["lexemes"]) == 112
+                assert len(exported["lexemes"]) == 133
                 assert len(exported["reviewLogs"]) == 4
                 assert exported["userStats"]["totalXp"] == 35
                 page.get_by_text(f"Exported {download.suggested_filename}").wait_for(

@@ -1,13 +1,15 @@
 import { RotateCcw, Turtle, Volume2 } from 'lucide-react'
+import { motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { audioService } from '../../../core/audio/audioService'
 import { sfxService } from '../../../core/audio/sfxService'
+import { resolveSwedishWordAudio } from '../../../core/audio/wordAudioMap'
 import type {
   ListeningExercise as ListeningModel,
   TileToken,
 } from '../../../core/exercises/exerciseEngine'
-import { triggerLightHaptic } from '../../../core/haptics/hapticsService'
+import { triggerSelectionHaptic } from '../../../core/haptics/hapticsService'
 import { useAppStore } from '../../../data/stores/useAppStore'
 import { cn } from '../../../ui/utils/cn'
 
@@ -49,7 +51,7 @@ export function ListeningExercise({
   }, [exercise.audioFile, exercise.audioTextSv, exercise.id])
 
   const playClip = async (speed: 'normal' | 'slow') => {
-    if (hapticsEnabled) void triggerLightHaptic()
+    if (hapticsEnabled) void triggerSelectionHaptic()
     setActiveSpeed(speed)
     await audioService.playWord(exercise.audioTextSv, exercise.audioFile, { speed })
     window.setTimeout(() => {
@@ -127,21 +129,25 @@ export function ListeningExercise({
                 'border-duo-blue bg-duo-blue/12 text-duo-blue dark:bg-duo-blue/20'
             }
 
+            const wrongShake = locked && isSelected && isCorrectResult === false
+
             return (
-              <button
+              <motion.button
                 key={option.id}
                 type="button"
                 role="radio"
                 aria-checked={isSelected}
                 disabled={locked}
+                animate={wrongShake ? { x: [0, -6, 6, -4, 4, 0] } : { x: 0 }}
+                transition={{ duration: 0.32 }}
                 onClick={() => {
                   if (locked) return
-                  if (hapticsEnabled) void triggerLightHaptic()
+                  if (hapticsEnabled) void triggerSelectionHaptic()
                   sfxService.playTapClick()
                   onSelectOption(option.id)
                 }}
                 className={cn(
-                  'flex min-h-[54px] w-full items-center gap-3 rounded-2xl border-2 border-b-4 px-4 py-3 text-left font-bold select-none transition-all',
+                  'flex min-h-[54px] w-full items-center gap-3 rounded-2xl border-2 border-b-4 px-4 py-3 text-left font-bold select-none transition-colors',
                   !locked && 'active:translate-y-[2px]',
                   stateClass,
                 )}
@@ -152,7 +158,7 @@ export function ListeningExercise({
                 <span lang="sv" className="flex-1 text-base font-extrabold">
                   {option.text}
                 </span>
-              </button>
+              </motion.button>
             )
           })}
         </div>
@@ -160,7 +166,13 @@ export function ListeningExercise({
 
       {exercise.variant === 'tile_assembly' && (
         <div className="space-y-4">
-          <div
+          <motion.div
+            animate={
+              locked && isCorrectResult === false
+                ? { x: [0, -6, 6, -4, 4, 0] }
+                : { x: 0 }
+            }
+            transition={{ duration: 0.32 }}
             className={cn(
               'min-h-[98px] rounded-2xl border-2 border-dashed p-3',
               locked && isCorrectResult === true
@@ -178,7 +190,7 @@ export function ListeningExercise({
                 <button
                   type="button"
                   onClick={() => {
-                    if (hapticsEnabled) void triggerLightHaptic()
+                    if (hapticsEnabled) void triggerSelectionHaptic()
                     onClearTokens()
                   }}
                   className="inline-flex min-h-[44px] items-center gap-1 px-2 text-xs font-extrabold text-duo-blue uppercase"
@@ -196,8 +208,15 @@ export function ListeningExercise({
                   disabled={locked}
                   onClick={() => {
                     if (locked) return
-                    if (hapticsEnabled) void triggerLightHaptic()
-                    sfxService.playTapClick()
+                    if (hapticsEnabled) void triggerSelectionHaptic()
+                    const tileAudio = resolveSwedishWordAudio(tok.text)
+                    if (tileAudio) {
+                      void audioService.playWord(tok.text, tileAudio, {
+                        speed: 'normal',
+                      })
+                    } else {
+                      sfxService.playTapClick()
+                    }
                     onToggleToken(tok.id)
                   }}
                   aria-label={t('lesson.tiles.removeToken', { token: tok.text })}
@@ -208,7 +227,7 @@ export function ListeningExercise({
                 </button>
               ))}
             </div>
-          </div>
+          </motion.div>
 
           <div className="flex flex-wrap justify-center gap-2">
             {bankTokens.map((tok) => {
@@ -220,8 +239,15 @@ export function ListeningExercise({
                   disabled={locked || isUsed}
                   onClick={() => {
                     if (locked || isUsed) return
-                    if (hapticsEnabled) void triggerLightHaptic()
-                    sfxService.playTapClick()
+                    if (hapticsEnabled) void triggerSelectionHaptic()
+                    const tileAudio = resolveSwedishWordAudio(tok.text)
+                    if (tileAudio) {
+                      void audioService.playWord(tok.text, tileAudio, {
+                        speed: 'normal',
+                      })
+                    } else {
+                      sfxService.playTapClick()
+                    }
                     onToggleToken(tok.id)
                   }}
                   aria-label={t('lesson.tiles.addToken', { token: tok.text })}

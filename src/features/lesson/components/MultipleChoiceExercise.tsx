@@ -1,10 +1,12 @@
 import { Volume2 } from 'lucide-react'
+import { motion } from 'framer-motion'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { audioService } from '../../../core/audio/audioService'
 import { sfxService } from '../../../core/audio/sfxService'
+import { resolveSwedishWordAudio } from '../../../core/audio/wordAudioMap'
 import type { MultipleChoiceExercise as MultipleChoiceModel } from '../../../core/exercises/exerciseEngine'
-import { triggerLightHaptic } from '../../../core/haptics/hapticsService'
+import { triggerSelectionHaptic } from '../../../core/haptics/hapticsService'
 import { useAppStore } from '../../../data/stores/useAppStore'
 import { DuoCard } from '../../../ui/components/DuoCard'
 import { cn } from '../../../ui/utils/cn'
@@ -39,13 +41,26 @@ export function MultipleChoiceExercise({
     return undefined
   }, [exercise.audioFile, exercise.direction, exercise.id, exercise.promptText])
 
-  const handleChoose = (optionId: string, audioTextSv?: string, audioFile?: string) => {
+  const handleChoose = (
+    optionId: string,
+    optionText: string,
+    audioTextSv?: string,
+    audioFile?: string,
+  ) => {
     if (locked) return
-    if (hapticsEnabled) void triggerLightHaptic()
-    sfxService.playTapClick()
+    if (hapticsEnabled) void triggerSelectionHaptic()
     onSelect(optionId)
-    if (audioFile && audioTextSv) {
-      void audioService.playWord(audioTextSv, audioFile, { speed: 'normal' })
+    const resolvedFile =
+      audioFile ??
+      (exercise.direction === 'en_to_sv'
+        ? resolveSwedishWordAudio(audioTextSv ?? optionText)
+        : undefined)
+    if (resolvedFile) {
+      void audioService.playWord(audioTextSv ?? optionText, resolvedFile, {
+        speed: 'normal',
+      })
+    } else {
+      sfxService.playTapClick()
     }
   }
 
@@ -78,7 +93,7 @@ export function MultipleChoiceExercise({
           <button
             type="button"
             onClick={() => {
-              if (hapticsEnabled) void triggerLightHaptic()
+              if (hapticsEnabled) void triggerSelectionHaptic()
               void audioService.playWord(exercise.promptText, exercise.audioFile, {
                 speed: 'normal',
               })
@@ -119,18 +134,27 @@ export function MultipleChoiceExercise({
               'border-duo-blue bg-duo-blue/12 text-duo-blue dark:bg-duo-blue/20'
           }
 
+          const wrongShake = locked && isSelected && isCorrectResult === false
+
           return (
-            <button
+            <motion.button
               key={option.id}
               type="button"
               role="radio"
               aria-checked={isSelected}
               disabled={locked}
+              animate={wrongShake ? { x: [0, -6, 6, -4, 4, 0] } : { x: 0 }}
+              transition={{ duration: 0.32 }}
               onClick={() =>
-                handleChoose(option.id, option.audioTextSv, option.audioFile)
+                handleChoose(
+                  option.id,
+                  option.text,
+                  option.audioTextSv,
+                  option.audioFile,
+                )
               }
               className={cn(
-                'flex min-h-[54px] w-full items-center gap-3 rounded-2xl border-2 border-b-4 px-4 py-3 text-left font-bold select-none transition-all',
+                'flex min-h-[54px] w-full items-center gap-3 rounded-2xl border-2 border-b-4 px-4 py-3 text-left font-bold select-none transition-colors',
                 !locked && 'active:translate-y-[2px]',
                 cardStateClass,
               )}
@@ -151,7 +175,7 @@ export function MultipleChoiceExercise({
               >
                 {option.text}
               </span>
-            </button>
+            </motion.button>
           )
         })}
       </div>

@@ -10,10 +10,12 @@ import {
   X,
   Zap,
 } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { motion } from 'framer-motion'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { audioService } from '../../core/audio/audioService'
+import { sfxService } from '../../core/audio/sfxService'
 import {
   getDueQueue,
   getPracticeAheadQueue,
@@ -24,8 +26,10 @@ import {
   type RatingPreview,
 } from '../../core/fsrs'
 import {
+  triggerLessonCompleteHaptic,
   triggerLightHaptic,
-  triggerMediumHaptic,
+  triggerSelectionHaptic,
+  triggerWrongHaptic,
 } from '../../core/haptics/hapticsService'
 import type { FsrsRatingKey, Lexeme } from '../../core/types/domain'
 import { seedCurriculumIfNeeded } from '../../data/seed/seedData'
@@ -33,6 +37,7 @@ import { useAppStore } from '../../data/stores/useAppStore'
 import { DuoButton } from '../../ui/components/DuoButton'
 import { DuoCard } from '../../ui/components/DuoCard'
 import { ProgressBar } from '../../ui/components/ProgressBar'
+import { useBackButtonHandler } from '../../ui/hooks/useAndroidBackButton'
 import { cn } from '../../ui/utils/cn'
 
 type FlashcardMode = 'due' | 'weak' | 'ahead'
@@ -95,6 +100,35 @@ export function FlashcardsPage() {
   const [xpEarned, setXpEarned] = useState(0)
   const [latestStreak, setLatestStreak] = useState(0)
   const [missedItems, setMissedItems] = useState<QueuedFlashcardItem[]>([])
+
+  const [exitConfirmOpen, setExitConfirmOpen] = useState(false)
+  const exitDialogRef = useRef<HTMLDialogElement>(null)
+  const pressedOutsideRef = useRef(false)
+
+  useBackButtonHandler(() => {
+    if (exitConfirmOpen) {
+      setExitConfirmOpen(false)
+      return true
+    }
+    if (!loading && !sessionDone && queue.length > 0) {
+      audioService.stop()
+      setExitConfirmOpen(true)
+      return true
+    }
+    audioService.stop()
+    navigate('/review')
+    return true
+  }, true)
+
+  useEffect(() => {
+    const dialog = exitDialogRef.current
+    if (!dialog) return
+    if (exitConfirmOpen && !dialog.open) {
+      dialog.showModal()
+    } else if (!exitConfirmOpen && dialog.open) {
+      dialog.close()
+    }
+  }, [exitConfirmOpen])
 
   const loadQueue = useCallback(async () => {
     setLoading(true)
@@ -159,7 +193,7 @@ export function FlashcardsPage() {
     audioFile: string,
     speed: 'normal' | 'slow',
   ) => {
-    if (hapticsEnabled) void triggerLightHaptic()
+    if (hapticsEnabled) void triggerSelectionHaptic()
     setActiveAudioKey(key)
     await audioService.playWord(textSv, audioFile, { speed })
     window.setTimeout(() => {
@@ -167,11 +201,26 @@ export function FlashcardsPage() {
     }, 650)
   }
 
+  const handleFlipCard = () => {
+    if (submitting) return
+    if (hapticsEnabled) void triggerSelectionHaptic()
+    sfxService.playTapClick()
+    setFlipped((prev) => !prev)
+  }
+
+  const handleCardSurfaceClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement | null
+    if (target?.closest('button, a, input, [role="button"]')) {
+      return
+    }
+    handleFlipCard()
+  }
+
   const handleRate = async (rating: FsrsRatingKey) => {
     if (!currentItem || submitting) return
     setSubmitting(true)
     if (hapticsEnabled) {
-      if (rating === 'again') void triggerMediumHaptic()
+      if (rating === 'again') void triggerWrongHaptic()
       else void triggerLightHaptic()
     }
     audioService.stop()
@@ -192,6 +241,8 @@ export function FlashcardsPage() {
       }
 
       if (currentIndex + 1 >= queue.length) {
+        sfxService.playLessonCompleteFanfare()
+        if (hapticsEnabled) void triggerLessonCompleteHaptic()
         setSessionDone(true)
       } else {
         setCurrentIndex((idx) => idx + 1)
@@ -243,6 +294,18 @@ export function FlashcardsPage() {
 
   const accuracyPercent =
     reviewedCount > 0 ? Math.round((correctCount / reviewedCount) * 100) : 100
+
+  const isPointerOutsideExitDialog = (e: React.PointerEvent<HTMLDialogElement>) => {
+    const dialog = exitDialogRef.current
+    if (!dialog) return false
+    const rect = dialog.getBoundingClientRect()
+    return (
+      e.clientX < rect.left ||
+      e.clientX > rect.right ||
+      e.clientY < rect.top ||
+      e.clientY > rect.bottom
+    )
+  }
 
   return (
     <div
@@ -353,9 +416,14 @@ export function FlashcardsPage() {
           <div className="flex flex-1 flex-col justify-between py-4">
             <div className="space-y-4">
               <div className="text-center">
-                <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-3xl bg-duo-green/20 text-duo-green">
+                <motion.div
+                  initial={{ scale: 0.75, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ type: 'spring', stiffness: 280, damping: 20 }}
+                  className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-3xl bg-duo-green/20 text-duo-green"
+                >
                   <CheckCircle2 className="h-10 w-10" aria-hidden="true" />
-                </div>
+                </motion.div>
                 <h1 className="text-2xl font-extrabold text-[#3C3C3C] dark:text-white">
                   {t('review.flashcards.summaryTitle')}
                 </h1>
@@ -447,236 +515,302 @@ export function FlashcardsPage() {
           </div>
         )}
 
-        {/* Active Flashcard View */}
+        {/* Active Flashcard View with 3D Flip + Instant 1-Tap FSRS Grading */}
         {!loading && !sessionDone && currentItem && (
           <div className="flex flex-1 flex-col justify-between gap-4">
-            <DuoCard elevated className="flex flex-1 flex-col justify-between gap-5 p-5">
-              {/* Front Header & Badges */}
-              <div className="space-y-4 text-center">
-                <div className="flex flex-wrap items-center justify-center gap-2">
-                  <span className="rounded-lg bg-duo-blue/15 px-2.5 py-1 text-xs font-extrabold text-duo-blue uppercase">
-                    {currentItem.lexeme.partOfSpeech}
-                  </span>
-                  {currentItem.lexeme.gender && !flipped && (
-                    <button
-                      type="button"
-                      onClick={() => setShowGenderHint((prev) => !prev)}
-                      className="min-h-[44px] rounded-xl border-2 border-border-light px-3 text-xs font-extrabold text-[#777777] dark:border-border-dark dark:text-[#AFAFAF]"
-                    >
-                      {showGenderHint
-                        ? t('review.flashcards.hideGenderHint')
-                        : t('review.flashcards.showGenderHint')}
-                    </button>
-                  )}
-                  {(flipped || showGenderHint) && currentItem.lexeme.gender && (
-                    <span
-                      className={cn(
-                        'rounded-lg px-2.5 py-1 text-xs font-extrabold uppercase',
-                        currentItem.lexeme.gender === 'en'
-                          ? 'bg-duo-blue/15 text-duo-blue'
-                          : 'bg-duo-purple/20 text-duo-purple',
-                      )}
-                    >
-                      {currentItem.lexeme.gender}
-                    </span>
-                  )}
-                </div>
-
-                {/* Big Swedish Word */}
-                <div className="pt-2">
-                  <h1
-                    lang="sv"
-                    className="text-3xl font-extrabold tracking-tight text-[#3C3C3C] dark:text-white"
+            <div className="perspective-1000 flex flex-1 flex-col">
+              <motion.div
+                key={`${currentItem.lexeme.id}-${flipped ? 'back' : 'front'}`}
+                initial={{
+                  rotateY: flipped ? -20 : 20,
+                  scale: 0.98,
+                  opacity: 0.5,
+                }}
+                animate={{ rotateY: 0, scale: 1, opacity: 1 }}
+                transition={{ duration: 0.16, ease: 'easeOut' }}
+                onClick={handleCardSurfaceClick}
+                className="preserve-3d flex flex-1 cursor-pointer flex-col"
+              >
+                  <DuoCard
+                    elevated
+                    className="flex flex-1 flex-col justify-between gap-5 p-5"
                   >
-                    {currentItem.lexeme.sv}
-                  </h1>
-                  <p className="mt-1 text-sm font-bold text-[#777777] dark:text-[#AFAFAF]">
-                    {currentItem.lexeme.ipa}
-                  </p>
-                </div>
-
-                {/* Normal & Turtle Audio Buttons */}
-                <div className="flex flex-wrap items-center justify-center gap-3">
-                  <DuoButton
-                    variant="blue"
-                    size="md"
-                    className="whitespace-nowrap"
-                    onClick={() =>
-                      void playClip(
-                        'front-normal',
-                        currentItem.lexeme.sv,
-                        currentItem.lexeme.audioFile,
-                        'normal',
-                      )
-                    }
-                  >
-                    <Volume2 className="h-5 w-5" aria-hidden="true" />
-                    <span>{t('review.flashcards.playNormal')}</span>
-                  </DuoButton>
-
-                  <DuoButton
-                    variant={
-                      activeAudioKey === 'front-slow' ? 'purple' : 'neutral'
-                    }
-                    size="md"
-                    className="whitespace-nowrap"
-                    onClick={() =>
-                      void playClip(
-                        'front-slow',
-                        currentItem.lexeme.sv,
-                        currentItem.lexeme.audioFile,
-                        'slow',
-                      )
-                    }
-                  >
-                    <Turtle className="h-5 w-5" aria-hidden="true" />
-                    <span>{t('review.flashcards.playSlow')}</span>
-                  </DuoButton>
-                </div>
-              </div>
-
-              {/* Back Answer Reveal */}
-              {!flipped ? (
-                <p className="pb-2 text-center text-xs font-bold text-[#777777] dark:text-[#AFAFAF]">
-                  {t('review.flashcards.tapPrompt')}
-                </p>
-              ) : (
-                <div className="space-y-4 border-t-2 border-border-light pt-4 dark:border-border-dark">
-                  <div className="text-center">
-                    <p className="text-2xl font-extrabold text-duo-green">
-                      {currentItem.lexeme.en}
-                    </p>
-                    {inflectionsLine && (
-                      <p className="mt-1 text-xs font-bold text-[#777777] dark:text-[#AFAFAF]">
-                        {t('review.flashcards.inflectionsLabel')}:{' '}
-                        <span lang="sv" className="text-[#3C3C3C] dark:text-white">
-                          {inflectionsLine}
+                    {/* Header & Word */}
+                    <div className="space-y-4 text-center">
+                      <div className="flex flex-wrap items-center justify-center gap-2">
+                        <span className="rounded-lg bg-duo-blue/15 px-2.5 py-1 text-xs font-extrabold text-duo-blue uppercase">
+                          {currentItem.lexeme.partOfSpeech}
                         </span>
-                      </p>
-                    )}
-                  </div>
+                        {currentItem.lexeme.gender && !flipped && (
+                          <button
+                            type="button"
+                            onClick={() => setShowGenderHint((prev) => !prev)}
+                            className="min-h-[44px] rounded-xl border-2 border-border-light px-3 text-xs font-extrabold text-[#777777] dark:border-border-dark dark:text-[#AFAFAF]"
+                          >
+                            {showGenderHint
+                              ? t('review.flashcards.hideGenderHint')
+                              : t('review.flashcards.showGenderHint')}
+                          </button>
+                        )}
+                        {(flipped || showGenderHint) && currentItem.lexeme.gender && (
+                          <span
+                            className={cn(
+                              'rounded-lg px-2.5 py-1 text-xs font-extrabold uppercase',
+                              currentItem.lexeme.gender === 'en'
+                                ? 'bg-duo-blue/15 text-duo-blue'
+                                : 'bg-duo-purple/20 text-duo-purple',
+                            )}
+                          >
+                            {currentItem.lexeme.gender}
+                          </span>
+                        )}
+                      </div>
 
-                  {/* Natural Phrase Chunks */}
-                  <div className="space-y-2">
-                    <p className="text-[11px] font-extrabold tracking-wide text-[#777777] uppercase dark:text-[#AFAFAF]">
-                      {t('review.flashcards.chunksLabel')}
-                    </p>
-                    {currentItem.lexeme.chunks.map((chunk) => (
-                      <div
-                        key={chunk.id}
-                        className="flex items-center justify-between gap-2 rounded-xl border border-border-light bg-canvas-light p-2.5 dark:border-border-dark dark:bg-canvas-dark"
-                      >
-                        <div className="min-w-0">
-                          <p
-                            lang="sv"
-                            className="text-sm font-extrabold text-[#3C3C3C] dark:text-white"
-                          >
-                            {chunk.sv}
+                      {/* Big Swedish Word */}
+                      <div className="pt-1">
+                        <h1
+                          lang="sv"
+                          className="text-3xl font-extrabold tracking-tight text-[#3C3C3C] dark:text-white"
+                        >
+                          {currentItem.lexeme.sv}
+                        </h1>
+                        <p className="mt-1 text-sm font-bold text-[#777777] dark:text-[#AFAFAF]">
+                          {currentItem.lexeme.ipa}
+                        </p>
+                      </div>
+
+                      {/* Normal & Turtle Audio Buttons */}
+                      <div className="flex flex-wrap items-center justify-center gap-3">
+                        <DuoButton
+                          variant="blue"
+                          size="md"
+                          className="whitespace-nowrap"
+                          onClick={() =>
+                            void playClip(
+                              'front-normal',
+                              currentItem.lexeme.sv,
+                              currentItem.lexeme.audioFile,
+                              'normal',
+                            )
+                          }
+                        >
+                          <Volume2 className="h-5 w-5" aria-hidden="true" />
+                          <span>{t('review.flashcards.playNormal')}</span>
+                        </DuoButton>
+
+                        <DuoButton
+                          variant={
+                            activeAudioKey === 'front-slow' ? 'purple' : 'neutral'
+                          }
+                          size="md"
+                          className="whitespace-nowrap"
+                          onClick={() =>
+                            void playClip(
+                              'front-slow',
+                              currentItem.lexeme.sv,
+                              currentItem.lexeme.audioFile,
+                              'slow',
+                            )
+                          }
+                        >
+                          <Turtle className="h-5 w-5" aria-hidden="true" />
+                          <span>{t('review.flashcards.playSlow')}</span>
+                        </DuoButton>
+                      </div>
+                    </div>
+
+                    {/* Front Reveal Trigger OR Back Answer */}
+                    {!flipped ? (
+                      <div className="space-y-2.5 border-t-2 border-dashed border-border-light pt-4 text-center dark:border-border-dark">
+                        <p className="text-xs font-bold text-[#777777] dark:text-[#AFAFAF]">
+                          {t('review.flashcards.tapPrompt')}
+                        </p>
+                        <DuoButton
+                          variant="neutral"
+                          size="md"
+                          fullWidth
+                          withHaptic={false}
+                          onClick={handleFlipCard}
+                        >
+                          <Eye className="h-4 w-4" aria-hidden="true" />
+                          <span>{t('review.flashcards.showAnswer')}</span>
+                        </DuoButton>
+                      </div>
+                    ) : (
+                      <div className="space-y-4 border-t-2 border-border-light pt-4 dark:border-border-dark">
+                        <div className="text-center">
+                          <p className="text-2xl font-extrabold text-duo-green">
+                            {currentItem.lexeme.en}
                           </p>
-                          <p className="text-xs font-semibold text-[#777777] dark:text-[#AFAFAF]">
-                            {chunk.en}
-                          </p>
+                          {inflectionsLine && (
+                            <p className="mt-1 text-xs font-bold text-[#777777] dark:text-[#AFAFAF]">
+                              {t('review.flashcards.inflectionsLabel')}:{' '}
+                              <span
+                                lang="sv"
+                                className="text-[#3C3C3C] dark:text-white"
+                              >
+                                {inflectionsLine}
+                              </span>
+                            </p>
+                          )}
                         </div>
-                        <div className="flex shrink-0 items-center gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              void playClip(
-                                `${chunk.id}-normal`,
-                                chunk.sv,
-                                chunk.audioFile,
-                                'normal',
-                              )
-                            }
-                            aria-label={t('review.flashcards.playChunkNormal', {
-                              text: chunk.sv,
-                            })}
-                            className={cn(
-                              'flex h-11 w-11 items-center justify-center rounded-xl border-2 border-b-4 transition-transform active:translate-y-[2px]',
-                              activeAudioKey === `${chunk.id}-normal`
-                                ? 'border-duo-blue-lip bg-duo-blue text-white'
-                                : 'border-border-light bg-card-light text-duo-blue dark:border-border-dark dark:bg-card-dark',
-                            )}
-                          >
-                            <Volume2 className="h-4 w-4" aria-hidden="true" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              void playClip(
-                                `${chunk.id}-slow`,
-                                chunk.sv,
-                                chunk.audioFile,
-                                'slow',
-                              )
-                            }
-                            aria-label={t('review.flashcards.playChunkSlow', {
-                              text: chunk.sv,
-                            })}
-                            className={cn(
-                              'flex h-11 w-11 items-center justify-center rounded-xl border-2 border-b-4 transition-transform active:translate-y-[2px]',
-                              activeAudioKey === `${chunk.id}-slow`
-                                ? 'border-duo-purple-lip bg-duo-purple text-[#1F1726]'
-                                : 'border-border-light bg-card-light text-duo-purple dark:border-border-dark dark:bg-card-dark',
-                            )}
-                          >
-                            <Turtle className="h-4 w-4" aria-hidden="true" />
-                          </button>
+
+                        {/* Natural Phrase Chunks */}
+                        <div className="space-y-2">
+                          <p className="text-[11px] font-extrabold tracking-wide text-[#777777] uppercase dark:text-[#AFAFAF]">
+                            {t('review.flashcards.chunksLabel')}
+                          </p>
+                          {currentItem.lexeme.chunks.map((chunk) => (
+                            <div
+                              key={chunk.id}
+                              className="flex items-center justify-between gap-2 rounded-xl border border-border-light bg-canvas-light p-2.5 dark:border-border-dark dark:bg-canvas-dark"
+                            >
+                              <div className="min-w-0">
+                                <p
+                                  lang="sv"
+                                  className="text-sm font-extrabold text-[#3C3C3C] dark:text-white"
+                                >
+                                  {chunk.sv}
+                                </p>
+                                <p className="text-xs font-semibold text-[#777777] dark:text-[#AFAFAF]">
+                                  {chunk.en}
+                                </p>
+                              </div>
+                              <div className="flex shrink-0 items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    void playClip(
+                                      `${chunk.id}-normal`,
+                                      chunk.sv,
+                                      chunk.audioFile,
+                                      'normal',
+                                    )
+                                  }
+                                  aria-label={t('review.flashcards.playChunkNormal', {
+                                    text: chunk.sv,
+                                  })}
+                                  className={cn(
+                                    'flex h-11 w-12 items-center justify-center rounded-xl border-2 border-b-4 transition-transform active:translate-y-[2px]',
+                                    activeAudioKey === `${chunk.id}-normal`
+                                      ? 'border-duo-blue-lip bg-duo-blue text-white'
+                                      : 'border-border-light bg-card-light text-duo-blue dark:border-border-dark dark:bg-card-dark',
+                                  )}
+                                >
+                                  <Volume2 className="h-4 w-4" aria-hidden="true" />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    void playClip(
+                                      `${chunk.id}-slow`,
+                                      chunk.sv,
+                                      chunk.audioFile,
+                                      'slow',
+                                    )
+                                  }
+                                  aria-label={t('review.flashcards.playChunkSlow', {
+                                    text: chunk.sv,
+                                  })}
+                                  className={cn(
+                                    'flex h-11 w-12 items-center justify-center rounded-xl border-2 border-b-4 transition-transform active:translate-y-[2px]',
+                                    activeAudioKey === `${chunk.id}-slow`
+                                      ? 'border-duo-purple-lip bg-duo-purple text-[#1F1726]'
+                                      : 'border-border-light bg-card-light text-duo-purple dark:border-border-dark dark:bg-card-dark',
+                                  )}
+                                >
+                                  <Turtle className="h-4 w-4" aria-hidden="true" />
+                                </button>
+                              </div>
+                            </div>
+                          ))}
                         </div>
                       </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </DuoCard>
+                    )}
+                  </DuoCard>
+              </motion.div>
+            </div>
 
-            {/* Bottom Action Area */}
-            {!flipped ? (
-              <DuoButton
-                variant="green"
-                size="lg"
-                fullWidth
-                onClick={() => {
-                  if (hapticsEnabled) void triggerLightHaptic()
-                  setFlipped(true)
-                }}
-              >
-                <Eye className="h-5 w-5" aria-hidden="true" />
-                <span>{t('review.flashcards.showAnswer')}</span>
-              </DuoButton>
-            ) : (
-              <div className="space-y-2">
-                <p className="text-center text-xs font-extrabold text-[#777777] dark:text-[#AFAFAF]">
-                  {t('review.flashcards.ratePrompt')}
-                </p>
-                <div className="grid grid-cols-4 gap-2">
-                  {(['again', 'hard', 'good', 'easy'] as const).map((rating) => {
-                    const meta = RATING_STYLES[rating]
-                    const preview = previewMap.get(rating)
-                    return (
-                      <DuoButton
-                        key={rating}
-                        variant={meta.variant}
-                        size="sm"
-                        disabled={submitting}
-                        onClick={() => void handleRate(rating)}
-                        className="min-h-[58px] flex-col gap-0.5 px-1.5 py-2"
-                      >
-                        <span className="text-xs font-extrabold">
-                          {t(meta.labelKey)}
-                        </span>
-                        <span className="text-[11px] font-bold opacity-90 normal-case">
-                          {preview?.label ?? '—'}
-                        </span>
-                      </DuoButton>
-                    )
-                  })}
-                </div>
+            {/* Always-Visible 4 FSRS Rating Buttons (Instant 1-Tap Grading) */}
+            <div className="space-y-2">
+              <p className="text-center text-xs font-extrabold text-[#777777] dark:text-[#AFAFAF]">
+                {t('review.flashcards.ratePrompt')}
+              </p>
+              <div className="grid grid-cols-4 gap-2">
+                {(['again', 'hard', 'good', 'easy'] as const).map((rating) => {
+                  const meta = RATING_STYLES[rating]
+                  const preview = previewMap.get(rating)
+                  return (
+                    <DuoButton
+                      key={rating}
+                      variant={meta.variant}
+                      size="sm"
+                      disabled={submitting}
+                      onClick={() => void handleRate(rating)}
+                      className="min-h-[58px] flex-col gap-0.5 px-1.5 py-2"
+                    >
+                      <span className="text-xs font-extrabold">
+                        {t(meta.labelKey)}
+                      </span>
+                      <span className="text-[11px] font-bold opacity-90 normal-case">
+                        {preview?.label ?? '—'}
+                      </span>
+                    </DuoButton>
+                  )
+                })}
               </div>
-            )}
+            </div>
           </div>
         )}
       </div>
+
+      {/* Hardware Back Exit Confirmation Dialog */}
+      <dialog
+        ref={exitDialogRef}
+        aria-labelledby="flashcard-exit-title"
+        closedby="any"
+        onClose={() => setExitConfirmOpen(false)}
+        onPointerDown={(e) => {
+          pressedOutsideRef.current = isPointerOutsideExitDialog(e)
+        }}
+        onPointerUp={(e) => {
+          if (pressedOutsideRef.current && isPointerOutsideExitDialog(e)) {
+            setExitConfirmOpen(false)
+          }
+          pressedOutsideRef.current = false
+        }}
+        className="m-auto w-[calc(100%-24px)] max-w-sm rounded-3xl border-2 border-border-light bg-canvas-light p-5 text-[#3C3C3C] shadow-2xl dark:border-border-dark dark:bg-canvas-dark dark:text-white"
+      >
+        <h1
+          id="flashcard-exit-title"
+          className="text-lg font-extrabold text-[#3C3C3C] dark:text-white"
+        >
+          {t('review.flashcards.exitConfirmTitle')}
+        </h1>
+        <p className="mt-1.5 text-sm font-semibold text-[#777777] dark:text-[#AFAFAF]">
+          {t('review.flashcards.exitConfirmBody')}
+        </p>
+        <div className="mt-5 space-y-2.5">
+          <DuoButton
+            variant="blue"
+            fullWidth
+            autoFocus
+            onClick={() => setExitConfirmOpen(false)}
+          >
+            {t('review.flashcards.exitKeepGoing')}
+          </DuoButton>
+          <DuoButton
+            variant="red"
+            fullWidth
+            onClick={() => {
+              setExitConfirmOpen(false)
+              handleExit()
+            }}
+          >
+            {t('review.flashcards.exitQuit')}
+          </DuoButton>
+        </div>
+      </dialog>
     </div>
   )
 }
