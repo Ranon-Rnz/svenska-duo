@@ -22,8 +22,10 @@ android/local.properties
 
 # Python Content Pipeline
 content-pipeline/.venv/
+scripts/content-pipeline/.venv/
 __pycache__/
 *.pyc
+.pytest_cache/
 
 # Logs & Editor Temp Files
 npm-debug.log*

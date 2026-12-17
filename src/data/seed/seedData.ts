@@ -1,303 +1,217 @@
+import {
+  computeStreakFromReviewLogs,
+  createInitialUserStats,
+  createNewFsrsCardSync,
+  getFsrsScheduler,
+  toLocalDateKey,
+} from '../../core/fsrs'
 import type {
+  CourseUnit,
+  CurriculumBundle,
   FSRSCardRecord,
-  HeatmapDay,
-  LessonNode,
+  LessonNodeSpec,
   LessonProgress,
   Lexeme,
+  MinimalPair,
   UserStats,
 } from '../../core/types/domain'
+import rawStarterBundle from '../curriculum/section-a1-starter.json'
 import { db } from '../db'
 
-export const SEED_LEXEMES: Lexeme[] = [
-  {
-    id: 'sv-hund',
-    swedish: 'en hund',
-    english: 'a dog',
-    gender: 'en',
-    partOfSpeech: 'noun',
-    cefr: 'A1',
-    unitId: 'sec1-unit1',
-  },
-  {
-    id: 'sv-hus',
-    swedish: 'ett hus',
-    english: 'a house',
-    gender: 'ett',
-    partOfSpeech: 'noun',
-    cefr: 'A1',
-    unitId: 'sec1-unit1',
-  },
-  {
-    id: 'sv-vatten',
-    swedish: 'vatten',
-    english: 'water',
-    gender: 'ett',
-    partOfSpeech: 'noun',
-    cefr: 'A1',
-    unitId: 'sec1-unit1',
-  },
-  {
-    id: 'sv-tack',
-    swedish: 'tack',
-    english: 'thank you',
-    gender: null,
-    partOfSpeech: 'interjection',
-    cefr: 'A1',
-    unitId: 'sec1-unit1',
-  },
-  {
-    id: 'sv-kaffe',
-    swedish: 'kaffe',
-    english: 'coffee',
-    gender: 'ett',
-    partOfSpeech: 'noun',
-    cefr: 'A1',
-    unitId: 'sec1-unit1',
-  },
-  {
-    id: 'sv-ata',
-    swedish: 'att äta',
-    english: 'to eat',
-    gender: null,
-    partOfSpeech: 'verb',
-    cefr: 'A1',
-    unitId: 'sec1-unit1',
-  },
-]
+export const CURRICULUM_VERSION = '2026-phase1-a1-v1'
 
-const NOW_ISO = '2026-12-17T08:00:00.000Z'
+export const STARTER_BUNDLE = rawStarterBundle as CurriculumBundle
 
-export const SEED_CARDS: FSRSCardRecord[] = [
-  {
-    id: 'card-sv-hund',
-    lexemeId: 'sv-hund',
-    due: NOW_ISO,
-    stability: 18.4,
-    difficulty: 3.1,
-    elapsedDays: 5,
-    scheduledDays: 18,
-    reps: 5,
-    lapses: 0,
-    state: 2,
-    lastReview: '2026-12-10T08:00:00.000Z',
-    bucket: 'mastered',
-    strengthPercent: 88,
-  },
-  {
-    id: 'card-sv-hus',
-    lexemeId: 'sv-hus',
-    due: NOW_ISO,
-    stability: 5.2,
-    difficulty: 4.8,
-    elapsedDays: 2,
-    scheduledDays: 5,
-    reps: 3,
-    lapses: 0,
-    state: 2,
-    lastReview: '2026-12-15T08:00:00.000Z',
-    bucket: 'learning',
-    strengthPercent: 54,
-  },
-  {
-    id: 'card-sv-vatten',
-    lexemeId: 'sv-vatten',
-    due: NOW_ISO,
-    stability: 1.4,
-    difficulty: 6.7,
-    elapsedDays: 1,
-    scheduledDays: 1,
-    reps: 4,
-    lapses: 2,
-    state: 3,
-    lastReview: '2026-12-16T08:00:00.000Z',
-    bucket: 'weak',
-    strengthPercent: 24,
-  },
-  {
-    id: 'card-sv-tack',
-    lexemeId: 'sv-tack',
-    due: NOW_ISO,
-    stability: 24.0,
-    difficulty: 2.3,
-    elapsedDays: 7,
-    scheduledDays: 24,
-    reps: 6,
-    lapses: 0,
-    state: 2,
-    lastReview: '2026-12-09T08:00:00.000Z',
-    bucket: 'mastered',
-    strengthPercent: 94,
-  },
-  {
-    id: 'card-sv-kaffe',
-    lexemeId: 'sv-kaffe',
-    due: NOW_ISO,
-    stability: 3.8,
-    difficulty: 4.2,
-    elapsedDays: 1,
-    scheduledDays: 4,
-    reps: 2,
-    lapses: 0,
-    state: 2,
-    lastReview: '2026-12-15T08:00:00.000Z',
-    bucket: 'learning',
-    strengthPercent: 46,
-  },
-  {
-    id: 'card-sv-ata',
-    lexemeId: 'sv-ata',
-    due: NOW_ISO,
-    stability: 1.1,
-    difficulty: 7.1,
-    elapsedDays: 1,
-    scheduledDays: 1,
-    reps: 3,
-    lapses: 2,
-    state: 3,
-    lastReview: '2026-12-16T08:00:00.000Z',
-    bucket: 'weak',
-    strengthPercent: 18,
-  },
-]
-
-export const UNIT_1_PATH_NODES: LessonNode[] = [
-  {
-    id: 'node-1',
-    unitId: 'sec1-unit1',
-    order: 1,
-    title: 'learn.nodes.n1Title',
-    subtitle: 'learn.nodes.n1Sub',
-    kind: 'lesson',
-    status: 'completed',
-    progressPercent: 100,
-    xpReward: 15,
-    offsetX: 0,
-  },
-  {
-    id: 'node-2',
-    unitId: 'sec1-unit1',
-    order: 2,
-    title: 'learn.nodes.n2Title',
-    subtitle: 'learn.nodes.n2Sub',
-    kind: 'lesson',
-    status: 'completed',
-    progressPercent: 100,
-    xpReward: 15,
-    offsetX: -46,
-  },
-  {
-    id: 'node-3',
-    unitId: 'sec1-unit1',
-    order: 3,
-    title: 'learn.nodes.n3Title',
-    subtitle: 'learn.nodes.n3Sub',
-    kind: 'lesson',
-    status: 'active',
-    progressPercent: 35,
-    xpReward: 20,
-    offsetX: -54,
-  },
-  {
-    id: 'node-4',
-    unitId: 'sec1-unit1',
-    order: 4,
-    title: 'learn.nodes.n4Title',
-    subtitle: 'learn.nodes.n4Sub',
-    kind: 'lesson',
-    status: 'locked',
-    progressPercent: 0,
-    xpReward: 20,
-    offsetX: 16,
-  },
-  {
-    id: 'node-5',
-    unitId: 'sec1-unit1',
-    order: 5,
-    title: 'learn.nodes.n5Title',
-    subtitle: 'learn.nodes.n5Sub',
-    kind: 'review',
-    status: 'locked',
-    progressPercent: 0,
-    xpReward: 25,
-    offsetX: 48,
-  },
-  {
-    id: 'node-6',
-    unitId: 'sec1-unit1',
-    order: 6,
-    title: 'learn.nodes.n6Title',
-    subtitle: 'learn.nodes.n6Sub',
-    kind: 'chest',
-    status: 'locked',
-    progressPercent: 0,
-    xpReward: 50,
-    offsetX: 0,
-  },
-]
-
-export const SEED_LESSON_PROGRESS: LessonProgress[] = UNIT_1_PATH_NODES.map(
-  (node) => ({
-    nodeId: node.id,
-    unitId: node.unitId,
-    status: node.status,
-    completedCount: node.status === 'completed' ? 4 : node.status === 'active' ? 1 : 0,
-    totalSteps: 4,
-    lastCompletedAt: node.status === 'completed' ? NOW_ISO : undefined,
-  }),
+export const STARTER_UNITS: CourseUnit[] = STARTER_BUNDLE.sections.flatMap(
+  (section) => section.units,
 )
 
-function buildStubHeatmap(): HeatmapDay[] {
-  const levels: (0 | 1 | 2 | 3 | 4)[] = [
-    0, 1, 2, 0, 3, 2, 1,
-    1, 2, 3, 2, 0, 1, 2,
-    0, 0, 2, 3, 4, 2, 1,
-    2, 1, 3, 4, 2, 1, 0,
-    1, 2, 2, 3, 3, 4, 2,
-    0, 1, 3, 2, 4, 3, 2,
-    2, 3, 4, 2, 3, 4, 1,
-  ]
-  const baseDate = new Date('2026-10-30T00:00:00.000Z')
-  return levels.map((level, idx) => {
-    const d = new Date(baseDate)
-    d.setUTCDate(baseDate.getUTCDate() + idx)
-    return {
-      date: d.toISOString().slice(0, 10),
-      xp: level * 15,
-      level,
+export const STARTER_NODES: LessonNodeSpec[] = STARTER_UNITS.flatMap(
+  (unit) => unit.nodes,
+)
+
+export const STARTER_LEXEMES: Lexeme[] = STARTER_BUNDLE.lexemes
+
+export const STARTER_MINIMAL_PAIRS: MinimalPair[] = STARTER_BUNDLE.minimalPairs
+
+export const DEFAULT_USER_STATS: UserStats = createInitialUserStats()
+
+let seedInFlight: Promise<void> | null = null
+
+export function seedCurriculumIfNeeded(): Promise<void> {
+  if (!seedInFlight) {
+    seedInFlight = runSeedCurriculum().finally(() => {
+      seedInFlight = null
+    })
+  }
+  return seedInFlight
+}
+
+export const ensureSeedData = seedCurriculumIfNeeded
+
+async function runSeedCurriculum(): Promise<void> {
+  const now = new Date()
+  const nowIso = now.toISOString()
+  const todayKey = toLocalDateKey(now)
+
+  const [metaVersion, unitCount, lexemeCount, statsRow, cardCount] =
+    await Promise.all([
+      db.metadata.get('curriculumVersion'),
+      db.units.count(),
+      db.lexemes.count(),
+      db.userStats.get('local-user'),
+      db.fsrsCards.count(),
+    ])
+
+  const curriculumUpToDate =
+    metaVersion?.value === CURRICULUM_VERSION &&
+    unitCount >= STARTER_UNITS.length &&
+    lexemeCount >= STARTER_LEXEMES.length
+
+  if (curriculumUpToDate && statsRow && cardCount > 0) {
+    if (statsRow.lastActiveDate !== todayKey) {
+      const logs = await db.reviewLogs.toArray()
+      const streakDays = computeStreakFromReviewLogs(logs, now)
+      await db.userStats.put({
+        ...statsRow,
+        streakDays,
+        dailyXp: 0,
+        lastActiveDate: todayKey,
+      })
     }
-  })
-}
+    return
+  }
 
-export const SEED_USER_STATS: UserStats = {
-  id: 'local-user',
-  currentCefr: 'A1',
-  streakDays: 4,
-  dailyXp: 0,
-  dailyGoalXp: 50,
-  totalXp: 340,
-  wordsLearned: 6,
-  lastActiveDate: '2026-12-17',
-  heatmap: buildStubHeatmap(),
-}
-
-// Phase 0 Review stub shows 12 due cards until full Phase 1 curriculum lands.
-export const PHASE_0_DUE_STUB_COUNT = 12
-
-export async function ensureSeedData(): Promise<void> {
-  const existingCount = await db.lexemes.count()
-  if (existingCount > 0) return
+  // Resolve async FSRS scheduler before opening the Dexie transaction.
+  const scheduler = await getFsrsScheduler()
 
   await db.transaction(
     'rw',
-    db.lexemes,
-    db.fsrsCards,
-    db.lessonProgress,
-    db.userStats,
+    [
+      db.units,
+      db.lessonNodes,
+      db.lexemes,
+      db.minimalPairs,
+      db.lessonProgress,
+      db.fsrsCards,
+      db.reviewLogs,
+      db.userStats,
+      db.metadata,
+    ],
     async () => {
-      await db.lexemes.bulkPut(SEED_LEXEMES)
-      await db.fsrsCards.bulkPut(SEED_CARDS)
-      await db.lessonProgress.bulkPut(SEED_LESSON_PROGRESS)
-      await db.userStats.put(SEED_USER_STATS)
+      if (!curriculumUpToDate) {
+        await db.units.bulkPut(STARTER_UNITS)
+        await db.lessonNodes.bulkPut(STARTER_NODES)
+        await db.lexemes.bulkPut(STARTER_LEXEMES)
+        await db.minimalPairs.bulkPut(STARTER_MINIMAL_PAIRS)
+      }
+
+      const existingProgress = await db.lessonProgress.toArray()
+      const progressByNode = new Map(
+        existingProgress.map((row) => [row.nodeId, row]),
+      )
+
+      // Migrate legacy Phase 0 node-1..node-6 progress and remove obsolete IDs.
+      const legacyNodeMap: Record<string, string> = {
+        'node-1': 'sec1-unit1-node1',
+        'node-2': 'sec1-unit1-node2',
+        'node-3': 'sec1-unit1-node3',
+        'node-4': 'sec1-unit1-node4',
+        'node-5': 'sec1-unit1-node5',
+        'node-6': 'sec1-unit1-node6',
+      }
+      const legacyIdsToDelete: string[] = []
+      const migratedProgress: LessonProgress[] = []
+      for (const row of existingProgress) {
+        const mappedId = legacyNodeMap[row.nodeId]
+        if (!mappedId) continue
+        legacyIdsToDelete.push(row.nodeId)
+        if (!progressByNode.has(mappedId)) {
+          const migrated: LessonProgress = { ...row, nodeId: mappedId }
+          progressByNode.set(mappedId, migrated)
+          migratedProgress.push(migrated)
+        }
+      }
+      if (legacyIdsToDelete.length > 0) {
+        await db.lessonProgress.bulkDelete(legacyIdsToDelete)
+      }
+      if (migratedProgress.length > 0) {
+        await db.lessonProgress.bulkPut(migratedProgress)
+      }
+
+      const hasAnyActiveOrCompleted = STARTER_NODES.some((node) => {
+        const row = progressByNode.get(node.id)
+        return row?.status === 'active' || row?.status === 'completed'
+      })
+
+      const missingProgress: LessonProgress[] = []
+      for (const node of STARTER_NODES) {
+        if (progressByNode.has(node.id)) continue
+        const isInitialActive = !hasAnyActiveOrCompleted && node.id === 'sec1-unit1-node1'
+        missingProgress.push({
+          nodeId: node.id,
+          unitId: node.unitId,
+          status: isInitialActive ? 'active' : 'locked',
+          completedCount: 0,
+          totalSteps: 4,
+        })
+      }
+      if (missingProgress.length > 0) {
+        await db.lessonProgress.bulkPut(missingProgress)
+      }
+
+      // Seed Unit 1's first 10 words so Anki mode is immediately playable on launch.
+      const existingCards = await db.fsrsCards.toArray()
+      const existingByLexeme = new Set(existingCards.map((c) => c.lexemeId))
+      const unit1StarterTen = STARTER_LEXEMES.filter(
+        (lex) => lex.unitId === 'sec1-unit1',
+      ).slice(0, 10)
+
+      const cardsToSeed: FSRSCardRecord[] = []
+      if (existingCards.length === 0) {
+        for (const lex of unit1StarterTen) {
+          cardsToSeed.push(createNewFsrsCardSync(scheduler, lex.id, now))
+        }
+      } else if (!curriculumUpToDate) {
+        for (const lex of unit1StarterTen) {
+          if (!existingByLexeme.has(lex.id)) {
+            cardsToSeed.push(createNewFsrsCardSync(scheduler, lex.id, now))
+          }
+        }
+      }
+      if (cardsToSeed.length > 0) {
+        await db.fsrsCards.bulkPut(cardsToSeed)
+      }
+
+      const existingStats = await db.userStats.get('local-user')
+      if (!existingStats) {
+        await db.userStats.put(createInitialUserStats(now))
+      } else {
+        const [allCards, allLogs] = await Promise.all([
+          db.fsrsCards.toArray(),
+          db.reviewLogs.toArray(),
+        ])
+        const wordsLearned = allCards.filter((c) => c.reps > 0).length
+        const wordsMastered = allCards.filter((c) => c.bucket === 'mastered').length
+        const isSameDay = existingStats.lastActiveDate === todayKey
+        const nextStreak = isSameDay
+          ? existingStats.streakDays
+          : computeStreakFromReviewLogs(allLogs, now)
+        await db.userStats.put({
+          ...existingStats,
+          streakDays: nextStreak,
+          dailyXp: isSameDay ? existingStats.dailyXp : 0,
+          lastActiveDate: todayKey,
+          wordsLearned,
+          wordsMastered,
+        })
+      }
+
+      await db.metadata.put({
+        key: 'curriculumVersion',
+        value: CURRICULUM_VERSION,
+        updatedAt: nowIso,
+      })
     },
   )
 }

@@ -8,10 +8,14 @@ import {
   Upload,
   Zap,
 } from 'lucide-react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { UserStats } from '../../core/types/domain'
 import { useAppStore } from '../../data/stores/useAppStore'
+import {
+  exportProgressJson,
+  importProgressJson,
+} from '../../data/sync/backupService'
 import { DuoButton } from '../../ui/components/DuoButton'
 import { DuoCard } from '../../ui/components/DuoCard'
 import { ProgressBar } from '../../ui/components/ProgressBar'
@@ -34,7 +38,61 @@ export function ProfilePage({ stats }: ProfilePageProps) {
   const { t } = useTranslation()
   const theme = useAppStore((s) => s.theme)
   const setTheme = useAppStore((s) => s.setTheme)
-  const [backupNotice, setBackupNotice] = useState<string | null>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+  const [backupNotice, setBackupNotice] = useState<{
+    kind: 'success' | 'error'
+    text: string
+  } | null>(null)
+  const [busy, setBusy] = useState(false)
+
+  const handleExport = async () => {
+    setBusy(true)
+    try {
+      const result = await exportProgressJson()
+      setBackupNotice({
+        kind: 'success',
+        text: t('profile.exportSuccess', {
+          filename: result.filename,
+          cards: result.cardCount,
+          reviews: result.reviewCount,
+        }),
+      })
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err)
+      setBackupNotice({
+        kind: 'error',
+        text: t('profile.backupError', { message }),
+      })
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const handleImportFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+    setBusy(true)
+    try {
+      const result = await importProgressJson(file)
+      setBackupNotice({
+        kind: 'success',
+        text: t('profile.importSuccess', {
+          cards: result.cardCount,
+          reviews: result.reviewCount,
+          xp: result.totalXp,
+        }),
+      })
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err)
+      setBackupNotice({
+        kind: 'error',
+        text: t('profile.backupError', { message }),
+      })
+    } finally {
+      setBusy(false)
+    }
+  }
 
   return (
     <div className="space-y-4">
@@ -95,6 +153,13 @@ export function ProfilePage({ stats }: ProfilePageProps) {
             </p>
           </div>
         </div>
+
+        <p className="text-center text-xs font-bold text-[#777777] dark:text-[#AFAFAF]">
+          {t('profile.wordsMasteredLine', {
+            mastered: stats.wordsMastered ?? 0,
+            learned: stats.wordsLearned,
+          })}
+        </p>
       </DuoCard>
 
       {/* Daily XP Goal */}
@@ -188,7 +253,7 @@ export function ProfilePage({ stats }: ProfilePageProps) {
         </div>
       </DuoCard>
 
-      {/* Export / Import JSON Progress Stub */}
+      {/* Export / Import JSON Progress */}
       <DuoCard className="space-y-3">
         <div>
           <h2 className="text-sm font-extrabold text-[#3C3C3C] dark:text-white">
@@ -198,11 +263,20 @@ export function ProfilePage({ stats }: ProfilePageProps) {
             {t('profile.backupDesc')}
           </p>
         </div>
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept=".json,application/json"
+          aria-label={t('profile.importJson')}
+          onChange={(e) => void handleImportFile(e)}
+          className="sr-only"
+        />
         <div className="grid grid-cols-2 gap-2.5">
           <DuoButton
             variant="neutral"
             size="sm"
-            onClick={() => setBackupNotice(t('profile.backupStubNotice'))}
+            disabled={busy}
+            onClick={() => void handleExport()}
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             <span>{t('profile.exportJson')}</span>
@@ -210,7 +284,8 @@ export function ProfilePage({ stats }: ProfilePageProps) {
           <DuoButton
             variant="neutral"
             size="sm"
-            onClick={() => setBackupNotice(t('profile.backupStubNotice'))}
+            disabled={busy}
+            onClick={() => fileInputRef.current?.click()}
           >
             <Upload className="h-4 w-4" aria-hidden="true" />
             <span>{t('profile.importJson')}</span>
@@ -219,9 +294,14 @@ export function ProfilePage({ stats }: ProfilePageProps) {
         {backupNotice && (
           <p
             role="status"
-            className="text-xs font-bold text-duo-blue"
+            className={cn(
+              'rounded-xl border px-3 py-2 text-xs font-bold',
+              backupNotice.kind === 'error'
+                ? 'border-duo-red/40 bg-duo-red/10 text-duo-red'
+                : 'border-duo-green/40 bg-duo-green/10 text-duo-green',
+            )}
           >
-            {backupNotice}
+            {backupNotice.text}
           </p>
         )}
       </DuoCard>

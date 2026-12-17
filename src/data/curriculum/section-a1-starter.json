@@ -1,0 +1,5701 @@
+{
+  "version": 1,
+  "curriculumId": "svenska-a1-starter-v1",
+  "sections": [
+    {
+      "id": "sec1",
+      "cefr": "A1",
+      "title": "Section 1: Swedish Foundations",
+      "description": "High-frequency A1 core covering greetings, en/ett noun gender, present tense verbs, V2 word order, family, and questions.",
+      "units": [
+        {
+          "id": "sec1-unit1",
+          "sectionId": "sec1",
+          "order": 1,
+          "cefr": "A1",
+          "title": "Basics, Greetings & Pronouns",
+          "subtitle": "Polite phrases, subject pronouns & core en/ett nouns",
+          "theme": "greetings-pronouns",
+          "accentColor": "green",
+          "guidebook": [
+            {
+              "id": "u1-gb-1",
+              "title": "En vs. Ett (Swedish Noun Gender)",
+              "summary": "Every Swedish noun belongs to one of two grammatical genders: en-words (~75% of nouns) or ett-words (~25%).",
+              "ruleBullets": [
+                "Always memorize each noun with its indefinite article: en hund (a dog) vs. ett hus (a house).",
+                "People and animals are usually en-words (en man, en kvinna, en katt), though ett barn (a child) is an important ett-word.",
+                "Uncountable mass nouns still have a gender, which shows up in the definite form: vatten → vattnet (ett), kaffe → kaffet (ett)."
+              ],
+              "examples": [
+                {
+                  "id": "u1-gb-1-ex1",
+                  "sv": "En hund dricker vatten i ett hus.",
+                  "en": "A dog drinks water in a house.",
+                  "audioFile": "gb-u1-1-ex1.mp3"
+                },
+                {
+                  "id": "u1-gb-1-ex2",
+                  "sv": "Ett barn läser en bok.",
+                  "en": "A child is reading a book.",
+                  "audioFile": "gb-u1-1-ex2.mp3"
+                }
+              ]
+            },
+            {
+              "id": "u1-gb-2",
+              "title": "Pronouns & Everyday Politeness",
+              "summary": "Swedish pronouns do not change for polite address in daily life—everyone says du.",
+              "ruleBullets": [
+                "Subject pronouns: jag (I), du (you sg.), han (he), hon (she), vi (we), ni (you pl.), de (they — pronounced 'dom').",
+                "Use hej for hello at any time of day, tack for thank you, and varsågod when handing something over or replying to tack."
+              ],
+              "examples": [
+                {
+                  "id": "u1-gb-2-ex1",
+                  "sv": "Hej! Jag heter Erik. Vad heter du?",
+                  "en": "Hi! My name is Erik. What is your name?",
+                  "audioFile": "gb-u1-2-ex1.mp3"
+                },
+                {
+                  "id": "u1-gb-2-ex2",
+                  "sv": "Varsågod, här är ditt kaffe.",
+                  "en": "Here you go, here is your coffee.",
+                  "audioFile": "gb-u1-2-ex2.mp3"
+                }
+              ]
+            },
+            {
+              "id": "u1-gb-3",
+              "title": "Swedish Extra Vowels: Å, Ä, Ö",
+              "summary": "Å, ä, and ö are distinct letters at the end of the Swedish alphabet, not accents on a or o.",
+              "ruleBullets": [
+                "å sounds like the 'aw' in 'law' (hejdå, att gå).",
+                "ä sounds like 'ai' in 'fair' or 'e' in 'bed' (ett äpple, att äta).",
+                "ö is a rounded vowel like 'i' in 'bird' with rounded lips (bröd, mjölk)."
+              ],
+              "examples": [
+                {
+                  "id": "u1-gb-3-ex1",
+                  "sv": "Förlåt, var ligger kaféet?",
+                  "en": "Sorry, where is the café?",
+                  "audioFile": "gb-u1-3-ex1.mp3"
+                }
+              ]
+            }
+          ],
+          "nodes": [
+            {
+              "id": "sec1-unit1-node1",
+              "unitId": "sec1-unit1",
+              "order": 1,
+              "title": "First Greetings",
+              "subtitle": "Hej & Tack",
+              "kind": "lesson",
+              "xpReward": 15,
+              "offsetX": 0,
+              "lexemeIds": [
+                "sv-hej",
+                "sv-hejda",
+                "sv-tack",
+                "sv-forlat",
+                "sv-varsagod",
+                "sv-ursakta",
+                "sv-ja",
+                "sv-nej"
+              ]
+            },
+            {
+              "id": "sec1-unit1-node2",
+              "unitId": "sec1-unit1",
+              "order": 2,
+              "title": "Pronouns & People",
+              "subtitle": "Jag, Du & Vi",
+              "kind": "lesson",
+              "xpReward": 15,
+              "offsetX": -46,
+              "lexemeIds": [
+                "sv-snalla",
+                "sv-jag",
+                "sv-du",
+                "sv-han",
+                "sv-hon",
+                "sv-vi",
+                "sv-ni",
+                "sv-de"
+              ]
+            },
+            {
+              "id": "sec1-unit1-node3",
+              "unitId": "sec1-unit1",
+              "order": 3,
+              "title": "En & Ett Nouns",
+              "subtitle": "Man, Kvinna & Barn",
+              "kind": "lesson",
+              "xpReward": 20,
+              "offsetX": -54,
+              "lexemeIds": [
+                "sv-man",
+                "sv-kvinna",
+                "sv-barn",
+                "sv-pojke",
+                "sv-flicka",
+                "sv-hund"
+              ]
+            },
+            {
+              "id": "sec1-unit1-node4",
+              "unitId": "sec1-unit1",
+              "order": 4,
+              "title": "Café & Home",
+              "subtitle": "Kaffe, Vatten & Hus",
+              "kind": "lesson",
+              "xpReward": 20,
+              "offsetX": 16,
+              "lexemeIds": [
+                "sv-katt",
+                "sv-hus",
+                "sv-vatten",
+                "sv-kaffe",
+                "sv-namn",
+                "sv-bok"
+              ]
+            },
+            {
+              "id": "sec1-unit1-node5",
+              "unitId": "sec1-unit1",
+              "order": 5,
+              "title": "Unit 1 Review",
+              "subtitle": "Mixed Practice",
+              "kind": "review",
+              "xpReward": 25,
+              "offsetX": 48,
+              "lexemeIds": [
+                "sv-hej",
+                "sv-tack",
+                "sv-jag",
+                "sv-man",
+                "sv-barn",
+                "sv-hund",
+                "sv-hus",
+                "sv-vatten"
+              ]
+            },
+            {
+              "id": "sec1-unit1-node6",
+              "unitId": "sec1-unit1",
+              "order": 6,
+              "title": "Unit 1 Chest",
+              "subtitle": "Basics Milestone",
+              "kind": "chest",
+              "xpReward": 50,
+              "offsetX": 0,
+              "lexemeIds": [
+                "sv-hej",
+                "sv-hejda",
+                "sv-tack",
+                "sv-forlat",
+                "sv-varsagod",
+                "sv-ursakta",
+                "sv-ja",
+                "sv-nej",
+                "sv-snalla",
+                "sv-jag",
+                "sv-du",
+                "sv-han",
+                "sv-hon",
+                "sv-vi",
+                "sv-ni",
+                "sv-de",
+                "sv-man",
+                "sv-kvinna",
+                "sv-barn",
+                "sv-pojke",
+                "sv-flicka",
+                "sv-hund",
+                "sv-katt",
+                "sv-hus",
+                "sv-vatten",
+                "sv-kaffe",
+                "sv-namn",
+                "sv-bok"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sec1-unit2",
+          "sectionId": "sec1",
+          "order": 2,
+          "cefr": "A1",
+          "title": "Food, Drink & En/Ett Nouns",
+          "subtitle": "Definite suffixes, noun plurals & adjective agreement",
+          "theme": "food-drink",
+          "accentColor": "blue",
+          "guidebook": [
+            {
+              "id": "u2-gb-1",
+              "title": "Definite Nouns Attach to the End (-en / -et)",
+              "summary": "Swedish does not put 'the' in front of a standalone noun—it attaches the article as a suffix.",
+              "ruleBullets": [
+                "For en-words, add -en (or -n after a vowel): en ost → osten (the cheese), en smörgås → smörgåsen.",
+                "For ett-words, add -et (or -t after a vowel): ett bröd → brödet (the bread), ett äpple → äpplet."
+              ],
+              "examples": [
+                {
+                  "id": "u2-gb-1-ex1",
+                  "sv": "Osten och brödet ligger på bordet.",
+                  "en": "The cheese and the bread are on the table.",
+                  "audioFile": "gb-u2-1-ex1.mp3"
+                },
+                {
+                  "id": "u2-gb-1-ex2",
+                  "sv": "Mjölken är kall och kaffet är varmt.",
+                  "en": "The milk is cold and the coffee is hot.",
+                  "audioFile": "gb-u2-1-ex2.mp3"
+                }
+              ]
+            },
+            {
+              "id": "u2-gb-2",
+              "title": "Adjective Agreement (god / gott / goda)",
+              "summary": "Adjectives match the gender and number of the noun they describe.",
+              "ruleBullets": [
+                "Base form with en-words: en god soppa (a tasty soup), varm mjölk.",
+                "Add -t with ett-words: ett gott bröd (a tasty bread), kallt vatten, varmt te.",
+                "Add -a for plural nouns: goda äpplen (tasty apples), varma smörgåsar."
+              ],
+              "examples": [
+                {
+                  "id": "u2-gb-2-ex1",
+                  "sv": "Jag vill ha ett glas kallt vatten.",
+                  "en": "I would like a glass of cold water.",
+                  "audioFile": "gb-u2-2-ex1.mp3"
+                },
+                {
+                  "id": "u2-gb-2-ex2",
+                  "sv": "Soppan är varm och väldigt god.",
+                  "en": "The soup is warm and very tasty.",
+                  "audioFile": "gb-u2-2-ex2.mp3"
+                }
+              ]
+            }
+          ],
+          "nodes": [
+            {
+              "id": "sec1-unit2-node1",
+              "unitId": "sec1-unit2",
+              "order": 1,
+              "title": "Fruit & Bread",
+              "subtitle": "Äpple, Bröd & Ost",
+              "kind": "lesson",
+              "xpReward": 15,
+              "offsetX": 0,
+              "lexemeIds": [
+                "sv-apple",
+                "sv-brod",
+                "sv-mjolk",
+                "sv-ost",
+                "sv-te",
+                "sv-smorgas",
+                "sv-agg"
+              ]
+            },
+            {
+              "id": "sec1-unit2-node2",
+              "unitId": "sec1-unit2",
+              "order": 2,
+              "title": "Fresh Produce",
+              "subtitle": "Banan, Apelsin & Fisk",
+              "kind": "lesson",
+              "xpReward": 15,
+              "offsetX": -46,
+              "lexemeIds": [
+                "sv-banan",
+                "sv-apelsin",
+                "sv-fisk",
+                "sv-kott",
+                "sv-soppa",
+                "sv-sallad",
+                "sv-potatis"
+              ]
+            },
+            {
+              "id": "sec1-unit2-node3",
+              "unitId": "sec1-unit2",
+              "order": 3,
+              "title": "Meals & Drinks",
+              "subtitle": "Frukost, Lunch & Glas",
+              "kind": "lesson",
+              "xpReward": 20,
+              "offsetX": -54,
+              "lexemeIds": [
+                "sv-socker",
+                "sv-salt",
+                "sv-frukost",
+                "sv-lunch",
+                "sv-middag",
+                "sv-glas",
+                "sv-kopp"
+              ]
+            },
+            {
+              "id": "sec1-unit2-node4",
+              "unitId": "sec1-unit2",
+              "order": 4,
+              "title": "Eating & Flavors",
+              "subtitle": "Äta, Dricka & God",
+              "kind": "lesson",
+              "xpReward": 20,
+              "offsetX": 16,
+              "lexemeIds": [
+                "sv-ata",
+                "sv-dricka",
+                "sv-laga",
+                "sv-god",
+                "sv-varm",
+                "sv-kall",
+                "sv-hungrig"
+              ]
+            },
+            {
+              "id": "sec1-unit2-node5",
+              "unitId": "sec1-unit2",
+              "order": 5,
+              "title": "Unit 2 Review",
+              "subtitle": "Food & Gender Drill",
+              "kind": "review",
+              "xpReward": 25,
+              "offsetX": 48,
+              "lexemeIds": [
+                "sv-apple",
+                "sv-brod",
+                "sv-mjolk",
+                "sv-fisk",
+                "sv-glas",
+                "sv-ata",
+                "sv-dricka",
+                "sv-god"
+              ]
+            },
+            {
+              "id": "sec1-unit2-node6",
+              "unitId": "sec1-unit2",
+              "order": 6,
+              "title": "Unit 2 Chest",
+              "subtitle": "Fika Master",
+              "kind": "chest",
+              "xpReward": 50,
+              "offsetX": 0,
+              "lexemeIds": [
+                "sv-apple",
+                "sv-brod",
+                "sv-mjolk",
+                "sv-ost",
+                "sv-te",
+                "sv-smorgas",
+                "sv-agg",
+                "sv-banan",
+                "sv-apelsin",
+                "sv-fisk",
+                "sv-kott",
+                "sv-soppa",
+                "sv-sallad",
+                "sv-potatis",
+                "sv-socker",
+                "sv-salt",
+                "sv-frukost",
+                "sv-lunch",
+                "sv-middag",
+                "sv-glas",
+                "sv-kopp",
+                "sv-ata",
+                "sv-dricka",
+                "sv-laga",
+                "sv-god",
+                "sv-varm",
+                "sv-kall",
+                "sv-hungrig"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sec1-unit3",
+          "sectionId": "sec1",
+          "order": 3,
+          "cefr": "A1",
+          "title": "Everyday Verbs & V2 Word Order",
+          "subtitle": "Present tense (-ar/-er/-r), V2 placement & negation",
+          "theme": "verbs-v2",
+          "accentColor": "purple",
+          "guidebook": [
+            {
+              "id": "u3-gb-1",
+              "title": "Present Tense Is One Form for All Subjects",
+              "summary": "Swedish verbs never conjugate for I/you/he/we/they—every person uses the exact same verb form.",
+              "ruleBullets": [
+                "Group 1 (-ar): att prata → jag/du/vi pratar; att arbeta → arbetar.",
+                "Group 2 (-er): att läsa → läser; att skriva → skriver; att köpa → köper.",
+                "Group 3 (-r) & irregulars: att bo → bor; att gå → går; att vara → är; att ha → har."
+              ],
+              "examples": [
+                {
+                  "id": "u3-gb-1-ex1",
+                  "sv": "Jag pratar svenska och hon läser en bok.",
+                  "en": "I speak Swedish and she reads a book.",
+                  "audioFile": "gb-u3-1-ex1.mp3"
+                },
+                {
+                  "id": "u3-gb-1-ex2",
+                  "sv": "Vi bor i Sverige och arbetar här.",
+                  "en": "We live in Sweden and work here.",
+                  "audioFile": "gb-u3-1-ex2.mp3"
+                }
+              ]
+            },
+            {
+              "id": "u3-gb-2",
+              "title": "The Golden V2 Rule & Negation with 'inte'",
+              "summary": "In Swedish main clauses, the finite verb ALWAYS occupies position #2, and 'inte' comes right after it.",
+              "ruleBullets": [
+                "Standard order: [Jag] (1) [dricker] (2) [inte] [kaffe].",
+                "If time or place comes first, the subject moves AFTER the verb so the verb stays in slot #2: [Idag] (1) [arbetar] (2) [jag] inte.",
+                "Never say *'Idag jag arbetar'*—invert subject and verb whenever a sentence starts with something other than the subject."
+              ],
+              "examples": [
+                {
+                  "id": "u3-gb-2-ex1",
+                  "sv": "Idag dricker jag inte kaffe.",
+                  "en": "Today I am not drinking coffee.",
+                  "audioFile": "gb-u3-2-ex1.mp3"
+                },
+                {
+                  "id": "u3-gb-2-ex2",
+                  "sv": "Imorgon kommer hon till Stockholm.",
+                  "en": "Tomorrow she is coming to Stockholm.",
+                  "audioFile": "gb-u3-2-ex2.mp3"
+                }
+              ]
+            }
+          ],
+          "nodes": [
+            {
+              "id": "sec1-unit3-node1",
+              "unitId": "sec1-unit3",
+              "order": 1,
+              "title": "Core Action Verbs",
+              "subtitle": "Vara, Ha, Gå & Komma",
+              "kind": "lesson",
+              "xpReward": 15,
+              "offsetX": 0,
+              "lexemeIds": [
+                "sv-vara",
+                "sv-ha",
+                "sv-ga",
+                "sv-komma",
+                "sv-prata",
+                "sv-tala",
+                "sv-lasa"
+              ]
+            },
+            {
+              "id": "sec1-unit3-node2",
+              "unitId": "sec1-unit3",
+              "order": 2,
+              "title": "Daily Habits",
+              "subtitle": "Läsa, Skriva & Sova",
+              "kind": "lesson",
+              "xpReward": 15,
+              "offsetX": -46,
+              "lexemeIds": [
+                "sv-skriva",
+                "sv-sova",
+                "sv-vilja",
+                "sv-kunna",
+                "sv-behova",
+                "sv-tycka-om",
+                "sv-forsta"
+              ]
+            },
+            {
+              "id": "sec1-unit3-node3",
+              "unitId": "sec1-unit3",
+              "order": 3,
+              "title": "Work & Shopping",
+              "subtitle": "Arbeta, Bo & Köpa",
+              "kind": "lesson",
+              "xpReward": 20,
+              "offsetX": -54,
+              "lexemeIds": [
+                "sv-arbeta",
+                "sv-bo",
+                "sv-kopa",
+                "sv-betala",
+                "sv-se",
+                "sv-hora"
+              ]
+            },
+            {
+              "id": "sec1-unit3-node4",
+              "unitId": "sec1-unit3",
+              "order": 4,
+              "title": "Time & Negation",
+              "subtitle": "Idag, Inte & Alltid",
+              "kind": "lesson",
+              "xpReward": 20,
+              "offsetX": 16,
+              "lexemeIds": [
+                "sv-idag",
+                "sv-imorgon",
+                "sv-igar",
+                "sv-nu",
+                "sv-inte",
+                "sv-alltid",
+                "sv-ofta",
+                "sv-aldrig"
+              ]
+            },
+            {
+              "id": "sec1-unit3-node5",
+              "unitId": "sec1-unit3",
+              "order": 5,
+              "title": "Unit 3 Review",
+              "subtitle": "V2 Word Order Check",
+              "kind": "review",
+              "xpReward": 25,
+              "offsetX": 48,
+              "lexemeIds": [
+                "sv-vara",
+                "sv-ha",
+                "sv-ga",
+                "sv-vilja",
+                "sv-forsta",
+                "sv-idag",
+                "sv-inte",
+                "sv-alltid"
+              ]
+            },
+            {
+              "id": "sec1-unit3-node6",
+              "unitId": "sec1-unit3",
+              "order": 6,
+              "title": "Unit 3 Chest",
+              "subtitle": "Verb Fluency",
+              "kind": "chest",
+              "xpReward": 50,
+              "offsetX": 0,
+              "lexemeIds": [
+                "sv-vara",
+                "sv-ha",
+                "sv-ga",
+                "sv-komma",
+                "sv-prata",
+                "sv-tala",
+                "sv-lasa",
+                "sv-skriva",
+                "sv-sova",
+                "sv-vilja",
+                "sv-kunna",
+                "sv-behova",
+                "sv-tycka-om",
+                "sv-forsta",
+                "sv-arbeta",
+                "sv-bo",
+                "sv-kopa",
+                "sv-betala",
+                "sv-se",
+                "sv-hora",
+                "sv-idag",
+                "sv-imorgon",
+                "sv-igar",
+                "sv-nu",
+                "sv-inte",
+                "sv-alltid",
+                "sv-ofta",
+                "sv-aldrig"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sec1-unit4",
+          "sectionId": "sec1",
+          "order": 4,
+          "cefr": "A1",
+          "title": "People, Family, Time & Questions",
+          "subtitle": "Question words, var vs. vart & time expressions",
+          "theme": "family-time-questions",
+          "accentColor": "gold",
+          "guidebook": [
+            {
+              "id": "u4-gb-1",
+              "title": "Question Words & Yes/No Inversion",
+              "summary": "Open questions start with a question word followed immediately by the verb (V2 rule).",
+              "ruleBullets": [
+                "Core question words: vad (what), vem (who), när (when), varför (why), hur (how).",
+                "Var asks about static location (Var bor du? = Where do you live?), while vart asks about movement/direction (Vart går du? = Where are you going?).",
+                "Yes/no questions put the verb first: Dricker du kaffe? (Do you drink coffee?)"
+              ],
+              "examples": [
+                {
+                  "id": "u4-gb-1-ex1",
+                  "sv": "Var bor din familj och när kommer ni?",
+                  "en": "Where does your family live and when are you coming?",
+                  "audioFile": "gb-u4-1-ex1.mp3"
+                },
+                {
+                  "id": "u4-gb-1-ex2",
+                  "sv": "Vart ska ni gå ikväll?",
+                  "en": "Where are you going tonight?",
+                  "audioFile": "gb-u4-1-ex2.mp3"
+                }
+              ]
+            },
+            {
+              "id": "u4-gb-2",
+              "title": "Irregular Family Plurals & Time of Day",
+              "summary": "Several core family nouns change their vowel in the plural (umlaut), and times of day pair with på.",
+              "ruleBullets": [
+                "en bror → bröder (brothers), en syster → systrar (sisters), en son → söner (sons), en dotter → döttrar (daughters).",
+                "Adjective liten (small) is irregular: ett litet barn (singular ett), små barn (plural).",
+                "Habitual time of day uses på + definite noun: på morgonen (in the morning), på kvällen (in the evening)."
+              ],
+              "examples": [
+                {
+                  "id": "u4-gb-2-ex1",
+                  "sv": "På morgonen äter min familj frukost tillsammans.",
+                  "en": "In the morning my family eats breakfast together.",
+                  "audioFile": "gb-u4-2-ex1.mp3"
+                },
+                {
+                  "id": "u4-gb-2-ex2",
+                  "sv": "Hon har två bröder och en liten syster.",
+                  "en": "She has two brothers and a little sister.",
+                  "audioFile": "gb-u4-2-ex2.mp3"
+                }
+              ]
+            }
+          ],
+          "nodes": [
+            {
+              "id": "sec1-unit4-node1",
+              "unitId": "sec1-unit4",
+              "order": 1,
+              "title": "Close Family",
+              "subtitle": "Familj, Mamma & Pappa",
+              "kind": "lesson",
+              "xpReward": 15,
+              "offsetX": 0,
+              "lexemeIds": [
+                "sv-van",
+                "sv-familj",
+                "sv-mamma",
+                "sv-pappa",
+                "sv-syskon",
+                "sv-bror",
+                "sv-syster",
+                "sv-son",
+                "sv-dotter"
+              ]
+            },
+            {
+              "id": "sec1-unit4-node2",
+              "unitId": "sec1-unit4",
+              "order": 2,
+              "title": "Calendar & Hours",
+              "subtitle": "Dag, Vecka & Morgon",
+              "kind": "lesson",
+              "xpReward": 15,
+              "offsetX": -46,
+              "lexemeIds": [
+                "sv-dag",
+                "sv-vecka",
+                "sv-manad",
+                "sv-ar",
+                "sv-morgon",
+                "sv-kvall",
+                "sv-natt",
+                "sv-timme",
+                "sv-klocka"
+              ]
+            },
+            {
+              "id": "sec1-unit4-node3",
+              "unitId": "sec1-unit4",
+              "order": 3,
+              "title": "Question Words",
+              "subtitle": "Vad, Var, När & Hur",
+              "kind": "lesson",
+              "xpReward": 20,
+              "offsetX": -54,
+              "lexemeIds": [
+                "sv-vad",
+                "sv-var",
+                "sv-vart",
+                "sv-nar",
+                "sv-varfor",
+                "sv-vem",
+                "sv-hur"
+              ]
+            },
+            {
+              "id": "sec1-unit4-node4",
+              "unitId": "sec1-unit4",
+              "order": 4,
+              "title": "Describing Things",
+              "subtitle": "Stor, Liten & Ny",
+              "kind": "lesson",
+              "xpReward": 20,
+              "offsetX": 16,
+              "lexemeIds": [
+                "sv-stor",
+                "sv-liten",
+                "sv-ny",
+                "sv-van",
+                "sv-dag",
+                "sv-vad"
+              ]
+            },
+            {
+              "id": "sec1-unit4-node5",
+              "unitId": "sec1-unit4",
+              "order": 5,
+              "title": "Unit 4 Review",
+              "subtitle": "Questions & Time",
+              "kind": "review",
+              "xpReward": 25,
+              "offsetX": 48,
+              "lexemeIds": [
+                "sv-van",
+                "sv-familj",
+                "sv-dag",
+                "sv-morgon",
+                "sv-vad",
+                "sv-var",
+                "sv-nar",
+                "sv-hur"
+              ]
+            },
+            {
+              "id": "sec1-unit4-node6",
+              "unitId": "sec1-unit4",
+              "order": 6,
+              "title": "Unit 4 Chest",
+              "subtitle": "A1 Section 1 Complete",
+              "kind": "chest",
+              "xpReward": 50,
+              "offsetX": 0,
+              "lexemeIds": [
+                "sv-van",
+                "sv-familj",
+                "sv-mamma",
+                "sv-pappa",
+                "sv-syskon",
+                "sv-bror",
+                "sv-syster",
+                "sv-son",
+                "sv-dotter",
+                "sv-dag",
+                "sv-vecka",
+                "sv-manad",
+                "sv-ar",
+                "sv-morgon",
+                "sv-kvall",
+                "sv-natt",
+                "sv-timme",
+                "sv-klocka",
+                "sv-vad",
+                "sv-var",
+                "sv-vart",
+                "sv-nar",
+                "sv-varfor",
+                "sv-vem",
+                "sv-hur",
+                "sv-stor",
+                "sv-liten",
+                "sv-ny"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "lexemes": [
+    {
+      "id": "sv-hej",
+      "sv": "hej",
+      "en": "hello, hi",
+      "partOfSpeech": "interjection",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/hɛj/",
+      "frequencyRank": 42,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-hej.mp3",
+      "distractors": [
+        "hejdå",
+        "tack",
+        "nej"
+      ],
+      "chunks": [
+        {
+          "id": "sv-hej-c1",
+          "sv": "Hej, hur mår du?",
+          "en": "Hi, how are you?",
+          "audioFile": "sv-hej-c1.mp3"
+        },
+        {
+          "id": "sv-hej-c2",
+          "sv": "Hej och välkommen!",
+          "en": "Hello and welcome!",
+          "audioFile": "sv-hej-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-hejda",
+      "sv": "hejdå",
+      "en": "goodbye",
+      "partOfSpeech": "interjection",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/hɛjˈdoː/",
+      "frequencyRank": 185,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-hejda.mp3",
+      "distractors": [
+        "hej",
+        "förlåt",
+        "varsågod"
+      ],
+      "chunks": [
+        {
+          "id": "sv-hejda-c1",
+          "sv": "Hejdå, vi ses imorgon!",
+          "en": "Goodbye, see you tomorrow!",
+          "audioFile": "sv-hejda-c1.mp3"
+        },
+        {
+          "id": "sv-hejda-c2",
+          "sv": "Han säger hejdå nu.",
+          "en": "He says goodbye now.",
+          "audioFile": "sv-hejda-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-tack",
+      "sv": "tack",
+      "en": "thank you",
+      "partOfSpeech": "interjection",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/takː/",
+      "frequencyRank": 58,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-tack.mp3",
+      "distractors": [
+        "hej",
+        "varsågod",
+        "förlåt"
+      ],
+      "chunks": [
+        {
+          "id": "sv-tack-c1",
+          "sv": "Tack så mycket!",
+          "en": "Thank you very much!",
+          "audioFile": "sv-tack-c1.mp3"
+        },
+        {
+          "id": "sv-tack-c2",
+          "sv": "Ja, tack gärna.",
+          "en": "Yes, thank you gladly.",
+          "audioFile": "sv-tack-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-forlat",
+      "sv": "förlåt",
+      "en": "sorry, forgive me",
+      "partOfSpeech": "interjection",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/fœˈɭoːt/",
+      "frequencyRank": 210,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-forlat.mp3",
+      "distractors": [
+        "tack",
+        "varsågod",
+        "ursäkta"
+      ],
+      "chunks": [
+        {
+          "id": "sv-forlat-c1",
+          "sv": "Förlåt, jag förstår inte.",
+          "en": "Sorry, I do not understand.",
+          "audioFile": "sv-forlat-c1.mp3"
+        },
+        {
+          "id": "sv-forlat-c2",
+          "sv": "Förlåt att jag kommer sent.",
+          "en": "Sorry that I am arriving late.",
+          "audioFile": "sv-forlat-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-varsagod",
+      "sv": "varsågod",
+      "en": "you're welcome, here you go",
+      "partOfSpeech": "phrase",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈvɑːʂɔɡuːd/",
+      "frequencyRank": 245,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-varsagod.mp3",
+      "distractors": [
+        "tack",
+        "förlåt",
+        "snälla"
+      ],
+      "chunks": [
+        {
+          "id": "sv-varsagod-c1",
+          "sv": "Varsågod, här är ditt kaffe.",
+          "en": "Here you go, here is your coffee.",
+          "audioFile": "sv-varsagod-c1.mp3"
+        },
+        {
+          "id": "sv-varsagod-c2",
+          "sv": "Tack! — Varsågod!",
+          "en": "Thank you! — You're welcome!",
+          "audioFile": "sv-varsagod-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-ursakta",
+      "sv": "ursäkta",
+      "en": "excuse me",
+      "partOfSpeech": "interjection",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ʉːˈʂɛkta/",
+      "frequencyRank": 260,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-ursakta.mp3",
+      "distractors": [
+        "förlåt",
+        "hej",
+        "hejdå"
+      ],
+      "chunks": [
+        {
+          "id": "sv-ursakta-c1",
+          "sv": "Ursäkta, var ligger stationen?",
+          "en": "Excuse me, where is the station?",
+          "audioFile": "sv-ursakta-c1.mp3"
+        },
+        {
+          "id": "sv-ursakta-c2",
+          "sv": "Ursäkta, talar du svenska?",
+          "en": "Excuse me, do you speak Swedish?",
+          "audioFile": "sv-ursakta-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-ja",
+      "sv": "ja",
+      "en": "yes",
+      "partOfSpeech": "interjection",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/jɑː/",
+      "frequencyRank": 19,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-ja.mp3",
+      "distractors": [
+        "nej",
+        "inte",
+        "och"
+      ],
+      "chunks": [
+        {
+          "id": "sv-ja-c1",
+          "sv": "Ja, det stämmer.",
+          "en": "Yes, that is right.",
+          "audioFile": "sv-ja-c1.mp3"
+        },
+        {
+          "id": "sv-ja-c2",
+          "sv": "Ja, jag vill ha vatten.",
+          "en": "Yes, I would like water.",
+          "audioFile": "sv-ja-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-nej",
+      "sv": "nej",
+      "en": "no",
+      "partOfSpeech": "interjection",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/nɛj/",
+      "frequencyRank": 28,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-nej.mp3",
+      "distractors": [
+        "ja",
+        "inte",
+        "tack"
+      ],
+      "chunks": [
+        {
+          "id": "sv-nej-c1",
+          "sv": "Nej, tack.",
+          "en": "No, thank you.",
+          "audioFile": "sv-nej-c1.mp3"
+        },
+        {
+          "id": "sv-nej-c2",
+          "sv": "Nej, jag dricker inte kaffe.",
+          "en": "No, I do not drink coffee.",
+          "audioFile": "sv-nej-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-snalla",
+      "sv": "snälla",
+      "en": "please",
+      "partOfSpeech": "adverb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈsnɛlːa/",
+      "frequencyRank": 175,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-snalla.mp3",
+      "distractors": [
+        "tack",
+        "förlåt",
+        "alltid"
+      ],
+      "chunks": [
+        {
+          "id": "sv-snalla-c1",
+          "sv": "Snälla, prata lite långsammare.",
+          "en": "Please, speak a little slower.",
+          "audioFile": "sv-snalla-c1.mp3"
+        },
+        {
+          "id": "sv-snalla-c2",
+          "sv": "Kan du hjälpa mig, snälla?",
+          "en": "Can you help me, please?",
+          "audioFile": "sv-snalla-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-jag",
+      "sv": "jag",
+      "en": "I",
+      "partOfSpeech": "pronoun",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/jɑːɡ/",
+      "frequencyRank": 5,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-jag.mp3",
+      "distractors": [
+        "du",
+        "han",
+        "vi"
+      ],
+      "chunks": [
+        {
+          "id": "sv-jag-c1",
+          "sv": "Jag heter Erik.",
+          "en": "My name is Erik.",
+          "audioFile": "sv-jag-c1.mp3"
+        },
+        {
+          "id": "sv-jag-c2",
+          "sv": "Jag bor i Sverige.",
+          "en": "I live in Sweden.",
+          "audioFile": "sv-jag-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-du",
+      "sv": "du",
+      "en": "you (singular)",
+      "partOfSpeech": "pronoun",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/dʉː/",
+      "frequencyRank": 12,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-du.mp3",
+      "distractors": [
+        "jag",
+        "ni",
+        "hon"
+      ],
+      "chunks": [
+        {
+          "id": "sv-du-c1",
+          "sv": "Vad heter du?",
+          "en": "What is your name?",
+          "audioFile": "sv-du-c1.mp3"
+        },
+        {
+          "id": "sv-du-c2",
+          "sv": "Du dricker te idag.",
+          "en": "You are drinking tea today.",
+          "audioFile": "sv-du-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-han",
+      "sv": "han",
+      "en": "he",
+      "partOfSpeech": "pronoun",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/hanː/",
+      "frequencyRank": 16,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-han.mp3",
+      "distractors": [
+        "hon",
+        "jag",
+        "de"
+      ],
+      "chunks": [
+        {
+          "id": "sv-han-c1",
+          "sv": "Han har en hund.",
+          "en": "He has a dog.",
+          "audioFile": "sv-han-c1.mp3"
+        },
+        {
+          "id": "sv-han-c2",
+          "sv": "Han läser en bok.",
+          "en": "He is reading a book.",
+          "audioFile": "sv-han-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-hon",
+      "sv": "hon",
+      "en": "she",
+      "partOfSpeech": "pronoun",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/hʊnː/",
+      "frequencyRank": 18,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-hon.mp3",
+      "distractors": [
+        "han",
+        "du",
+        "vi"
+      ],
+      "chunks": [
+        {
+          "id": "sv-hon-c1",
+          "sv": "Hon pratar svenska.",
+          "en": "She speaks Swedish.",
+          "audioFile": "sv-hon-c1.mp3"
+        },
+        {
+          "id": "sv-hon-c2",
+          "sv": "Hon dricker varmt kaffe.",
+          "en": "She drinks hot coffee.",
+          "audioFile": "sv-hon-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-vi",
+      "sv": "vi",
+      "en": "we",
+      "partOfSpeech": "pronoun",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/viː/",
+      "frequencyRank": 14,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-vi.mp3",
+      "distractors": [
+        "ni",
+        "de",
+        "jag"
+      ],
+      "chunks": [
+        {
+          "id": "sv-vi-c1",
+          "sv": "Vi äter frukost nu.",
+          "en": "We are eating breakfast now.",
+          "audioFile": "sv-vi-c1.mp3"
+        },
+        {
+          "id": "sv-vi-c2",
+          "sv": "Vi har ett stort hus.",
+          "en": "We have a big house.",
+          "audioFile": "sv-vi-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-ni",
+      "sv": "ni",
+      "en": "you (plural)",
+      "partOfSpeech": "pronoun",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/niː/",
+      "frequencyRank": 46,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-ni.mp3",
+      "distractors": [
+        "vi",
+        "du",
+        "de"
+      ],
+      "chunks": [
+        {
+          "id": "sv-ni-c1",
+          "sv": "Var bor ni?",
+          "en": "Where do you (all) live?",
+          "audioFile": "sv-ni-c1.mp3"
+        },
+        {
+          "id": "sv-ni-c2",
+          "sv": "Ni är mycket välkomna.",
+          "en": "You (all) are very welcome.",
+          "audioFile": "sv-ni-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-de",
+      "sv": "de",
+      "en": "they",
+      "partOfSpeech": "pronoun",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/dɔmː/",
+      "frequencyRank": 9,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-de.mp3",
+      "distractors": [
+        "vi",
+        "han",
+        "hon"
+      ],
+      "chunks": [
+        {
+          "id": "sv-de-c1",
+          "sv": "De kommer imorgon.",
+          "en": "They are coming tomorrow.",
+          "audioFile": "sv-de-c1.mp3"
+        },
+        {
+          "id": "sv-de-c2",
+          "sv": "De har två barn.",
+          "en": "They have two children.",
+          "audioFile": "sv-de-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-man",
+      "sv": "en man",
+      "en": "a man",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "mannen",
+        "plural": "män",
+        "definitePlural": "männen",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/manː/",
+      "frequencyRank": 36,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-man.mp3",
+      "distractors": [
+        "en kvinna",
+        "en pojke",
+        "ett barn"
+      ],
+      "chunks": [
+        {
+          "id": "sv-man-c1",
+          "sv": "Mannen läser tidningen.",
+          "en": "The man is reading the newspaper.",
+          "audioFile": "sv-man-c1.mp3"
+        },
+        {
+          "id": "sv-man-c2",
+          "sv": "En man står vid dörren.",
+          "en": "A man is standing by the door.",
+          "audioFile": "sv-man-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-kvinna",
+      "sv": "en kvinna",
+      "en": "a woman",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "kvinnan",
+        "plural": "kvinnor",
+        "definitePlural": "kvinnorna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈkvɪnːa/",
+      "frequencyRank": 52,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-kvinna.mp3",
+      "distractors": [
+        "en man",
+        "en flicka",
+        "en mamma"
+      ],
+      "chunks": [
+        {
+          "id": "sv-kvinna-c1",
+          "sv": "Kvinnan dricker te.",
+          "en": "The woman is drinking tea.",
+          "audioFile": "sv-kvinna-c1.mp3"
+        },
+        {
+          "id": "sv-kvinna-c2",
+          "sv": "En kvinna går på gatan.",
+          "en": "A woman is walking on the street.",
+          "audioFile": "sv-kvinna-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-barn",
+      "sv": "ett barn",
+      "en": "a child",
+      "partOfSpeech": "noun",
+      "gender": "ett",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "barnet",
+        "plural": "barn",
+        "definitePlural": "barnen",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/bɑːɳ/",
+      "frequencyRank": 39,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-barn.mp3",
+      "distractors": [
+        "en pojke",
+        "en flicka",
+        "en vän"
+      ],
+      "chunks": [
+        {
+          "id": "sv-barn-c1",
+          "sv": "Barnet sover nu.",
+          "en": "The child is sleeping now.",
+          "audioFile": "sv-barn-c1.mp3"
+        },
+        {
+          "id": "sv-barn-c2",
+          "sv": "De har ett litet barn.",
+          "en": "They have a small child.",
+          "audioFile": "sv-barn-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-pojke",
+      "sv": "en pojke",
+      "en": "a boy",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "pojken",
+        "plural": "pojkar",
+        "definitePlural": "pojkarna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈpɔjːkɛ/",
+      "frequencyRank": 118,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-pojke.mp3",
+      "distractors": [
+        "en flicka",
+        "en man",
+        "ett barn"
+      ],
+      "chunks": [
+        {
+          "id": "sv-pojke-c1",
+          "sv": "Pojken äter ett äpple.",
+          "en": "The boy eats an apple.",
+          "audioFile": "sv-pojke-c1.mp3"
+        },
+        {
+          "id": "sv-pojke-c2",
+          "sv": "En pojke leker med hunden.",
+          "en": "A boy is playing with the dog.",
+          "audioFile": "sv-pojke-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-flicka",
+      "sv": "en flicka",
+      "en": "a girl",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "flickan",
+        "plural": "flickor",
+        "definitePlural": "flickorna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈflɪkːa/",
+      "frequencyRank": 122,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-flicka.mp3",
+      "distractors": [
+        "en pojke",
+        "en kvinna",
+        "ett barn"
+      ],
+      "chunks": [
+        {
+          "id": "sv-flicka-c1",
+          "sv": "Flickan skriver ett brev.",
+          "en": "The girl is writing a letter.",
+          "audioFile": "sv-flicka-c1.mp3"
+        },
+        {
+          "id": "sv-flicka-c2",
+          "sv": "En flicka läser en bok.",
+          "en": "A girl is reading a book.",
+          "audioFile": "sv-flicka-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-hund",
+      "sv": "en hund",
+      "en": "a dog",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "hunden",
+        "plural": "hundar",
+        "definitePlural": "hundarna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/hɵnd/",
+      "frequencyRank": 84,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-hund.mp3",
+      "distractors": [
+        "en katt",
+        "ett hus",
+        "en vän"
+      ],
+      "chunks": [
+        {
+          "id": "sv-hund-c1",
+          "sv": "Hunden dricker vatten.",
+          "en": "The dog drinks water.",
+          "audioFile": "sv-hund-c1.mp3"
+        },
+        {
+          "id": "sv-hund-c2",
+          "sv": "Jag har en snäll hund.",
+          "en": "I have a kind dog.",
+          "audioFile": "sv-hund-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-katt",
+      "sv": "en katt",
+      "en": "a cat",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "katten",
+        "plural": "katter",
+        "definitePlural": "katterna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/katː/",
+      "frequencyRank": 135,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-katt.mp3",
+      "distractors": [
+        "en hund",
+        "ett barn",
+        "en fisk"
+      ],
+      "chunks": [
+        {
+          "id": "sv-katt-c1",
+          "sv": "Katten sover i soffan.",
+          "en": "The cat is sleeping on the sofa.",
+          "audioFile": "sv-katt-c1.mp3"
+        },
+        {
+          "id": "sv-katt-c2",
+          "sv": "Katten dricker mjölk.",
+          "en": "The cat drinks milk.",
+          "audioFile": "sv-katt-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-hus",
+      "sv": "ett hus",
+      "en": "a house",
+      "partOfSpeech": "noun",
+      "gender": "ett",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "huset",
+        "plural": "hus",
+        "definitePlural": "husen",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/hʉːs/",
+      "frequencyRank": 63,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-hus.mp3",
+      "distractors": [
+        "en hund",
+        "ett glas",
+        "ett namn"
+      ],
+      "chunks": [
+        {
+          "id": "sv-hus-c1",
+          "sv": "Vi bor i ett rött hus.",
+          "en": "We live in a red house.",
+          "audioFile": "sv-hus-c1.mp3"
+        },
+        {
+          "id": "sv-hus-c2",
+          "sv": "Huset är stort och nytt.",
+          "en": "The house is big and new.",
+          "audioFile": "sv-hus-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-vatten",
+      "sv": "vatten",
+      "en": "water",
+      "partOfSpeech": "noun",
+      "gender": "ett",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "vattnet",
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈvatːɛn/",
+      "frequencyRank": 71,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-vatten.mp3",
+      "distractors": [
+        "kaffe",
+        "mjölk",
+        "ett te"
+      ],
+      "chunks": [
+        {
+          "id": "sv-vatten-c1",
+          "sv": "Ett glas vatten, tack.",
+          "en": "A glass of water, please.",
+          "audioFile": "sv-vatten-c1.mp3"
+        },
+        {
+          "id": "sv-vatten-c2",
+          "sv": "Vattnet är kallt idag.",
+          "en": "The water is cold today.",
+          "audioFile": "sv-vatten-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-kaffe",
+      "sv": "kaffe",
+      "en": "coffee",
+      "partOfSpeech": "noun",
+      "gender": "ett",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "kaffet",
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈkafːɛ/",
+      "frequencyRank": 96,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-kaffe.mp3",
+      "distractors": [
+        "ett te",
+        "vatten",
+        "mjölk"
+      ],
+      "chunks": [
+        {
+          "id": "sv-kaffe-c1",
+          "sv": "Jag dricker en kopp kaffe.",
+          "en": "I am drinking a cup of coffee.",
+          "audioFile": "sv-kaffe-c1.mp3"
+        },
+        {
+          "id": "sv-kaffe-c2",
+          "sv": "Kaffet är varmt och gott.",
+          "en": "The coffee is hot and tasty.",
+          "audioFile": "sv-kaffe-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-namn",
+      "sv": "ett namn",
+      "en": "a name",
+      "partOfSpeech": "noun",
+      "gender": "ett",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "namnet",
+        "plural": "namn",
+        "definitePlural": "namnen",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/namn/",
+      "frequencyRank": 76,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-namn.mp3",
+      "distractors": [
+        "ett hus",
+        "ett år",
+        "en bok"
+      ],
+      "chunks": [
+        {
+          "id": "sv-namn-c1",
+          "sv": "Vad är ditt namn?",
+          "en": "What is your name?",
+          "audioFile": "sv-namn-c1.mp3"
+        },
+        {
+          "id": "sv-namn-c2",
+          "sv": "Mitt namn är Sara.",
+          "en": "My name is Sara.",
+          "audioFile": "sv-namn-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-bok",
+      "sv": "en bok",
+      "en": "a book",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "boken",
+        "plural": "böcker",
+        "definitePlural": "böckerna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/buːk/",
+      "frequencyRank": 67,
+      "unitId": "sec1-unit1",
+      "audioFile": "sv-bok.mp3",
+      "distractors": [
+        "ett hus",
+        "en kopp",
+        "ett brev"
+      ],
+      "chunks": [
+        {
+          "id": "sv-bok-c1",
+          "sv": "Jag läser en bra bok.",
+          "en": "I am reading a good book.",
+          "audioFile": "sv-bok-c1.mp3"
+        },
+        {
+          "id": "sv-bok-c2",
+          "sv": "Boken ligger på bordet.",
+          "en": "The book is lying on the table.",
+          "audioFile": "sv-bok-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-apple",
+      "sv": "ett äpple",
+      "en": "an apple",
+      "partOfSpeech": "noun",
+      "gender": "ett",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "äpplet",
+        "plural": "äpplen",
+        "definitePlural": "äpplena",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈɛpːlɛ/",
+      "frequencyRank": 290,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-apple.mp3",
+      "distractors": [
+        "en banan",
+        "en apelsin",
+        "ett bröd"
+      ],
+      "chunks": [
+        {
+          "id": "sv-apple-c1",
+          "sv": "Hon äter ett grönt äpple.",
+          "en": "She eats a green apple.",
+          "audioFile": "sv-apple-c1.mp3"
+        },
+        {
+          "id": "sv-apple-c2",
+          "sv": "Äpplet är sött och gott.",
+          "en": "The apple is sweet and tasty.",
+          "audioFile": "sv-apple-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-brod",
+      "sv": "ett bröd",
+      "en": "bread, a loaf",
+      "partOfSpeech": "noun",
+      "gender": "ett",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "brödet",
+        "plural": "bröd",
+        "definitePlural": "bröden",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/brøːd/",
+      "frequencyRank": 195,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-brod.mp3",
+      "distractors": [
+        "en ost",
+        "en smörgås",
+        "ett ägg"
+      ],
+      "chunks": [
+        {
+          "id": "sv-brod-c1",
+          "sv": "Vi köper färskt bröd.",
+          "en": "We buy fresh bread.",
+          "audioFile": "sv-brod-c1.mp3"
+        },
+        {
+          "id": "sv-brod-c2",
+          "sv": "Brödet är fortfarande varmt.",
+          "en": "The bread is still warm.",
+          "audioFile": "sv-brod-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-mjolk",
+      "sv": "mjölk",
+      "en": "milk",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "mjölken",
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/mjœlk/",
+      "frequencyRank": 215,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-mjolk.mp3",
+      "distractors": [
+        "vatten",
+        "kaffe",
+        "en ost"
+      ],
+      "chunks": [
+        {
+          "id": "sv-mjolk-c1",
+          "sv": "Vill du ha mjölk i kaffet?",
+          "en": "Do you want milk in your coffee?",
+          "audioFile": "sv-mjolk-c1.mp3"
+        },
+        {
+          "id": "sv-mjolk-c2",
+          "sv": "Mjölken står i kylen.",
+          "en": "The milk is in the fridge.",
+          "audioFile": "sv-mjolk-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-ost",
+      "sv": "en ost",
+      "en": "cheese",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "osten",
+        "plural": "ostar",
+        "definitePlural": "ostarna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ʊst/",
+      "frequencyRank": 265,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-ost.mp3",
+      "distractors": [
+        "ett bröd",
+        "mjölk",
+        "ett ägg"
+      ],
+      "chunks": [
+        {
+          "id": "sv-ost-c1",
+          "sv": "Jag äter bröd med ost.",
+          "en": "I eat bread with cheese.",
+          "audioFile": "sv-ost-c1.mp3"
+        },
+        {
+          "id": "sv-ost-c2",
+          "sv": "Osten är mycket god.",
+          "en": "The cheese is very good.",
+          "audioFile": "sv-ost-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-te",
+      "sv": "ett te",
+      "en": "tea",
+      "partOfSpeech": "noun",
+      "gender": "ett",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "teet",
+        "plural": "teer",
+        "definitePlural": "teerna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/teː/",
+      "frequencyRank": 230,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-te.mp3",
+      "distractors": [
+        "kaffe",
+        "vatten",
+        "mjölk"
+      ],
+      "chunks": [
+        {
+          "id": "sv-te-c1",
+          "sv": "Hon dricker en kopp te.",
+          "en": "She drinks a cup of tea.",
+          "audioFile": "sv-te-c1.mp3"
+        },
+        {
+          "id": "sv-te-c2",
+          "sv": "Teet är varmt.",
+          "en": "The tea is hot.",
+          "audioFile": "sv-te-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-smorgas",
+      "sv": "en smörgås",
+      "en": "a sandwich",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "smörgåsen",
+        "plural": "smörgåsar",
+        "definitePlural": "smörgåsarna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈsmœrːɡoːs/",
+      "frequencyRank": 310,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-smorgas.mp3",
+      "distractors": [
+        "ett bröd",
+        "en soppa",
+        "en sallad"
+      ],
+      "chunks": [
+        {
+          "id": "sv-smorgas-c1",
+          "sv": "Jag gör en smörgås till frukost.",
+          "en": "I make a sandwich for breakfast.",
+          "audioFile": "sv-smorgas-c1.mp3"
+        },
+        {
+          "id": "sv-smorgas-c2",
+          "sv": "Smörgåsen har ost på.",
+          "en": "The sandwich has cheese on it.",
+          "audioFile": "sv-smorgas-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-agg",
+      "sv": "ett ägg",
+      "en": "an egg",
+      "partOfSpeech": "noun",
+      "gender": "ett",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "ägget",
+        "plural": "ägg",
+        "definitePlural": "äggen",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ɛɡː/",
+      "frequencyRank": 280,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-agg.mp3",
+      "distractors": [
+        "ett äpple",
+        "ett bröd",
+        "en ost"
+      ],
+      "chunks": [
+        {
+          "id": "sv-agg-c1",
+          "sv": "Jag äter två ägg varje morgon.",
+          "en": "I eat two eggs every morning.",
+          "audioFile": "sv-agg-c1.mp3"
+        },
+        {
+          "id": "sv-agg-c2",
+          "sv": "Ägget är kokt.",
+          "en": "The egg is boiled.",
+          "audioFile": "sv-agg-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-banan",
+      "sv": "en banan",
+      "en": "a banana",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "bananen",
+        "plural": "bananer",
+        "definitePlural": "bananerna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/baˈnɑːn/",
+      "frequencyRank": 340,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-banan.mp3",
+      "distractors": [
+        "ett äpple",
+        "en apelsin",
+        "en potatis"
+      ],
+      "chunks": [
+        {
+          "id": "sv-banan-c1",
+          "sv": "Han äter en gul banan.",
+          "en": "He eats a yellow banana.",
+          "audioFile": "sv-banan-c1.mp3"
+        },
+        {
+          "id": "sv-banan-c2",
+          "sv": "Bananen är mogen.",
+          "en": "The banana is ripe.",
+          "audioFile": "sv-banan-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-apelsin",
+      "sv": "en apelsin",
+      "en": "an orange",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "apelsinen",
+        "plural": "apelsiner",
+        "definitePlural": "apelsinerna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/apɛlˈsiːn/",
+      "frequencyRank": 360,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-apelsin.mp3",
+      "distractors": [
+        "ett äpple",
+        "en banan",
+        "en sallad"
+      ],
+      "chunks": [
+        {
+          "id": "sv-apelsin-c1",
+          "sv": "Apelsinen är söt.",
+          "en": "The orange is sweet.",
+          "audioFile": "sv-apelsin-c1.mp3"
+        },
+        {
+          "id": "sv-apelsin-c2",
+          "sv": "Jag köper tre apelsiner.",
+          "en": "I am buying three oranges.",
+          "audioFile": "sv-apelsin-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-fisk",
+      "sv": "en fisk",
+      "en": "a fish",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "fisken",
+        "plural": "fiskar",
+        "definitePlural": "fiskarna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/fɪsk/",
+      "frequencyRank": 188,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-fisk.mp3",
+      "distractors": [
+        "kött",
+        "en soppa",
+        "en katt"
+      ],
+      "chunks": [
+        {
+          "id": "sv-fisk-c1",
+          "sv": "Vi äter fisk till middag.",
+          "en": "We are eating fish for dinner.",
+          "audioFile": "sv-fisk-c1.mp3"
+        },
+        {
+          "id": "sv-fisk-c2",
+          "sv": "Fisken smakar fantastiskt.",
+          "en": "The fish tastes fantastic.",
+          "audioFile": "sv-fisk-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-kott",
+      "sv": "kött",
+      "en": "meat",
+      "partOfSpeech": "noun",
+      "gender": "ett",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "köttet",
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ɕœtː/",
+      "frequencyRank": 220,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-kott.mp3",
+      "distractors": [
+        "en fisk",
+        "en soppa",
+        "en potatis"
+      ],
+      "chunks": [
+        {
+          "id": "sv-kott-c1",
+          "sv": "Jag äter inte kött.",
+          "en": "I do not eat meat.",
+          "audioFile": "sv-kott-c1.mp3"
+        },
+        {
+          "id": "sv-kott-c2",
+          "sv": "Köttet är varmt.",
+          "en": "The meat is hot.",
+          "audioFile": "sv-kott-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-soppa",
+      "sv": "en soppa",
+      "en": "a soup",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "soppan",
+        "plural": "soppor",
+        "definitePlural": "sopporna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈsɔpːa/",
+      "frequencyRank": 330,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-soppa.mp3",
+      "distractors": [
+        "en sallad",
+        "en smörgås",
+        "ett bröd"
+      ],
+      "chunks": [
+        {
+          "id": "sv-soppa-c1",
+          "sv": "Soppan är varm och god.",
+          "en": "The soup is warm and delicious.",
+          "audioFile": "sv-soppa-c1.mp3"
+        },
+        {
+          "id": "sv-soppa-c2",
+          "sv": "Vi äter soppa till lunch.",
+          "en": "We eat soup for lunch.",
+          "audioFile": "sv-soppa-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-sallad",
+      "sv": "en sallad",
+      "en": "a salad",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "salladen",
+        "plural": "sallader",
+        "definitePlural": "salladerna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈsalːad/",
+      "frequencyRank": 350,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-sallad.mp3",
+      "distractors": [
+        "en soppa",
+        "en smörgås",
+        "en potatis"
+      ],
+      "chunks": [
+        {
+          "id": "sv-sallad-c1",
+          "sv": "Jag vill ha en färsk sallad.",
+          "en": "I would like a fresh salad.",
+          "audioFile": "sv-sallad-c1.mp3"
+        },
+        {
+          "id": "sv-sallad-c2",
+          "sv": "Salladen är god till fisk.",
+          "en": "The salad is good with fish.",
+          "audioFile": "sv-sallad-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-potatis",
+      "sv": "en potatis",
+      "en": "a potato",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "potatisen",
+        "plural": "potatisar",
+        "definitePlural": "potatisarna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/pʊˈtɑːtɪs/",
+      "frequencyRank": 325,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-potatis.mp3",
+      "distractors": [
+        "ett bröd",
+        "en sallad",
+        "en banan"
+      ],
+      "chunks": [
+        {
+          "id": "sv-potatis-c1",
+          "sv": "Vi äter potatis och fisk.",
+          "en": "We eat potatoes and fish.",
+          "audioFile": "sv-potatis-c1.mp3"
+        },
+        {
+          "id": "sv-potatis-c2",
+          "sv": "Potatisen är varm.",
+          "en": "The potato is hot.",
+          "audioFile": "sv-potatis-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-socker",
+      "sv": "socker",
+      "en": "sugar",
+      "partOfSpeech": "noun",
+      "gender": "ett",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "sockret",
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈsɔkːɛr/",
+      "frequencyRank": 295,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-socker.mp3",
+      "distractors": [
+        "salt",
+        "mjölk",
+        "ett bröd"
+      ],
+      "chunks": [
+        {
+          "id": "sv-socker-c1",
+          "sv": "Jag tar inget socker i teet.",
+          "en": "I take no sugar in my tea.",
+          "audioFile": "sv-socker-c1.mp3"
+        },
+        {
+          "id": "sv-socker-c2",
+          "sv": "Var är sockret?",
+          "en": "Where is the sugar?",
+          "audioFile": "sv-socker-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-salt",
+      "sv": "salt",
+      "en": "salt",
+      "partOfSpeech": "noun",
+      "gender": "ett",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "saltet",
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/salt/",
+      "frequencyRank": 275,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-salt.mp3",
+      "distractors": [
+        "socker",
+        "vatten",
+        "en ost"
+      ],
+      "chunks": [
+        {
+          "id": "sv-salt-c1",
+          "sv": "Kan du skicka saltet?",
+          "en": "Can you pass the salt?",
+          "audioFile": "sv-salt-c1.mp3"
+        },
+        {
+          "id": "sv-salt-c2",
+          "sv": "Soppan behöver lite salt.",
+          "en": "The soup needs a little salt.",
+          "audioFile": "sv-salt-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-frukost",
+      "sv": "en frukost",
+      "en": "breakfast",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "frukosten",
+        "plural": "frukostar",
+        "definitePlural": "frukostarna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈfrɵkːɔst/",
+      "frequencyRank": 255,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-frukost.mp3",
+      "distractors": [
+        "en lunch",
+        "en middag",
+        "en smörgås"
+      ],
+      "chunks": [
+        {
+          "id": "sv-frukost-c1",
+          "sv": "Frukosten är klar nu.",
+          "en": "Breakfast is ready now.",
+          "audioFile": "sv-frukost-c1.mp3"
+        },
+        {
+          "id": "sv-frukost-c2",
+          "sv": "Vad äter du till frukost?",
+          "en": "What do you eat for breakfast?",
+          "audioFile": "sv-frukost-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-lunch",
+      "sv": "en lunch",
+      "en": "lunch",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "lunchen",
+        "plural": "luncher",
+        "definitePlural": "luncherna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/lɵnɕ/",
+      "frequencyRank": 240,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-lunch.mp3",
+      "distractors": [
+        "en frukost",
+        "en middag",
+        "en kopp"
+      ],
+      "chunks": [
+        {
+          "id": "sv-lunch-c1",
+          "sv": "Vi äter lunch klockan tolv.",
+          "en": "We eat lunch at twelve o'clock.",
+          "audioFile": "sv-lunch-c1.mp3"
+        },
+        {
+          "id": "sv-lunch-c2",
+          "sv": "Lunchen var väldigt god.",
+          "en": "The lunch was very good.",
+          "audioFile": "sv-lunch-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-middag",
+      "sv": "en middag",
+      "en": "dinner",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "middagen",
+        "plural": "middagar",
+        "definitePlural": "middagarna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈmɪdːɑːɡ/",
+      "frequencyRank": 205,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-middag.mp3",
+      "distractors": [
+        "en frukost",
+        "en lunch",
+        "en kväll"
+      ],
+      "chunks": [
+        {
+          "id": "sv-middag-c1",
+          "sv": "Hon lagar middag ikväll.",
+          "en": "She is cooking dinner tonight.",
+          "audioFile": "sv-middag-c1.mp3"
+        },
+        {
+          "id": "sv-middag-c2",
+          "sv": "Tack för en god middag!",
+          "en": "Thank you for a delicious dinner!",
+          "audioFile": "sv-middag-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-glas",
+      "sv": "ett glas",
+      "en": "a glass",
+      "partOfSpeech": "noun",
+      "gender": "ett",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "glaset",
+        "plural": "glas",
+        "definitePlural": "glasen",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ɡlɑːs/",
+      "frequencyRank": 165,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-glas.mp3",
+      "distractors": [
+        "en kopp",
+        "vatten",
+        "ett ägg"
+      ],
+      "chunks": [
+        {
+          "id": "sv-glas-c1",
+          "sv": "Ett glas kallt vatten, tack.",
+          "en": "A glass of cold water, please.",
+          "audioFile": "sv-glas-c1.mp3"
+        },
+        {
+          "id": "sv-glas-c2",
+          "sv": "Glaset står på bordet.",
+          "en": "The glass is on the table.",
+          "audioFile": "sv-glas-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-kopp",
+      "sv": "en kopp",
+      "en": "a cup",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "koppen",
+        "plural": "koppar",
+        "definitePlural": "kopparna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/kɔpː/",
+      "frequencyRank": 248,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-kopp.mp3",
+      "distractors": [
+        "ett glas",
+        "kaffe",
+        "ett te"
+      ],
+      "chunks": [
+        {
+          "id": "sv-kopp-c1",
+          "sv": "En kopp kaffe, tack.",
+          "en": "A cup of coffee, please.",
+          "audioFile": "sv-kopp-c1.mp3"
+        },
+        {
+          "id": "sv-kopp-c2",
+          "sv": "Koppen är varm.",
+          "en": "The cup is warm.",
+          "audioFile": "sv-kopp-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-ata",
+      "sv": "att äta",
+      "en": "to eat",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "äter",
+        "past": "åt",
+        "supine": "ätit",
+        "imperative": "ät",
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈɛːta/",
+      "frequencyRank": 88,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-ata.mp3",
+      "distractors": [
+        "att dricka",
+        "att laga",
+        "att sova"
+      ],
+      "chunks": [
+        {
+          "id": "sv-ata-c1",
+          "sv": "Jag älskar att äta svensk mat.",
+          "en": "I love to eat Swedish food.",
+          "audioFile": "sv-ata-c1.mp3"
+        },
+        {
+          "id": "sv-ata-c2",
+          "sv": "Vi äter middag tillsammans.",
+          "en": "We eat dinner together.",
+          "audioFile": "sv-ata-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-dricka",
+      "sv": "att dricka",
+      "en": "to drink",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "dricker",
+        "past": "drack",
+        "supine": "druckit",
+        "imperative": "drick",
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈdrɪkːa/",
+      "frequencyRank": 142,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-dricka.mp3",
+      "distractors": [
+        "att äta",
+        "att köpa",
+        "att laga"
+      ],
+      "chunks": [
+        {
+          "id": "sv-dricka-c1",
+          "sv": "Han dricker vatten varje dag.",
+          "en": "He drinks water every day.",
+          "audioFile": "sv-dricka-c1.mp3"
+        },
+        {
+          "id": "sv-dricka-c2",
+          "sv": "Vad vill du dricka?",
+          "en": "What would you like to drink?",
+          "audioFile": "sv-dricka-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-laga",
+      "sv": "att laga",
+      "en": "to cook, to prepare",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "lagar",
+        "past": "lagade",
+        "supine": "lagat",
+        "imperative": "laga",
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈlɑːɡa/",
+      "frequencyRank": 198,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-laga.mp3",
+      "distractors": [
+        "att äta",
+        "att dricka",
+        "att köpa"
+      ],
+      "chunks": [
+        {
+          "id": "sv-laga-c1",
+          "sv": "Vi lagar soppa tillsammans.",
+          "en": "We are cooking soup together.",
+          "audioFile": "sv-laga-c1.mp3"
+        },
+        {
+          "id": "sv-laga-c2",
+          "sv": "Han lagar mat hemma.",
+          "en": "He cooks food at home.",
+          "audioFile": "sv-laga-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-god",
+      "sv": "god",
+      "en": "good, tasty",
+      "partOfSpeech": "adjective",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": "gott",
+        "pluralAdj": "goda"
+      },
+      "ipa": "/ɡuːd/",
+      "frequencyRank": 62,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-god.mp3",
+      "distractors": [
+        "kall",
+        "varm",
+        "liten"
+      ],
+      "chunks": [
+        {
+          "id": "sv-god-c1",
+          "sv": "Maten är mycket god!",
+          "en": "The food is very tasty!",
+          "audioFile": "sv-god-c1.mp3"
+        },
+        {
+          "id": "sv-god-c2",
+          "sv": "Brödet är gott.",
+          "en": "The bread is tasty.",
+          "audioFile": "sv-god-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-varm",
+      "sv": "varm",
+      "en": "warm, hot",
+      "partOfSpeech": "adjective",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": "varmt",
+        "pluralAdj": "varma"
+      },
+      "ipa": "/varm/",
+      "frequencyRank": 155,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-varm.mp3",
+      "distractors": [
+        "kall",
+        "god",
+        "stor"
+      ],
+      "chunks": [
+        {
+          "id": "sv-varm-c1",
+          "sv": "Kaffet är väldigt varmt.",
+          "en": "The coffee is very hot.",
+          "audioFile": "sv-varm-c1.mp3"
+        },
+        {
+          "id": "sv-varm-c2",
+          "sv": "En varm soppa på vintern.",
+          "en": "A warm soup in the winter.",
+          "audioFile": "sv-varm-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-kall",
+      "sv": "kall",
+      "en": "cold",
+      "partOfSpeech": "adjective",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": "kallt",
+        "pluralAdj": "kalla"
+      },
+      "ipa": "/kalː/",
+      "frequencyRank": 172,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-kall.mp3",
+      "distractors": [
+        "varm",
+        "god",
+        "ny"
+      ],
+      "chunks": [
+        {
+          "id": "sv-kall-c1",
+          "sv": "Mjölken är kall.",
+          "en": "The milk is cold.",
+          "audioFile": "sv-kall-c1.mp3"
+        },
+        {
+          "id": "sv-kall-c2",
+          "sv": "Vattnet känns kallt.",
+          "en": "The water feels cold.",
+          "audioFile": "sv-kall-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-hungrig",
+      "sv": "hungrig",
+      "en": "hungry",
+      "partOfSpeech": "adjective",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": "hungrigt",
+        "pluralAdj": "hungriga"
+      },
+      "ipa": "/ˈhɵŋːrɪɡ/",
+      "frequencyRank": 345,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-hungrig.mp3",
+      "distractors": [
+        "god",
+        "varm",
+        "kall"
+      ],
+      "chunks": [
+        {
+          "id": "sv-hungrig-c1",
+          "sv": "Jag är hungrig nu.",
+          "en": "I am hungry now.",
+          "audioFile": "sv-hungrig-c1.mp3"
+        },
+        {
+          "id": "sv-hungrig-c2",
+          "sv": "Är barnen hungriga?",
+          "en": "Are the children hungry?",
+          "audioFile": "sv-hungrig-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-vara",
+      "sv": "att vara",
+      "en": "to be",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "är",
+        "past": "var",
+        "supine": "varit",
+        "imperative": "var",
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈvɑːra/",
+      "frequencyRank": 6,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-vara.mp3",
+      "distractors": [
+        "att ha",
+        "att gå",
+        "att bo"
+      ],
+      "chunks": [
+        {
+          "id": "sv-vara-c1",
+          "sv": "Jag är glad idag.",
+          "en": "I am happy today.",
+          "audioFile": "sv-vara-c1.mp3"
+        },
+        {
+          "id": "sv-vara-c2",
+          "sv": "Hon har varit i Stockholm.",
+          "en": "She has been in Stockholm.",
+          "audioFile": "sv-vara-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-ha",
+      "sv": "att ha",
+      "en": "to have",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "har",
+        "past": "hade",
+        "supine": "haft",
+        "imperative": "ha",
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/hɑː/",
+      "frequencyRank": 8,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-ha.mp3",
+      "distractors": [
+        "att vara",
+        "att vilja",
+        "att kunna"
+      ],
+      "chunks": [
+        {
+          "id": "sv-ha-c1",
+          "sv": "Jag har en syster.",
+          "en": "I have a sister.",
+          "audioFile": "sv-ha-c1.mp3"
+        },
+        {
+          "id": "sv-ha-c2",
+          "sv": "Vi hade mycket tid igår.",
+          "en": "We had a lot of time yesterday.",
+          "audioFile": "sv-ha-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-ga",
+      "sv": "att gå",
+      "en": "to walk, to go",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "går",
+        "past": "gick",
+        "supine": "gått",
+        "imperative": "gå",
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ɡoː/",
+      "frequencyRank": 24,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-ga.mp3",
+      "distractors": [
+        "att komma",
+        "att bo",
+        "att sova"
+      ],
+      "chunks": [
+        {
+          "id": "sv-ga-c1",
+          "sv": "Jag går till jobbet.",
+          "en": "I walk to work.",
+          "audioFile": "sv-ga-c1.mp3"
+        },
+        {
+          "id": "sv-ga-c2",
+          "sv": "Vi gick hem efter middagen.",
+          "en": "We walked home after dinner.",
+          "audioFile": "sv-ga-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-komma",
+      "sv": "att komma",
+      "en": "to come",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "kommer",
+        "past": "kom",
+        "supine": "kommit",
+        "imperative": "kom",
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈkɔmːa/",
+      "frequencyRank": 21,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-komma.mp3",
+      "distractors": [
+        "att gå",
+        "att se",
+        "att vara"
+      ],
+      "chunks": [
+        {
+          "id": "sv-komma-c1",
+          "sv": "Han kommer klockan fem.",
+          "en": "He is coming at five o'clock.",
+          "audioFile": "sv-komma-c1.mp3"
+        },
+        {
+          "id": "sv-komma-c2",
+          "sv": "Kommer du imorgon?",
+          "en": "Are you coming tomorrow?",
+          "audioFile": "sv-komma-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-prata",
+      "sv": "att prata",
+      "en": "to talk, to chat",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "pratar",
+        "past": "pratade",
+        "supine": "pratat",
+        "imperative": "prata",
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈprɑːta/",
+      "frequencyRank": 110,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-prata.mp3",
+      "distractors": [
+        "att tala",
+        "att läsa",
+        "att skriva"
+      ],
+      "chunks": [
+        {
+          "id": "sv-prata-c1",
+          "sv": "Vi pratar svenska varje dag.",
+          "en": "We speak Swedish every day.",
+          "audioFile": "sv-prata-c1.mp3"
+        },
+        {
+          "id": "sv-prata-c2",
+          "sv": "De pratar med sina vänner.",
+          "en": "They are talking with their friends.",
+          "audioFile": "sv-prata-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-tala",
+      "sv": "att tala",
+      "en": "to speak",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "talar",
+        "past": "talade",
+        "supine": "talat",
+        "imperative": "tala",
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈtɑːla/",
+      "frequencyRank": 79,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-tala.mp3",
+      "distractors": [
+        "att prata",
+        "att höra",
+        "att förstå"
+      ],
+      "chunks": [
+        {
+          "id": "sv-tala-c1",
+          "sv": "Talar du engelska?",
+          "en": "Do you speak English?",
+          "audioFile": "sv-tala-c1.mp3"
+        },
+        {
+          "id": "sv-tala-c2",
+          "sv": "Hon talar tre språk.",
+          "en": "She speaks three languages.",
+          "audioFile": "sv-tala-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-lasa",
+      "sv": "att läsa",
+      "en": "to read",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "läser",
+        "past": "läste",
+        "supine": "läst",
+        "imperative": "läs",
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈlɛːsa/",
+      "frequencyRank": 102,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-lasa.mp3",
+      "distractors": [
+        "att skriva",
+        "att prata",
+        "att se"
+      ],
+      "chunks": [
+        {
+          "id": "sv-lasa-c1",
+          "sv": "Jag läser en svensk bok.",
+          "en": "I am reading a Swedish book.",
+          "audioFile": "sv-lasa-c1.mp3"
+        },
+        {
+          "id": "sv-lasa-c2",
+          "sv": "Läser ni tidningen på morgonen?",
+          "en": "Do you read the paper in the morning?",
+          "audioFile": "sv-lasa-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-skriva",
+      "sv": "att skriva",
+      "en": "to write",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "skriver",
+        "past": "skrev",
+        "supine": "skrivit",
+        "imperative": "skriv",
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈskriːva/",
+      "frequencyRank": 91,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-skriva.mp3",
+      "distractors": [
+        "att läsa",
+        "att prata",
+        "att köpa"
+      ],
+      "chunks": [
+        {
+          "id": "sv-skriva-c1",
+          "sv": "Hon skriver ett meddelande.",
+          "en": "She is writing a message.",
+          "audioFile": "sv-skriva-c1.mp3"
+        },
+        {
+          "id": "sv-skriva-c2",
+          "sv": "Skriv ditt namn här.",
+          "en": "Write your name here.",
+          "audioFile": "sv-skriva-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-sova",
+      "sv": "att sova",
+      "en": "to sleep",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "sover",
+        "past": "sov",
+        "supine": "sovit",
+        "imperative": "sov",
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈsoːva/",
+      "frequencyRank": 162,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-sova.mp3",
+      "distractors": [
+        "att äta",
+        "att gå",
+        "att bo"
+      ],
+      "chunks": [
+        {
+          "id": "sv-sova-c1",
+          "sv": "Jag sover åtta timmar.",
+          "en": "I sleep eight hours.",
+          "audioFile": "sv-sova-c1.mp3"
+        },
+        {
+          "id": "sv-sova-c2",
+          "sv": "Katten sover på stolen.",
+          "en": "The cat is sleeping on the chair.",
+          "audioFile": "sv-sova-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-vilja",
+      "sv": "att vilja",
+      "en": "to want",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "vill",
+        "past": "ville",
+        "supine": "velat",
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈvɪlːja/",
+      "frequencyRank": 31,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-vilja.mp3",
+      "distractors": [
+        "att kunna",
+        "att behöva",
+        "att ha"
+      ],
+      "chunks": [
+        {
+          "id": "sv-vilja-c1",
+          "sv": "Jag vill lära mig svenska.",
+          "en": "I want to learn Swedish.",
+          "audioFile": "sv-vilja-c1.mp3"
+        },
+        {
+          "id": "sv-vilja-c2",
+          "sv": "Vill du ha en kopp te?",
+          "en": "Do you want a cup of tea?",
+          "audioFile": "sv-vilja-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-kunna",
+      "sv": "att kunna",
+      "en": "to be able to, can",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "kan",
+        "past": "kunde",
+        "supine": "kunnat",
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈkɵnːa/",
+      "frequencyRank": 15,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-kunna.mp3",
+      "distractors": [
+        "att vilja",
+        "att behöva",
+        "att förstå"
+      ],
+      "chunks": [
+        {
+          "id": "sv-kunna-c1",
+          "sv": "Jag kan prata lite svenska.",
+          "en": "I can speak a little Swedish.",
+          "audioFile": "sv-kunna-c1.mp3"
+        },
+        {
+          "id": "sv-kunna-c2",
+          "sv": "Kan du hjälpa mig?",
+          "en": "Can you help me?",
+          "audioFile": "sv-kunna-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-behova",
+      "sv": "att behöva",
+      "en": "to need",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "behöver",
+        "past": "behövde",
+        "supine": "behövt",
+        "imperative": "behöv",
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/bɛˈhøːva/",
+      "frequencyRank": 68,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-behova.mp3",
+      "distractors": [
+        "att vilja",
+        "att kunna",
+        "att köpa"
+      ],
+      "chunks": [
+        {
+          "id": "sv-behova-c1",
+          "sv": "Jag behöver mer kaffe.",
+          "en": "I need more coffee.",
+          "audioFile": "sv-behova-c1.mp3"
+        },
+        {
+          "id": "sv-behova-c2",
+          "sv": "Vi behöver inte gå nu.",
+          "en": "We do not need to leave now.",
+          "audioFile": "sv-behova-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-tycka-om",
+      "sv": "att tycka om",
+      "en": "to like",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "tycker om",
+        "past": "tyckte om",
+        "supine": "tyckt om",
+        "imperative": "tyck om",
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈtʏkːa ɔmː/",
+      "frequencyRank": 115,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-tycka-om.mp3",
+      "distractors": [
+        "att vilja",
+        "att förstå",
+        "att behöva"
+      ],
+      "chunks": [
+        {
+          "id": "sv-tycka-om-c1",
+          "sv": "Jag tycker om svensk fika.",
+          "en": "I like Swedish fika.",
+          "audioFile": "sv-tycka-om-c1.mp3"
+        },
+        {
+          "id": "sv-tycka-om-c2",
+          "sv": "Tycker du om fisk?",
+          "en": "Do you like fish?",
+          "audioFile": "sv-tycka-om-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-forsta",
+      "sv": "att förstå",
+      "en": "to understand",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "förstår",
+        "past": "förstod",
+        "supine": "förstått",
+        "imperative": "förstå",
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/fœˈʂtoː/",
+      "frequencyRank": 94,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-forsta.mp3",
+      "distractors": [
+        "att höra",
+        "att tala",
+        "att kunna"
+      ],
+      "chunks": [
+        {
+          "id": "sv-forsta-c1",
+          "sv": "Nu förstår jag!",
+          "en": "Now I understand!",
+          "audioFile": "sv-forsta-c1.mp3"
+        },
+        {
+          "id": "sv-forsta-c2",
+          "sv": "Förstår du vad hon säger?",
+          "en": "Do you understand what she says?",
+          "audioFile": "sv-forsta-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-arbeta",
+      "sv": "att arbeta",
+      "en": "to work",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "arbetar",
+        "past": "arbetade",
+        "supine": "arbetat",
+        "imperative": "arbeta",
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/arˈbeːta/",
+      "frequencyRank": 81,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-arbeta.mp3",
+      "distractors": [
+        "att bo",
+        "att studera",
+        "att betala"
+      ],
+      "chunks": [
+        {
+          "id": "sv-arbeta-c1",
+          "sv": "Jag arbetar inte idag.",
+          "en": "I am not working today.",
+          "audioFile": "sv-arbeta-c1.mp3"
+        },
+        {
+          "id": "sv-arbeta-c2",
+          "sv": "Hon arbetar på ett kontor.",
+          "en": "She works at an office.",
+          "audioFile": "sv-arbeta-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-bo",
+      "sv": "att bo",
+      "en": "to live, to reside",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "bor",
+        "past": "bodde",
+        "supine": "bott",
+        "imperative": "bo",
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/buː/",
+      "frequencyRank": 74,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-bo.mp3",
+      "distractors": [
+        "att vara",
+        "att gå",
+        "att arbeta"
+      ],
+      "chunks": [
+        {
+          "id": "sv-bo-c1",
+          "sv": "Var bor du?",
+          "en": "Where do you live?",
+          "audioFile": "sv-bo-c1.mp3"
+        },
+        {
+          "id": "sv-bo-c2",
+          "sv": "Vi bor i Göteborg.",
+          "en": "We live in Gothenburg.",
+          "audioFile": "sv-bo-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-kopa",
+      "sv": "att köpa",
+      "en": "to buy",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "köper",
+        "past": "köpte",
+        "supine": "köpt",
+        "imperative": "köp",
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈɕøːpa/",
+      "frequencyRank": 128,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-kopa.mp3",
+      "distractors": [
+        "att betala",
+        "att ha",
+        "att laga"
+      ],
+      "chunks": [
+        {
+          "id": "sv-kopa-c1",
+          "sv": "Jag ska köpa mjölk och bröd.",
+          "en": "I am going to buy milk and bread.",
+          "audioFile": "sv-kopa-c1.mp3"
+        },
+        {
+          "id": "sv-kopa-c2",
+          "sv": "Köpte du en ny bok?",
+          "en": "Did you buy a new book?",
+          "audioFile": "sv-kopa-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-betala",
+      "sv": "att betala",
+      "en": "to pay",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "betalar",
+        "past": "betalade",
+        "supine": "betalat",
+        "imperative": "betala",
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/bɛˈtɑːla/",
+      "frequencyRank": 159,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-betala.mp3",
+      "distractors": [
+        "att köpa",
+        "att arbeta",
+        "att ha"
+      ],
+      "chunks": [
+        {
+          "id": "sv-betala-c1",
+          "sv": "Kan jag betala med kort?",
+          "en": "Can I pay by card?",
+          "audioFile": "sv-betala-c1.mp3"
+        },
+        {
+          "id": "sv-betala-c2",
+          "sv": "Vi betalar efter maten.",
+          "en": "We pay after the meal.",
+          "audioFile": "sv-betala-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-se",
+      "sv": "att se",
+      "en": "to see",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "ser",
+        "past": "såg",
+        "supine": "sett",
+        "imperative": "se",
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/seː/",
+      "frequencyRank": 26,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-se.mp3",
+      "distractors": [
+        "att höra",
+        "att läsa",
+        "att gå"
+      ],
+      "chunks": [
+        {
+          "id": "sv-se-c1",
+          "sv": "Jag ser ett hus där borta.",
+          "en": "I see a house over there.",
+          "audioFile": "sv-se-c1.mp3"
+        },
+        {
+          "id": "sv-se-c2",
+          "sv": "Vi såg en bra film igår.",
+          "en": "We saw a good movie yesterday.",
+          "audioFile": "sv-se-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-hora",
+      "sv": "att höra",
+      "en": "to hear",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "hör",
+        "past": "hörde",
+        "supine": "hört",
+        "imperative": "hör",
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈhøːra/",
+      "frequencyRank": 77,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-hora.mp3",
+      "distractors": [
+        "att se",
+        "att förstå",
+        "att tala"
+      ],
+      "chunks": [
+        {
+          "id": "sv-hora-c1",
+          "sv": "Jag hör musik.",
+          "en": "I hear music.",
+          "audioFile": "sv-hora-c1.mp3"
+        },
+        {
+          "id": "sv-hora-c2",
+          "sv": "Hör du mig bra?",
+          "en": "Do you hear me well?",
+          "audioFile": "sv-hora-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-idag",
+      "sv": "idag",
+      "en": "today",
+      "partOfSpeech": "adverb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ɪˈdɑːɡ/",
+      "frequencyRank": 65,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-idag.mp3",
+      "distractors": [
+        "imorgon",
+        "igår",
+        "nu"
+      ],
+      "chunks": [
+        {
+          "id": "sv-idag-c1",
+          "sv": "Idag arbetar jag hemifrån.",
+          "en": "Today I am working from home.",
+          "audioFile": "sv-idag-c1.mp3"
+        },
+        {
+          "id": "sv-idag-c2",
+          "sv": "Vad gör du idag?",
+          "en": "What are you doing today?",
+          "audioFile": "sv-idag-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-imorgon",
+      "sv": "imorgon",
+      "en": "tomorrow",
+      "partOfSpeech": "adverb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ɪˈmɔrːɔn/",
+      "frequencyRank": 148,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-imorgon.mp3",
+      "distractors": [
+        "idag",
+        "igår",
+        "alltid"
+      ],
+      "chunks": [
+        {
+          "id": "sv-imorgon-c1",
+          "sv": "Imorgon åker vi till Malmö.",
+          "en": "Tomorrow we are going to Malmö.",
+          "audioFile": "sv-imorgon-c1.mp3"
+        },
+        {
+          "id": "sv-imorgon-c2",
+          "sv": "Vi ses imorgon!",
+          "en": "See you tomorrow!",
+          "audioFile": "sv-imorgon-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-igar",
+      "sv": "igår",
+      "en": "yesterday",
+      "partOfSpeech": "adverb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ɪˈɡoːr/",
+      "frequencyRank": 167,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-igar.mp3",
+      "distractors": [
+        "idag",
+        "imorgon",
+        "nu"
+      ],
+      "chunks": [
+        {
+          "id": "sv-igar-c1",
+          "sv": "Igår åt vi fisk.",
+          "en": "Yesterday we ate fish.",
+          "audioFile": "sv-igar-c1.mp3"
+        },
+        {
+          "id": "sv-igar-c2",
+          "sv": "Var var du igår?",
+          "en": "Where were you yesterday?",
+          "audioFile": "sv-igar-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-nu",
+      "sv": "nu",
+      "en": "now",
+      "partOfSpeech": "adverb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/nʉː/",
+      "frequencyRank": 22,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-nu.mp3",
+      "distractors": [
+        "idag",
+        "alltid",
+        "aldrig"
+      ],
+      "chunks": [
+        {
+          "id": "sv-nu-c1",
+          "sv": "Nu går vi hem.",
+          "en": "Now we are going home.",
+          "audioFile": "sv-nu-c1.mp3"
+        },
+        {
+          "id": "sv-nu-c2",
+          "sv": "Jag dricker kaffe just nu.",
+          "en": "I am drinking coffee right now.",
+          "audioFile": "sv-nu-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-inte",
+      "sv": "inte",
+      "en": "not",
+      "partOfSpeech": "adverb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈɪnːtɛ/",
+      "frequencyRank": 10,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-inte.mp3",
+      "distractors": [
+        "aldrig",
+        "alltid",
+        "ofta"
+      ],
+      "chunks": [
+        {
+          "id": "sv-inte-c1",
+          "sv": "Jag vet inte.",
+          "en": "I do not know.",
+          "audioFile": "sv-inte-c1.mp3"
+        },
+        {
+          "id": "sv-inte-c2",
+          "sv": "Hon dricker inte mjölk.",
+          "en": "She does not drink milk.",
+          "audioFile": "sv-inte-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-alltid",
+      "sv": "alltid",
+      "en": "always",
+      "partOfSpeech": "adverb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈalːtɪd/",
+      "frequencyRank": 55,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-alltid.mp3",
+      "distractors": [
+        "aldrig",
+        "ofta",
+        "inte"
+      ],
+      "chunks": [
+        {
+          "id": "sv-alltid-c1",
+          "sv": "Han dricker alltid kaffe på morgonen.",
+          "en": "He always drinks coffee in the morning.",
+          "audioFile": "sv-alltid-c1.mp3"
+        },
+        {
+          "id": "sv-alltid-c2",
+          "sv": "Hon är alltid snäll.",
+          "en": "She is always kind.",
+          "audioFile": "sv-alltid-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-ofta",
+      "sv": "ofta",
+      "en": "often",
+      "partOfSpeech": "adverb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈɔfːta/",
+      "frequencyRank": 72,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-ofta.mp3",
+      "distractors": [
+        "alltid",
+        "aldrig",
+        "nu"
+      ],
+      "chunks": [
+        {
+          "id": "sv-ofta-c1",
+          "sv": "Vi pratar ofta svenska.",
+          "en": "We often speak Swedish.",
+          "audioFile": "sv-ofta-c1.mp3"
+        },
+        {
+          "id": "sv-ofta-c2",
+          "sv": "Läser du ofta böcker?",
+          "en": "Do you often read books?",
+          "audioFile": "sv-ofta-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-aldrig",
+      "sv": "aldrig",
+      "en": "never",
+      "partOfSpeech": "adverb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈalːdrɪɡ/",
+      "frequencyRank": 69,
+      "unitId": "sec1-unit3",
+      "audioFile": "sv-aldrig.mp3",
+      "distractors": [
+        "alltid",
+        "inte",
+        "ofta"
+      ],
+      "chunks": [
+        {
+          "id": "sv-aldrig-c1",
+          "sv": "Jag dricker aldrig kaffe på kvällen.",
+          "en": "I never drink coffee in the evening.",
+          "audioFile": "sv-aldrig-c1.mp3"
+        },
+        {
+          "id": "sv-aldrig-c2",
+          "sv": "Hon glömmer aldrig ett namn.",
+          "en": "She never forgets a name.",
+          "audioFile": "sv-aldrig-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-van",
+      "sv": "en vän",
+      "en": "a friend",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "vännen",
+        "plural": "vänner",
+        "definitePlural": "vännerna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/vɛnː/",
+      "frequencyRank": 86,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-van.mp3",
+      "distractors": [
+        "en familj",
+        "en bror",
+        "en syster"
+      ],
+      "chunks": [
+        {
+          "id": "sv-van-c1",
+          "sv": "Hon är min bästa vän.",
+          "en": "She is my best friend.",
+          "audioFile": "sv-van-c1.mp3"
+        },
+        {
+          "id": "sv-van-c2",
+          "sv": "Jag träffar mina vänner ikväll.",
+          "en": "I am meeting my friends tonight.",
+          "audioFile": "sv-van-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-familj",
+      "sv": "en familj",
+      "en": "a family",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "familjen",
+        "plural": "familjer",
+        "definitePlural": "familjerna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/faˈmɪlːj/",
+      "frequencyRank": 98,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-familj.mp3",
+      "distractors": [
+        "en vän",
+        "ett syskon",
+        "ett barn"
+      ],
+      "chunks": [
+        {
+          "id": "sv-familj-c1",
+          "sv": "Min familj bor i Uppsala.",
+          "en": "My family lives in Uppsala.",
+          "audioFile": "sv-familj-c1.mp3"
+        },
+        {
+          "id": "sv-familj-c2",
+          "sv": "Vi har en stor familj.",
+          "en": "We have a big family.",
+          "audioFile": "sv-familj-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-mamma",
+      "sv": "en mamma",
+      "en": "a mom, mother",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "mamman",
+        "plural": "mammor",
+        "definitePlural": "mammorna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈmamːa/",
+      "frequencyRank": 112,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-mamma.mp3",
+      "distractors": [
+        "en pappa",
+        "en syster",
+        "en dotter"
+      ],
+      "chunks": [
+        {
+          "id": "sv-mamma-c1",
+          "sv": "Min mamma lagar god mat.",
+          "en": "My mom cooks tasty food.",
+          "audioFile": "sv-mamma-c1.mp3"
+        },
+        {
+          "id": "sv-mamma-c2",
+          "sv": "Mamma kommer på besök.",
+          "en": "Mom is coming to visit.",
+          "audioFile": "sv-mamma-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-pappa",
+      "sv": "en pappa",
+      "en": "a dad, father",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "pappan",
+        "plural": "pappor",
+        "definitePlural": "papporna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈpapːa/",
+      "frequencyRank": 119,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-pappa.mp3",
+      "distractors": [
+        "en mamma",
+        "en bror",
+        "en son"
+      ],
+      "chunks": [
+        {
+          "id": "sv-pappa-c1",
+          "sv": "Min pappa läser tidningen.",
+          "en": "My dad is reading the newspaper.",
+          "audioFile": "sv-pappa-c1.mp3"
+        },
+        {
+          "id": "sv-pappa-c2",
+          "sv": "Pappa arbetar idag.",
+          "en": "Dad is working today.",
+          "audioFile": "sv-pappa-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-syskon",
+      "sv": "ett syskon",
+      "en": "a sibling",
+      "partOfSpeech": "noun",
+      "gender": "ett",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "syskonet",
+        "plural": "syskon",
+        "definitePlural": "syskonen",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈsʏsːkɔn/",
+      "frequencyRank": 285,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-syskon.mp3",
+      "distractors": [
+        "en bror",
+        "en syster",
+        "ett barn"
+      ],
+      "chunks": [
+        {
+          "id": "sv-syskon-c1",
+          "sv": "Har du några syskon?",
+          "en": "Do you have any siblings?",
+          "audioFile": "sv-syskon-c1.mp3"
+        },
+        {
+          "id": "sv-syskon-c2",
+          "sv": "Jag har två syskon.",
+          "en": "I have two siblings.",
+          "audioFile": "sv-syskon-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-bror",
+      "sv": "en bror",
+      "en": "a brother",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "brodern",
+        "plural": "bröder",
+        "definitePlural": "bröderna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/bruːr/",
+      "frequencyRank": 152,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-bror.mp3",
+      "distractors": [
+        "en syster",
+        "en son",
+        "en pappa"
+      ],
+      "chunks": [
+        {
+          "id": "sv-bror-c1",
+          "sv": "Min bror bor i Norge.",
+          "en": "My brother lives in Norway.",
+          "audioFile": "sv-bror-c1.mp3"
+        },
+        {
+          "id": "sv-bror-c2",
+          "sv": "Mina bröder spelar fotboll.",
+          "en": "My brothers play soccer.",
+          "audioFile": "sv-bror-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-syster",
+      "sv": "en syster",
+      "en": "a sister",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "systern",
+        "plural": "systrar",
+        "definitePlural": "systrarna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈsʏsːtɛr/",
+      "frequencyRank": 157,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-syster.mp3",
+      "distractors": [
+        "en bror",
+        "en dotter",
+        "en mamma"
+      ],
+      "chunks": [
+        {
+          "id": "sv-syster-c1",
+          "sv": "Min syster pratar franska.",
+          "en": "My sister speaks French.",
+          "audioFile": "sv-syster-c1.mp3"
+        },
+        {
+          "id": "sv-syster-c2",
+          "sv": "Hon har två systrar.",
+          "en": "She has two sisters.",
+          "audioFile": "sv-syster-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-son",
+      "sv": "en son",
+      "en": "a son",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "sonen",
+        "plural": "söner",
+        "definitePlural": "sönerna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/soːn/",
+      "frequencyRank": 144,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-son.mp3",
+      "distractors": [
+        "en dotter",
+        "en bror",
+        "ett barn"
+      ],
+      "chunks": [
+        {
+          "id": "sv-son-c1",
+          "sv": "Deras son är fem år.",
+          "en": "Their son is five years old.",
+          "audioFile": "sv-son-c1.mp3"
+        },
+        {
+          "id": "sv-son-c2",
+          "sv": "Sonen går i skolan.",
+          "en": "The son goes to school.",
+          "audioFile": "sv-son-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-dotter",
+      "sv": "en dotter",
+      "en": "a daughter",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "dottern",
+        "plural": "döttrar",
+        "definitePlural": "döttrarna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈdɔtːɛr/",
+      "frequencyRank": 161,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-dotter.mp3",
+      "distractors": [
+        "en son",
+        "en syster",
+        "en flicka"
+      ],
+      "chunks": [
+        {
+          "id": "sv-dotter-c1",
+          "sv": "Min dotter lär sig spela piano.",
+          "en": "My daughter is learning to play piano.",
+          "audioFile": "sv-dotter-c1.mp3"
+        },
+        {
+          "id": "sv-dotter-c2",
+          "sv": "Hon har en dotter och en son.",
+          "en": "She has a daughter and a son.",
+          "audioFile": "sv-dotter-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-dag",
+      "sv": "en dag",
+      "en": "a day",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "dagen",
+        "plural": "dagar",
+        "definitePlural": "dagarna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/dɑːɡ/",
+      "frequencyRank": 34,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-dag.mp3",
+      "distractors": [
+        "en vecka",
+        "en natt",
+        "ett år"
+      ],
+      "chunks": [
+        {
+          "id": "sv-dag-c1",
+          "sv": "Ha en trevlig dag!",
+          "en": "Have a nice day!",
+          "audioFile": "sv-dag-c1.mp3"
+        },
+        {
+          "id": "sv-dag-c2",
+          "sv": "Varje dag är en ny chans.",
+          "en": "Every day is a new chance.",
+          "audioFile": "sv-dag-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-vecka",
+      "sv": "en vecka",
+      "en": "a week",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "veckan",
+        "plural": "veckor",
+        "definitePlural": "veckorna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈvɛkːa/",
+      "frequencyRank": 78,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-vecka.mp3",
+      "distractors": [
+        "en dag",
+        "en månad",
+        "ett år"
+      ],
+      "chunks": [
+        {
+          "id": "sv-vecka-c1",
+          "sv": "Vi ses nästa vecka.",
+          "en": "See you next week.",
+          "audioFile": "sv-vecka-c1.mp3"
+        },
+        {
+          "id": "sv-vecka-c2",
+          "sv": "Det finns sju dagar i en vecka.",
+          "en": "There are seven days in a week.",
+          "audioFile": "sv-vecka-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-manad",
+      "sv": "en månad",
+      "en": "a month",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "månaden",
+        "plural": "månader",
+        "definitePlural": "månaderna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈmoːnad/",
+      "frequencyRank": 106,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-manad.mp3",
+      "distractors": [
+        "en vecka",
+        "ett år",
+        "en dag"
+      ],
+      "chunks": [
+        {
+          "id": "sv-manad-c1",
+          "sv": "Vilken månad är det nu?",
+          "en": "What month is it now?",
+          "audioFile": "sv-manad-c1.mp3"
+        },
+        {
+          "id": "sv-manad-c2",
+          "sv": "Jag stannar här en månad.",
+          "en": "I am staying here for a month.",
+          "audioFile": "sv-manad-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-ar",
+      "sv": "ett år",
+      "en": "a year",
+      "partOfSpeech": "noun",
+      "gender": "ett",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "året",
+        "plural": "år",
+        "definitePlural": "åren",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/oːr/",
+      "frequencyRank": 29,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-ar.mp3",
+      "distractors": [
+        "en månad",
+        "en dag",
+        "en vecka"
+      ],
+      "chunks": [
+        {
+          "id": "sv-ar-c1",
+          "sv": "Gott nytt år!",
+          "en": "Happy New Year!",
+          "audioFile": "sv-ar-c1.mp3"
+        },
+        {
+          "id": "sv-ar-c2",
+          "sv": "Hur många år är du?",
+          "en": "How old are you?",
+          "audioFile": "sv-ar-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-morgon",
+      "sv": "en morgon",
+      "en": "a morning",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "morgonen",
+        "plural": "morgnar",
+        "definitePlural": "morgnarna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈmɔrːɡɔn/",
+      "frequencyRank": 108,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-morgon.mp3",
+      "distractors": [
+        "en kväll",
+        "en natt",
+        "en dag"
+      ],
+      "chunks": [
+        {
+          "id": "sv-morgon-c1",
+          "sv": "God morgon!",
+          "en": "Good morning!",
+          "audioFile": "sv-morgon-c1.mp3"
+        },
+        {
+          "id": "sv-morgon-c2",
+          "sv": "På morgonen dricker jag kaffe.",
+          "en": "In the morning I drink coffee.",
+          "audioFile": "sv-morgon-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-kvall",
+      "sv": "en kväll",
+      "en": "an evening",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "kvällen",
+        "plural": "kvällar",
+        "definitePlural": "kvällarna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/kvɛlː/",
+      "frequencyRank": 124,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-kvall.mp3",
+      "distractors": [
+        "en morgon",
+        "en natt",
+        "en dag"
+      ],
+      "chunks": [
+        {
+          "id": "sv-kvall-c1",
+          "sv": "God kväll!",
+          "en": "Good evening!",
+          "audioFile": "sv-kvall-c1.mp3"
+        },
+        {
+          "id": "sv-kvall-c2",
+          "sv": "Vad gör ni på kvällen?",
+          "en": "What do you do in the evening?",
+          "audioFile": "sv-kvall-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-natt",
+      "sv": "en natt",
+      "en": "a night",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "natten",
+        "plural": "nätter",
+        "definitePlural": "nätterna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/natː/",
+      "frequencyRank": 132,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-natt.mp3",
+      "distractors": [
+        "en dag",
+        "en kväll",
+        "en morgon"
+      ],
+      "chunks": [
+        {
+          "id": "sv-natt-c1",
+          "sv": "God natt, sov gott!",
+          "en": "Good night, sleep well!",
+          "audioFile": "sv-natt-c1.mp3"
+        },
+        {
+          "id": "sv-natt-c2",
+          "sv": "Natten var lugn.",
+          "en": "The night was calm.",
+          "audioFile": "sv-natt-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-timme",
+      "sv": "en timme",
+      "en": "an hour",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "timmen",
+        "plural": "timmar",
+        "definitePlural": "timmarna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈtɪmːɛ/",
+      "frequencyRank": 138,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-timme.mp3",
+      "distractors": [
+        "en dag",
+        "en vecka",
+        "en klocka"
+      ],
+      "chunks": [
+        {
+          "id": "sv-timme-c1",
+          "sv": "Resan tar en timme.",
+          "en": "The trip takes one hour.",
+          "audioFile": "sv-timme-c1.mp3"
+        },
+        {
+          "id": "sv-timme-c2",
+          "sv": "Jag pluggar svenska en timme om dagen.",
+          "en": "I study Swedish one hour a day.",
+          "audioFile": "sv-timme-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-klocka",
+      "sv": "en klocka",
+      "en": "a clock, watch",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "klockan",
+        "plural": "klockor",
+        "definitePlural": "klockorna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈklɔkːa/",
+      "frequencyRank": 192,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-klocka.mp3",
+      "distractors": [
+        "en timme",
+        "en dag",
+        "en vecka"
+      ],
+      "chunks": [
+        {
+          "id": "sv-klocka-c1",
+          "sv": "Vad är klockan?",
+          "en": "What time is it?",
+          "audioFile": "sv-klocka-c1.mp3"
+        },
+        {
+          "id": "sv-klocka-c2",
+          "sv": "Klockan är åtta.",
+          "en": "It is eight o'clock.",
+          "audioFile": "sv-klocka-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-vad",
+      "sv": "vad",
+      "en": "what",
+      "partOfSpeech": "question",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/vɑːd/",
+      "frequencyRank": 23,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-vad.mp3",
+      "distractors": [
+        "vem",
+        "var",
+        "hur"
+      ],
+      "chunks": [
+        {
+          "id": "sv-vad-c1",
+          "sv": "Vad gör du idag?",
+          "en": "What are you doing today?",
+          "audioFile": "sv-vad-c1.mp3"
+        },
+        {
+          "id": "sv-vad-c2",
+          "sv": "Vad betyder det ordet?",
+          "en": "What does that word mean?",
+          "audioFile": "sv-vad-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-var",
+      "sv": "var",
+      "en": "where (location)",
+      "partOfSpeech": "question",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/vɑːr/",
+      "frequencyRank": 37,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-var.mp3",
+      "distractors": [
+        "vart",
+        "när",
+        "vad"
+      ],
+      "chunks": [
+        {
+          "id": "sv-var-c1",
+          "sv": "Var bor din familj?",
+          "en": "Where does your family live?",
+          "audioFile": "sv-var-c1.mp3"
+        },
+        {
+          "id": "sv-var-c2",
+          "sv": "Var ligger kaféet?",
+          "en": "Where is the café located?",
+          "audioFile": "sv-var-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-vart",
+      "sv": "vart",
+      "en": "where to (direction)",
+      "partOfSpeech": "question",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/vaʈː/",
+      "frequencyRank": 145,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-vart.mp3",
+      "distractors": [
+        "var",
+        "när",
+        "hur"
+      ],
+      "chunks": [
+        {
+          "id": "sv-vart-c1",
+          "sv": "Vart ska du gå?",
+          "en": "Where are you going?",
+          "audioFile": "sv-vart-c1.mp3"
+        },
+        {
+          "id": "sv-vart-c2",
+          "sv": "Vart reser ni i sommar?",
+          "en": "Where are you traveling this summer?",
+          "audioFile": "sv-vart-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-nar",
+      "sv": "när",
+      "en": "when",
+      "partOfSpeech": "question",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/nɛːr/",
+      "frequencyRank": 33,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-nar.mp3",
+      "distractors": [
+        "var",
+        "varför",
+        "hur"
+      ],
+      "chunks": [
+        {
+          "id": "sv-nar-c1",
+          "sv": "När kommer tåget?",
+          "en": "When does the train arrive?",
+          "audioFile": "sv-nar-c1.mp3"
+        },
+        {
+          "id": "sv-nar-c2",
+          "sv": "När börjar lektionen?",
+          "en": "When does the lesson start?",
+          "audioFile": "sv-nar-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-varfor",
+      "sv": "varför",
+      "en": "why",
+      "partOfSpeech": "question",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈvarːfœr/",
+      "frequencyRank": 93,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-varfor.mp3",
+      "distractors": [
+        "vad",
+        "när",
+        "hur"
+      ],
+      "chunks": [
+        {
+          "id": "sv-varfor-c1",
+          "sv": "Varför lär du dig svenska?",
+          "en": "Why are you learning Swedish?",
+          "audioFile": "sv-varfor-c1.mp3"
+        },
+        {
+          "id": "sv-varfor-c2",
+          "sv": "Varför frågar du?",
+          "en": "Why are you asking?",
+          "audioFile": "sv-varfor-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-vem",
+      "sv": "vem",
+      "en": "who",
+      "partOfSpeech": "question",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/vɛmː/",
+      "frequencyRank": 87,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-vem.mp3",
+      "distractors": [
+        "vad",
+        "var",
+        "när"
+      ],
+      "chunks": [
+        {
+          "id": "sv-vem-c1",
+          "sv": "Vem är det där?",
+          "en": "Who is that over there?",
+          "audioFile": "sv-vem-c1.mp3"
+        },
+        {
+          "id": "sv-vem-c2",
+          "sv": "Vem lagar middag ikväll?",
+          "en": "Who is cooking dinner tonight?",
+          "audioFile": "sv-vem-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-hur",
+      "sv": "hur",
+      "en": "how",
+      "partOfSpeech": "question",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/hʉːr/",
+      "frequencyRank": 38,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-hur.mp3",
+      "distractors": [
+        "vad",
+        "var",
+        "varför"
+      ],
+      "chunks": [
+        {
+          "id": "sv-hur-c1",
+          "sv": "Hur mår du idag?",
+          "en": "How are you today?",
+          "audioFile": "sv-hur-c1.mp3"
+        },
+        {
+          "id": "sv-hur-c2",
+          "sv": "Hur säger man det på svenska?",
+          "en": "How do you say that in Swedish?",
+          "audioFile": "sv-hur-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-stor",
+      "sv": "stor",
+      "en": "big, large",
+      "partOfSpeech": "adjective",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": "stort",
+        "pluralAdj": "stora"
+      },
+      "ipa": "/stuːr/",
+      "frequencyRank": 41,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-stor.mp3",
+      "distractors": [
+        "liten",
+        "ny",
+        "god"
+      ],
+      "chunks": [
+        {
+          "id": "sv-stor-c1",
+          "sv": "Stockholm är en stor stad.",
+          "en": "Stockholm is a big city.",
+          "audioFile": "sv-stor-c1.mp3"
+        },
+        {
+          "id": "sv-stor-c2",
+          "sv": "De har ett stort kök.",
+          "en": "They have a large kitchen.",
+          "audioFile": "sv-stor-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-liten",
+      "sv": "liten",
+      "en": "small, little",
+      "partOfSpeech": "adjective",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": "litet",
+        "pluralAdj": "små"
+      },
+      "ipa": "/ˈliːtɛn/",
+      "frequencyRank": 48,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-liten.mp3",
+      "distractors": [
+        "stor",
+        "ny",
+        "varm"
+      ],
+      "chunks": [
+        {
+          "id": "sv-liten-c1",
+          "sv": "Hon har en liten katt.",
+          "en": "She has a small cat.",
+          "audioFile": "sv-liten-c1.mp3"
+        },
+        {
+          "id": "sv-liten-c2",
+          "sv": "Vi har två små barn.",
+          "en": "We have two small children.",
+          "audioFile": "sv-liten-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-ny",
+      "sv": "ny",
+      "en": "new",
+      "partOfSpeech": "adjective",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": "nytt",
+        "pluralAdj": "nya"
+      },
+      "ipa": "/nyː/",
+      "frequencyRank": 44,
+      "unitId": "sec1-unit4",
+      "audioFile": "sv-ny.mp3",
+      "distractors": [
+        "stor",
+        "liten",
+        "kall"
+      ],
+      "chunks": [
+        {
+          "id": "sv-ny-c1",
+          "sv": "Jag har ett nytt jobb.",
+          "en": "I have a new job.",
+          "audioFile": "sv-ny-c1.mp3"
+        },
+        {
+          "id": "sv-ny-c2",
+          "sv": "De läser nya böcker.",
+          "en": "They are reading new books.",
+          "audioFile": "sv-ny-c2.mp3"
+        }
+      ]
+    }
+  ],
+  "minimalPairs": [
+    {
+      "id": "mp-glas-glass",
+      "unitId": "sec1-unit2",
+      "contrastType": "vowel-length",
+      "tip": "Single consonant = long vowel (glas /ɡlɑːs/); double consonant = short vowel + long consonant (glass /ɡlasː/).",
+      "wordA": "glas",
+      "ipaA": "/ɡlɑːs/",
+      "enA": "glass (drinking)",
+      "audioA": "mp-glas.mp3",
+      "wordB": "glass",
+      "ipaB": "/ɡlasː/",
+      "enB": "ice cream",
+      "audioB": "mp-glass.mp3"
+    },
+    {
+      "id": "mp-ful-full",
+      "unitId": "sec1-unit2",
+      "contrastType": "vowel-length",
+      "tip": "Long Swedish u (/ʉː/) is tightly rounded and fronted; short u (/ɵ/) before ll is relaxed and central.",
+      "wordA": "ful",
+      "ipaA": "/fʉːl/",
+      "enA": "ugly",
+      "audioA": "mp-ful.mp3",
+      "wordB": "full",
+      "ipaB": "/fɵlː/",
+      "enB": "full",
+      "audioB": "mp-full.mp3"
+    },
+    {
+      "id": "mp-vila-villa",
+      "unitId": "sec1-unit1",
+      "contrastType": "vowel-length",
+      "tip": "Hold the i long in vila (to rest), and snap onto a held ll consonant in villa (detached house).",
+      "wordA": "vila",
+      "ipaA": "/ˈviːla/",
+      "enA": "to rest",
+      "audioA": "mp-vila.mp3",
+      "wordB": "villa",
+      "ipaB": "/ˈvɪlːa/",
+      "enB": "detached house",
+      "audioB": "mp-villa.mp3"
+    },
+    {
+      "id": "mp-tak-tack",
+      "unitId": "sec1-unit1",
+      "contrastType": "vowel-length",
+      "tip": "Long a (/ɑː/) sounds deep like 'father' in tak (roof); short a (/a/) before ck sounds crisp and bright in tack (thank you).",
+      "wordA": "tak",
+      "ipaA": "/tɑːk/",
+      "enA": "roof, ceiling",
+      "audioA": "mp-tak.mp3",
+      "wordB": "tack",
+      "ipaB": "/takː/",
+      "enB": "thank you",
+      "audioB": "mp-tack.mp3"
+    },
+    {
+      "id": "mp-mat-matt",
+      "unitId": "sec1-unit2",
+      "contrastType": "vowel-length",
+      "tip": "In Swedish, changing vowel length changes the word completely: mat (/mɑːt/, food) vs. matt (/matː/, tired/matte).",
+      "wordA": "mat",
+      "ipaA": "/mɑːt/",
+      "enA": "food",
+      "audioA": "mp-mat.mp3",
+      "wordB": "matt",
+      "ipaB": "/matː/",
+      "enB": "exhausted, matte",
+      "audioB": "mp-matt.mp3"
+    },
+    {
+      "id": "mp-bus-buss",
+      "unitId": "sec1-unit3",
+      "contrastType": "vowel-length",
+      "tip": "Bus has a long fronted u (/bʉːs/); buss has a short central u followed by a long s (/bɵsː/).",
+      "wordA": "bus",
+      "ipaA": "/bʉːs/",
+      "enA": "mischief",
+      "audioA": "mp-bus.mp3",
+      "wordB": "buss",
+      "ipaB": "/bɵsː/",
+      "enB": "bus",
+      "audioB": "mp-buss.mp3"
+    },
+    {
+      "id": "mp-fin-finn",
+      "unitId": "sec1-unit4",
+      "contrastType": "vowel-length",
+      "tip": "Single n keeps the long tense i in fin (/fiːn/); double nn shortens and opens the vowel in finn (/fɪnː/).",
+      "wordA": "fin",
+      "ipaA": "/fiːn/",
+      "enA": "fine, nice",
+      "audioA": "mp-fin.mp3",
+      "wordB": "finn",
+      "ipaB": "/fɪnː/",
+      "enB": "find! (imperative)",
+      "audioB": "mp-finn.mp3"
+    },
+    {
+      "id": "mp-bot-bott",
+      "unitId": "sec1-unit3",
+      "contrastType": "vowel-length",
+      "tip": "Long o (/uː/) in bot sounds close to 'oo' in 'boot'; short o (/ʊ/) in bott (lived) is shorter and more open.",
+      "wordA": "bot",
+      "ipaA": "/buːt/",
+      "enA": "cure, penance",
+      "audioA": "mp-bot.mp3",
+      "wordB": "bott",
+      "ipaB": "/bʊtː/",
+      "enB": "lived (supine of bo)",
+      "audioB": "mp-bott.mp3"
+    },
+    {
+      "id": "mp-sju-tju",
+      "unitId": "sec1-unit4",
+      "contrastType": "sj-vs-tj",
+      "tip": "The sj-sound (/ɧ/) comes from the back of the mouth with rounded lips, while tj (/ɕ/) is hissed forward at the palate like 'sh' with the tongue tip down.",
+      "wordA": "sju",
+      "ipaA": "/ɧʉː/",
+      "enA": "seven",
+      "audioA": "mp-sju.mp3",
+      "wordB": "tju",
+      "ipaB": "/ɕʉː/",
+      "enB": "twenty (colloquial / tj-contrast)",
+      "audioB": "mp-tju.mp3"
+    },
+    {
+      "id": "mp-skjorta-tjock",
+      "unitId": "sec1-unit4",
+      "contrastType": "sj-vs-tj",
+      "tip": "skj- in skjorta produces the dark velar sj-sound (/ɧ/), whereas tj- in tjock produces the light palatal tj-sound (/ɕ/).",
+      "wordA": "skjorta",
+      "ipaA": "/ˈɧʊʈːa/",
+      "enA": "shirt",
+      "audioA": "mp-skjorta.mp3",
+      "wordB": "tjock",
+      "ipaB": "/ɕɔkː/",
+      "enB": "thick",
+      "audioB": "mp-tjock.mp3"
+    },
+    {
+      "id": "mp-stjarna-tjana",
+      "unitId": "sec1-unit3",
+      "contrastType": "sj-vs-tj",
+      "tip": "stj- always makes the dark sj-sound (/ɧ/), while tj- makes the soft forward tj-sound (/ɕ/).",
+      "wordA": "stjärna",
+      "ipaA": "/ˈɧæːɳa/",
+      "enA": "star",
+      "audioA": "mp-stjarna.mp3",
+      "wordB": "tjäna",
+      "ipaB": "/ˈɕɛːna/",
+      "enB": "to earn, to serve",
+      "audioB": "mp-tjana.mp3"
+    },
+    {
+      "id": "mp-kors-koss",
+      "unitId": "sec1-unit4",
+      "contrastType": "rs-retroflex",
+      "tip": "In standard Swedish, r + s merges into a single retroflex 'sh' sound (/ʂ/) in kors (/kɔʂː/), contrasting with plain s in koss (/kɔsː/).",
+      "wordA": "kors",
+      "ipaA": "/kɔʂː/",
+      "enA": "cross",
+      "audioA": "mp-kors.mp3",
+      "wordB": "koss",
+      "ipaB": "/kɔsː/",
+      "enB": "cow (colloquial / rs-contrast)",
+      "audioB": "mp-koss.mp3"
+    }
+  ]
+}

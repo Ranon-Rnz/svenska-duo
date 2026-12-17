@@ -33,8 +33,8 @@ export const exerciseEngine: ExerciseEngine = {
       id: `preview-${idx}-${lexeme.id}`,
       kind: idx === 0 ? 'word_bank' : idx === 1 ? 'multiple_choice' : 'forced_output',
       lexemeId: lexeme.id,
-      promptText: lexeme.swedish,
-      targetText: lexeme.english,
+      promptText: lexeme.sv,
+      targetText: lexeme.en,
     }))
   },
 }

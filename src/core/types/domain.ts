@@ -6,8 +6,15 @@ export type PartOfSpeech =
   | 'noun'
   | 'verb'
   | 'adjective'
+  | 'adverb'
+  | 'pronoun'
+  | 'preposition'
+  | 'conjunction'
+  | 'numeral'
+  | 'question'
   | 'phrase'
   | 'interjection'
+  | 'other'
 
 export type WordMasteryBucket = 'new' | 'learning' | 'weak' | 'mastered'
 
@@ -17,18 +24,114 @@ export type ThemeMode = 'dark' | 'light'
 
 export type AppLanguage = 'en' | 'ru'
 
+export type UnitAccentColor = 'green' | 'blue' | 'purple' | 'gold'
+
+export interface LexemeInflections {
+  definite?: string | null
+  plural?: string | null
+  definitePlural?: string | null
+  present?: string | null
+  past?: string | null
+  supine?: string | null
+  imperative?: string | null
+  neuter?: string | null
+  pluralAdj?: string | null
+}
+
+export interface PhraseChunk {
+  id: string
+  sv: string
+  en: string
+  audioFile: string
+}
+
 export interface Lexeme {
   id: string
-  swedish: string
-  english: string
-  gender: WordGender
+  sv: string
+  en: string
   partOfSpeech: PartOfSpeech
+  gender: WordGender
   cefr: CefrLevel
+  inflections: LexemeInflections
+  ipa: string
+  frequencyRank: number
   unitId: string
-  phoneticHint?: string
-  audioAsset?: string
-  exampleSv?: string
-  exampleEn?: string
+  audioFile: string
+  distractors: string[]
+  chunks: PhraseChunk[]
+}
+
+export interface GuidebookTip {
+  id: string
+  title: string
+  summary: string
+  ruleBullets: string[]
+  examples: PhraseChunk[]
+}
+
+export type PathNodeKind = 'lesson' | 'review' | 'chest'
+
+export type PathNodeStatus = 'completed' | 'active' | 'locked'
+
+export interface LessonNodeSpec {
+  id: string
+  unitId: string
+  order: number
+  title: string
+  subtitle: string
+  kind: PathNodeKind
+  xpReward: number
+  offsetX: number
+  lexemeIds: string[]
+}
+
+export interface LessonNode extends LessonNodeSpec {
+  status: PathNodeStatus
+  progressPercent: number
+}
+
+export interface CourseUnit {
+  id: string
+  sectionId: string
+  order: number
+  cefr: CefrLevel
+  title: string
+  subtitle: string
+  theme: string
+  accentColor: UnitAccentColor
+  guidebook: GuidebookTip[]
+  nodes: LessonNodeSpec[]
+}
+
+export interface CourseSection {
+  id: string
+  cefr: CefrLevel
+  title: string
+  description: string
+  units: CourseUnit[]
+}
+
+export interface MinimalPair {
+  id: string
+  unitId: string
+  contrastType: string
+  tip: string
+  wordA: string
+  ipaA: string
+  enA: string
+  audioA: string
+  wordB: string
+  ipaB: string
+  enB: string
+  audioB: string
+}
+
+export interface CurriculumBundle {
+  version: number
+  curriculumId: string
+  sections: CourseSection[]
+  lexemes: Lexeme[]
+  minimalPairs: MinimalPair[]
 }
 
 export interface FSRSCardRecord {
@@ -36,15 +139,19 @@ export interface FSRSCardRecord {
   lexemeId: string
   due: string
   stability: number
+  stabilityFast: number
   difficulty: number
   elapsedDays: number
   scheduledDays: number
   reps: number
   lapses: number
+  learningStep: number
   state: 0 | 1 | 2 | 3
   lastReview?: string
   bucket: WordMasteryBucket
   strengthPercent: number
+  weakScore: number
+  lastErrorAt?: string
 }
 
 export interface ReviewLogRecord {
@@ -59,21 +166,12 @@ export interface ReviewLogRecord {
   reviewedAt: string
 }
 
-export type PathNodeKind = 'lesson' | 'review' | 'chest'
-
-export type PathNodeStatus = 'completed' | 'active' | 'locked'
-
-export interface LessonNode {
-  id: string
-  unitId: string
-  order: number
-  title: string
-  subtitle: string
-  kind: PathNodeKind
-  status: PathNodeStatus
-  progressPercent: number
-  xpReward: number
-  offsetX: number
+export interface MistakeLogRecord {
+  id?: number
+  lexemeId: string
+  source: 'lesson' | 'flashcard' | 'weak_drill'
+  hintsUsed: boolean
+  createdAt: string
 }
 
 export interface LessonProgress {
@@ -99,6 +197,13 @@ export interface UserStats {
   dailyGoalXp: number
   totalXp: number
   wordsLearned: number
+  wordsMastered: number
   lastActiveDate: string
   heatmap: HeatmapDay[]
+}
+
+export interface MetadataRecord {
+  key: string
+  value: string
+  updatedAt: string
 }

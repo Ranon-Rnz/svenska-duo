@@ -5,16 +5,16 @@ import { useEffect } from 'react'
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { db } from './data/db'
 import {
-  ensureSeedData,
-  PHASE_0_DUE_STUB_COUNT,
-  SEED_CARDS,
-  SEED_LEXEMES,
-  SEED_USER_STATS,
-  UNIT_1_PATH_NODES,
+  DEFAULT_USER_STATS,
+  seedCurriculumIfNeeded,
+  STARTER_LEXEMES,
+  STARTER_NODES,
+  STARTER_UNITS,
 } from './data/seed/seedData'
 import { useAppStore } from './data/stores/useAppStore'
 import { LearnPage } from './features/learn/LearnPage'
 import { ProfilePage } from './features/profile/ProfilePage'
+import { FlashcardsPage } from './features/review/FlashcardsPage'
 import { ReviewPage } from './features/review/ReviewPage'
 import { WordsPage } from './features/words/WordsPage'
 import { MobileShell } from './ui/layout/MobileShell'
@@ -49,43 +49,86 @@ export default function App() {
   useSyncDocumentTheme()
 
   useEffect(() => {
-    void ensureSeedData()
+    void seedCurriculumIfNeeded()
   }, [])
 
-  const lexemes = useLiveQuery(() => db.lexemes.toArray(), [], SEED_LEXEMES)
-  const cards = useLiveQuery(() => db.fsrsCards.toArray(), [], SEED_CARDS)
+  const units = useLiveQuery(
+    () => db.units.orderBy('order').toArray(),
+    [],
+    STARTER_UNITS,
+  )
+  const lessonNodes = useLiveQuery(
+    () => db.lessonNodes.toArray(),
+    [],
+    STARTER_NODES,
+  )
+  const lessonProgress = useLiveQuery(
+    () => db.lessonProgress.toArray(),
+    [],
+    [],
+  )
+  const lexemes = useLiveQuery(
+    () => db.lexemes.orderBy('frequencyRank').toArray(),
+    [],
+    STARTER_LEXEMES,
+  )
+  const cards = useLiveQuery(() => db.fsrsCards.toArray(), [], [])
   const stats = useLiveQuery(
     () => db.userStats.get('local-user'),
     [],
-    SEED_USER_STATS,
+    DEFAULT_USER_STATS,
   )
 
-  const activeStats = stats ?? SEED_USER_STATS
+  const activeStats = stats ?? DEFAULT_USER_STATS
 
   return (
     <HashRouter>
-      <MobileShell
-        cefr={activeStats.currentCefr}
-        streakDays={activeStats.streakDays}
-        dailyXp={activeStats.dailyXp}
-        dailyGoalXp={activeStats.dailyGoalXp}
-      >
-        <Routes>
-          <Route path="/" element={<LearnPage nodes={UNIT_1_PATH_NODES} />} />
-          <Route
-            path="/review"
-            element={
-              <ReviewPage cards={cards} dueCount={PHASE_0_DUE_STUB_COUNT} />
-            }
-          />
-          <Route
-            path="/words"
-            element={<WordsPage lexemes={lexemes} cards={cards} />}
-          />
-          <Route path="/profile" element={<ProfilePage stats={activeStats} />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </MobileShell>
+      <Routes>
+        <Route path="/review/flashcards" element={<FlashcardsPage />} />
+        <Route
+          path="*"
+          element={
+            <MobileShell
+              cefr={activeStats.currentCefr}
+              streakDays={activeStats.streakDays}
+              dailyXp={activeStats.dailyXp}
+              dailyGoalXp={activeStats.dailyGoalXp}
+            >
+              <Routes>
+                <Route
+                  path="/"
+                  element={
+                    <LearnPage
+                      units={units}
+                      nodes={lessonNodes}
+                      progress={lessonProgress}
+                      lexemes={lexemes}
+                    />
+                  }
+                />
+                <Route
+                  path="/review"
+                  element={
+                    <ReviewPage
+                      cards={cards}
+                      totalLexemesCount={lexemes.length}
+                    />
+                  }
+                />
+                <Route
+                  path="/words"
+                  element={<WordsPage lexemes={lexemes} cards={cards} />}
+                />
+                <Route
+                  path="/profile"
+                  element={<ProfilePage stats={activeStats} />}
+                />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </MobileShell>
+          }
+        />
+      </Routes>
     </HashRouter>
   )
 }
