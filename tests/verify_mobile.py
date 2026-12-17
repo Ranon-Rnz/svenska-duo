@@ -167,7 +167,8 @@ def run_verification() -> None:
             page.get_by_role("button", name="First Greetings — START").click()
             preview_dialog = page.locator("dialog[open]")
             preview_dialog.get_by_text("Words in this lesson").wait_for(timeout=5000)
-            preview_dialog.get_by_role("button", name="Got it").last.click()
+            preview_dialog.get_by_role("button", name="Start Lesson").wait_for(timeout=5000)
+            preview_dialog.get_by_role("button", name="Close").click()
             page.wait_for_timeout(200)
 
             # 2. Review tab (/review) -> Flashcards (/review/flashcards)
@@ -267,13 +268,11 @@ def run_verification() -> None:
             page.get_by_role("button", name="Done").click()
             page.get_by_text("1 weak").wait_for(timeout=5000)
 
-            # Open Weak Words Drill modal and verify weak count
+            # Verify Weak Words Drill navigates directly to /review/weak-drill
             page.get_by_role("button", name="Weak Words Drill 1 weak").click()
-            weak_dialog = page.locator("dialog[open]")
-            weak_dialog.get_by_text(
-                "1 word currently flagged as weak or lapsed."
-            ).wait_for(timeout=5000)
-            weak_dialog.get_by_role("button", name="Close").last.click()
+            page.get_by_text("Weak Words Drill", exact=True).wait_for(timeout=5000)
+            page.get_by_role("button", name="Exit lesson").click()
+            page.get_by_role("button", name="Weak Words Drill 1 weak").wait_for(timeout=5000)
 
             # 3. Words tab (/words): count, search, filter, audio, expand
             page.get_by_role("link", name="Words").click()

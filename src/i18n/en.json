@@ -18,16 +18,22 @@
     "locked": "Locked",
     "loading": "Loading Swedish A1 curriculum...",
     "lessonPreview": {
-      "badge": "Phase 2 Lesson Preview",
-      "description": "Full interactive Duolingo lesson exercises (word-bank tiles, listening, matching pairs, and forced Swedish output) unlock in Phase 2. Preview and hear this lesson's core words below.",
+      "badge": "Interactive Lesson",
+      "badgeReview": "Unit Review",
+      "badgeChest": "Unit Trophy Challenge",
+      "description": "Practice these core Swedish words with recognition, listening, word-bank tiles, matching pairs, and Swedish typing.",
       "xpLabel": "+{{xp}} XP reward",
       "targetWords": "Words in this lesson",
       "playWord": "Play audio for {{word}}",
-      "exerciseMix": "Upcoming Exercise Mix",
+      "exerciseMix": "Exercise Mix",
       "mixWordBank": "Word-bank tile assembly",
       "mixListening": "Offline neural audio listening",
       "mixForced": "Forced Swedish typing output",
-      "close": "Got it"
+      "startLesson": "Start Lesson",
+      "startReview": "Start Review",
+      "startChallenge": "Start Unit Challenge",
+      "practiceAgain": "Practice Again",
+      "close": "Close"
     },
     "guidebookModal": {
       "badge": "Unit {{order}} Grammar & Tips",
@@ -159,6 +165,10 @@
     "appearanceDesc": "Switch between crisp Duolingo Dark Mode and Light Mode",
     "darkMode": "Dark Mode",
     "lightMode": "Light Mode",
+    "sfxTitle": "Sound Effects",
+    "sfxDesc": "Subtle tactile chimes for answers, tiles, and lesson completion",
+    "sfxOn": "SFX On",
+    "sfxOff": "SFX Off",
     "backupTitle": "Progress Backup (JSON)",
     "backupDesc": "Export all FSRS cards, review logs, XP, and streaks or restore from a backup file",
     "exportJson": "Export JSON",
@@ -171,5 +181,91 @@
     "langActive": "Active",
     "langRussian": "Russian",
     "langComingSoon": "Coming Soon"
+  },
+  "lesson": {
+    "loading": "Building your Swedish exercises...",
+    "notFoundTitle": "Lesson Not Found",
+    "notFoundBody": "We could not load this lesson from your offline curriculum.",
+    "emptyDrillTitle": "All Caught Up!",
+    "emptyDrillBody": "No exercises were queued right now. Try another unit or flashcard session.",
+    "backToPath": "Back to Path",
+    "backToReview": "Back to Review",
+    "exitAria": "Exit lesson",
+    "progressLabel": "Lesson progress",
+    "mistakesRetryBadge": "Mistakes Review",
+    "weakDrillBadge": "Weak Words Drill",
+    "unitChallengeBadge": "Unit Challenge",
+    "comboBadge": "{{count}} in a row!",
+    "exitConfirmTitle": "Quit this lesson?",
+    "exitConfirmBody": "You will lose your progress in this session if you leave now.",
+    "exitKeepGoing": "Keep Learning",
+    "exitQuit": "Quit",
+    "check": "Check",
+    "continue": "Continue",
+    "gotIt": "Got it",
+    "matchAllPrompt": "Match all pairs to continue",
+    "feedbackCorrectTitle": "Nicely done!",
+    "feedbackGreatTitle": "Great job!",
+    "feedbackWrongTitle": "Correct solution:",
+    "feedbackReplayAudio": "Hear correct Swedish pronunciation",
+    "accentTip": "Almost! Watch the accents: {{answer}}",
+    "intro": {
+      "badge": "New Word",
+      "exampleLabel": "Natural Phrase",
+      "playNormal": "Listen",
+      "playSlow": "Slow 0.72x"
+    },
+    "mc": {
+      "promptSvToEn": "Select the English meaning",
+      "promptEnToSv": "Select the Swedish translation",
+      "playPromptAudio": "Play Swedish word"
+    },
+    "tiles": {
+      "promptSvToEn": "Translate this sentence to English",
+      "promptEnToSv": "Build this sentence in Swedish",
+      "answerTrayLabel": "Tap words below to build your answer",
+      "clearTray": "Clear",
+      "playPromptAudio": "Play Swedish sentence",
+      "removeToken": "Remove {{token}}",
+      "addToken": "Add {{token}}"
+    },
+    "listening": {
+      "promptMc": "What did you hear?",
+      "promptTiles": "Tap what you hear",
+      "playNormal": "Play audio",
+      "playSlow": "Play slowly 0.72x",
+      "slowTag": "0.72x"
+    },
+    "match": {
+      "prompt": "Tap the matching pairs",
+      "progress": "{{matched}} / {{total}} matched"
+    },
+    "type": {
+      "promptTranslate": "Type this in Swedish",
+      "promptCloze": "Complete the Swedish sentence",
+      "inputLabel": "Your Swedish answer",
+      "inputPlaceholder": "Type in Swedish...",
+      "quickInsertAria": "Insert Swedish letter {{char}}",
+      "playSentence": "Play Swedish audio"
+    },
+    "mistakesIntro": {
+      "badge": "Mistakes Review",
+      "title": "Let's review the exercises you missed!",
+      "subtitle_one": "{{count}} tricky item left — nail it to lock it into memory without any extra penalty.",
+      "subtitle_other": "{{count}} tricky items left — nail them to lock them into memory without any extra penalty.",
+      "cta": "Review Mistakes"
+    },
+    "complete": {
+      "title": "Lesson Complete!",
+      "titleWeakDrill": "Weak Words Drill Complete!",
+      "titleUnitChallenge": "Unit Challenge Complete!",
+      "subtitle": "Your FSRS memory intervals, XP, and path progress are saved offline.",
+      "xpLabel": "XP Earned",
+      "accuracyLabel": "Accuracy",
+      "mistakesFixedLabel": "Mistakes Fixed",
+      "wordsPracticedTitle": "Words Practiced",
+      "playWord": "Play {{word}}",
+      "continueCta": "Continue"
+    }
   }
 }

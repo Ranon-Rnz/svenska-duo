@@ -6,6 +6,8 @@ import {
   Moon,
   Sun,
   Upload,
+  Volume2,
+  VolumeX,
   Zap,
 } from 'lucide-react'
 import { useRef, useState } from 'react'
@@ -38,6 +40,8 @@ export function ProfilePage({ stats }: ProfilePageProps) {
   const { t } = useTranslation()
   const theme = useAppStore((s) => s.theme)
   const setTheme = useAppStore((s) => s.setTheme)
+  const sfxEnabled = useAppStore((s) => s.sfxEnabled)
+  const setSfxEnabled = useAppStore((s) => s.setSfxEnabled)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [backupNotice, setBackupNotice] = useState<{
     kind: 'success' | 'error'
@@ -249,6 +253,39 @@ export function ProfilePage({ stats }: ProfilePageProps) {
           >
             <Sun className="h-4 w-4" aria-hidden="true" />
             <span>{t('profile.lightMode')}</span>
+          </DuoButton>
+        </div>
+      </DuoCard>
+
+      {/* Sound Effects (SFX) Toggle */}
+      <DuoCard className="space-y-3">
+        <div>
+          <h2 className="text-sm font-extrabold text-[#3C3C3C] dark:text-white">
+            {t('profile.sfxTitle')}
+          </h2>
+          <p className="text-xs font-semibold text-[#777777] dark:text-[#AFAFAF]">
+            {t('profile.sfxDesc')}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2.5">
+          <DuoButton
+            variant={sfxEnabled ? 'green' : 'neutral'}
+            size="sm"
+            onClick={() => setSfxEnabled(true)}
+            aria-pressed={sfxEnabled}
+          >
+            <Volume2 className="h-4 w-4" aria-hidden="true" />
+            <span>{t('profile.sfxOn')}</span>
+          </DuoButton>
+          <DuoButton
+            variant={!sfxEnabled ? 'red' : 'neutral'}
+            size="sm"
+            onClick={() => setSfxEnabled(false)}
+            aria-pressed={!sfxEnabled}
+          >
+            <VolumeX className="h-4 w-4" aria-hidden="true" />
+            <span>{t('profile.sfxOff')}</span>
           </DuoButton>
         </div>
       </DuoCard>

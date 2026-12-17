@@ -22,16 +22,22 @@ export type {
 } from './fsrsEngine'
 export {
   buildEmptyHeatmap,
+  buildOrderedPathNodes,
+  buildWeakDrillLexemes,
+  completeLessonSession,
   computeStreakFromReviewLogs,
   createInitialUserStats,
   getDueQueue,
   getPracticeAheadQueue,
+  getUnlockedReviewPool,
   getWeakWords,
   recordExerciseResult,
   submitReview,
   toLocalDateKey,
 } from './fsrsService'
 export type {
+  CompleteLessonSessionInput,
+  CompleteLessonSessionOutput,
   ExerciseResultInput,
   QueuedFlashcardItem,
   RecordExerciseOutput,

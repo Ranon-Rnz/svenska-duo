@@ -1,6 +1,7 @@
-import { Headphones, Keyboard, Puzzle, Sparkles, Volume2, X } from 'lucide-react'
+import { Headphones, Keyboard, Play, Puzzle, Sparkles, Volume2, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router-dom'
 import { audioService } from '../../core/audio/audioService'
 import { triggerLightHaptic } from '../../core/haptics/hapticsService'
 import type { LessonNode, Lexeme } from '../../core/types/domain'
@@ -21,6 +22,7 @@ export function LessonPreviewModal({
   onClose,
 }: LessonPreviewModalProps) {
   const { t } = useTranslation()
+  const navigate = useNavigate()
   const hapticsEnabled = useAppStore((s) => s.hapticsEnabled)
   const dialogRef = useRef<HTMLDialogElement>(null)
   const pressedOutsideRef = useRef(false)
@@ -83,7 +85,11 @@ export function LessonPreviewModal({
             <div>
               <span className="inline-flex items-center gap-1 rounded-full bg-duo-green/15 px-2.5 py-1 text-xs font-extrabold tracking-wide text-duo-green uppercase">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                {t('learn.lessonPreview.badge')}
+                {node.kind === 'chest'
+                  ? t('learn.lessonPreview.badgeChest')
+                  : node.kind === 'review'
+                    ? t('learn.lessonPreview.badgeReview')
+                    : t('learn.lessonPreview.badge')}
               </span>
               <h1
                 id="lesson-preview-title"
@@ -166,8 +172,27 @@ export function LessonPreviewModal({
             </div>
           </DuoCard>
 
-          <DuoButton variant="green" fullWidth onClick={onClose}>
-            {t('learn.lessonPreview.close')}
+          <DuoButton
+            variant="green"
+            size="lg"
+            fullWidth
+            onClick={() => {
+              const targetId = node.id
+              audioService.stop()
+              onClose()
+              navigate(`/lesson/${targetId}`)
+            }}
+          >
+            <Play className="h-5 w-5 fill-current" aria-hidden="true" />
+            <span>
+              {node.status === 'completed'
+                ? t('learn.lessonPreview.practiceAgain')
+                : node.kind === 'chest'
+                  ? t('learn.lessonPreview.startChallenge')
+                  : node.kind === 'review'
+                    ? t('learn.lessonPreview.startReview')
+                    : t('learn.lessonPreview.startLesson')}
+            </span>
           </DuoButton>
         </div>
       )}

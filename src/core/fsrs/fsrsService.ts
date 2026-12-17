@@ -1,8 +1,14 @@
 import { State } from 'ts-fsrs'
+import {
+  buildOrderedPathNodes,
+  findNextNodeToUnlock,
+  type ExerciseMode,
+} from '../exercises/exerciseEngine'
 import type {
   FSRSCardRecord,
   FsrsRatingKey,
   HeatmapDay,
+  LessonProgress,
   Lexeme,
   ReviewLogRecord,
   UserStats,
@@ -233,6 +239,7 @@ export async function submitReview(
 export interface ExerciseResultInput {
   correct: boolean
   hintsUsed: boolean
+  source?: 'lesson' | 'weak_drill'
 }
 
 export interface RecordExerciseOutput {
@@ -276,7 +283,7 @@ export async function recordExerciseResult(
         await db.reviewLogs.add(rated.log)
         await db.mistakeLogs.add({
           lexemeId,
-          source: 'lesson',
+          source: result.source ?? 'lesson',
           hintsUsed: result.hintsUsed,
           createdAt: nowIso,
         })
@@ -455,4 +462,167 @@ export async function getPracticeAheadQueue(
   }
 
   return queue
+}
+
+export { buildOrderedPathNodes }
+
+export async function getUnlockedReviewPool(nodeId: string): Promise<Lexeme[]> {
+  const [units, nodes, progressRows, lexemes] = await Promise.all([
+    db.units.orderBy('order').toArray(),
+    db.lessonNodes.toArray(),
+    db.lessonProgress.toArray(),
+    db.lexemes.toArray(),
+  ])
+
+  const orderedNodes = buildOrderedPathNodes(units, nodes)
+  const currentIdx = orderedNodes.findIndex((n) => n.id === nodeId)
+  const currentLexemeIds = new Set(
+    currentIdx >= 0 ? orderedNodes[currentIdx].lexemeIds : [],
+  )
+  const progressByNode = new Map(progressRows.map((p) => [p.nodeId, p]))
+  const lexemeById = new Map(lexemes.map((l) => [l.id, l]))
+
+  const poolIds = new Set<string>()
+  for (let i = 0; i < orderedNodes.length; i += 1) {
+    const n = orderedNodes[i]
+    if (n.id === nodeId) continue
+    const prog = progressByNode.get(n.id)
+    const isEarlier = currentIdx >= 0 && i < currentIdx
+    const isCompleted = prog?.status === 'completed'
+    if (!isEarlier && !isCompleted) continue
+    for (const lid of n.lexemeIds) {
+      if (!currentLexemeIds.has(lid)) {
+        poolIds.add(lid)
+      }
+    }
+  }
+
+  const result: Lexeme[] = []
+  for (const id of poolIds) {
+    const lex = lexemeById.get(id)
+    if (lex) result.push(lex)
+  }
+  return result
+}
+
+export async function buildWeakDrillLexemes(
+  limit: number = 12,
+  now: Date = new Date(),
+): Promise<{ lexemes: Lexeme[]; cardMap: Map<string, FSRSCardRecord> }> {
+  const [weakItems, dueItems, aheadItems, allCards] = await Promise.all([
+    getWeakWords(limit),
+    getDueQueue(limit, now),
+    getPracticeAheadQueue(Math.min(8, limit), now),
+    db.fsrsCards.toArray(),
+  ])
+
+  const seenIds = new Set<string>()
+  const lexemes: Lexeme[] = []
+  for (const item of [...weakItems, ...dueItems, ...aheadItems]) {
+    if (lexemes.length >= limit) break
+    if (seenIds.has(item.lexeme.id)) continue
+    seenIds.add(item.lexeme.id)
+    lexemes.push(item.lexeme)
+  }
+
+  const cardMap = new Map(allCards.map((c) => [c.lexemeId, c]))
+  return { lexemes, cardMap }
+}
+
+export interface CompleteLessonSessionInput {
+  mode: ExerciseMode
+  nodeId?: string
+  xpEarned: number
+  totalSteps: number
+  now?: Date
+}
+
+export interface CompleteLessonSessionOutput {
+  userStats: UserStats
+  unlockedNodeId: string | null
+}
+
+export async function completeLessonSession(
+  params: CompleteLessonSessionInput,
+): Promise<CompleteLessonSessionOutput> {
+  const now = params.now ?? new Date()
+  const nowIso = now.toISOString()
+  const todayKey = toLocalDateKey(now)
+  const xpEarned = Math.max(0, Math.round(params.xpEarned))
+
+  return db.transaction(
+    'rw',
+    [
+      db.units,
+      db.lessonNodes,
+      db.lessonProgress,
+      db.userStats,
+      db.reviewLogs,
+      db.fsrsCards,
+    ],
+    async () => {
+      const [allCards, allLogs, currentStats, units, nodes] = await Promise.all([
+        db.fsrsCards.toArray(),
+        db.reviewLogs.toArray(),
+        db.userStats.get('local-user'),
+        db.units.toArray(),
+        db.lessonNodes.toArray(),
+      ])
+
+      const baseStats = currentStats ?? createInitialUserStats(now)
+      const isSameDay = baseStats.lastActiveDate === todayKey
+      const nextDailyXp = isSameDay ? baseStats.dailyXp + xpEarned : xpEarned
+      const nextTotalXp = baseStats.totalXp + xpEarned
+      const streakFromLogs = computeStreakFromReviewLogs(allLogs, now)
+
+      const nextStats: UserStats = {
+        ...baseStats,
+        streakDays: Math.max(1, streakFromLogs),
+        dailyXp: nextDailyXp,
+        totalXp: nextTotalXp,
+        wordsLearned: allCards.filter((c) => c.reps > 0).length,
+        wordsMastered: allCards.filter((c) => c.bucket === 'mastered').length,
+        lastActiveDate: todayKey,
+        heatmap: mergeHeatmapWithXp(baseStats.heatmap, todayKey, xpEarned, now),
+      }
+      await db.userStats.put(nextStats)
+
+      let unlockedNodeId: string | null = null
+      if (params.nodeId) {
+        const orderedNodes = buildOrderedPathNodes(units, nodes)
+        const currentNode = orderedNodes.find((n) => n.id === params.nodeId)
+        if (currentNode) {
+          const completedRow: LessonProgress = {
+            nodeId: currentNode.id,
+            unitId: currentNode.unitId,
+            status: 'completed',
+            completedCount: Math.max(1, params.totalSteps),
+            totalSteps: Math.max(1, params.totalSteps),
+            lastCompletedAt: nowIso,
+          }
+          await db.lessonProgress.put(completedRow)
+
+          const nextNode = findNextNodeToUnlock(orderedNodes, currentNode.id)
+          if (nextNode) {
+            const existingNext = await db.lessonProgress.get(nextNode.id)
+            if (!existingNext || existingNext.status === 'locked') {
+              await db.lessonProgress.put({
+                nodeId: nextNode.id,
+                unitId: nextNode.unitId,
+                status: 'active',
+                completedCount: existingNext?.completedCount ?? 0,
+                totalSteps: existingNext?.totalSteps ?? 4,
+              })
+              unlockedNodeId = nextNode.id
+            }
+          }
+        }
+      }
+
+      return {
+        userStats: nextStats,
+        unlockedNodeId,
+      }
+    },
+  )
 }

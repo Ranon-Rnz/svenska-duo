@@ -1,0 +1,169 @@
+import { RotateCcw, Volume2 } from 'lucide-react'
+import { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+import { audioService } from '../../../core/audio/audioService'
+import { sfxService } from '../../../core/audio/sfxService'
+import type {
+  TileAssemblyExercise as TileAssemblyModel,
+  TileToken,
+} from '../../../core/exercises/exerciseEngine'
+import { triggerLightHaptic } from '../../../core/haptics/hapticsService'
+import { useAppStore } from '../../../data/stores/useAppStore'
+import { DuoCard } from '../../../ui/components/DuoCard'
+import { cn } from '../../../ui/utils/cn'
+
+export interface TileAssemblyExerciseProps {
+  exercise: TileAssemblyModel
+  selectedTokenIds: string[]
+  locked: boolean
+  isCorrectResult: boolean | null
+  onToggleToken: (tokenId: string) => void
+  onClearTokens: () => void
+}
+
+export function TileAssemblyExercise({
+  exercise,
+  selectedTokenIds,
+  locked,
+  isCorrectResult,
+  onToggleToken,
+  onClearTokens,
+}: TileAssemblyExerciseProps) {
+  const { t } = useTranslation()
+  const hapticsEnabled = useAppStore((s) => s.hapticsEnabled)
+
+  useEffect(() => {
+    if (exercise.direction === 'sv_to_en' && exercise.audioFile) {
+      const timer = window.setTimeout(() => {
+        void audioService.playWord(exercise.sourceSentence, exercise.audioFile, {
+          speed: 'normal',
+        })
+      }, 100)
+      return () => window.clearTimeout(timer)
+    }
+    return undefined
+  }, [exercise.audioFile, exercise.direction, exercise.id, exercise.sourceSentence])
+
+  const tokenById = new Map<string, TileToken>(
+    exercise.bankTokens.map((tok) => [tok.id, tok]),
+  )
+  const selectedSet = new Set(selectedTokenIds)
+  const selectedTokens = selectedTokenIds
+    .map((id) => tokenById.get(id))
+    .filter((tok): tok is TileToken => Boolean(tok))
+
+  const handleTapToken = (tokenId: string) => {
+    if (locked) return
+    if (hapticsEnabled) void triggerLightHaptic()
+    sfxService.playTapClick()
+    onToggleToken(tokenId)
+  }
+
+  return (
+    <div className="space-y-4">
+      <h1 className="text-xl font-extrabold text-[#3C3C3C] dark:text-white">
+        {exercise.direction === 'sv_to_en'
+          ? t('lesson.tiles.promptSvToEn')
+          : t('lesson.tiles.promptEnToSv')}
+      </h1>
+
+      <DuoCard elevated className="flex items-center justify-between gap-3 p-4">
+        <p
+          lang={exercise.direction === 'sv_to_en' ? 'sv' : 'en'}
+          className="text-lg font-extrabold leading-snug text-[#3C3C3C] dark:text-white"
+        >
+          {exercise.sourceSentence}
+        </p>
+        {exercise.direction === 'sv_to_en' && exercise.audioFile && (
+          <button
+            type="button"
+            onClick={() => {
+              if (hapticsEnabled) void triggerLightHaptic()
+              void audioService.playWord(
+                exercise.sourceSentence,
+                exercise.audioFile,
+                { speed: 'normal' },
+              )
+            }}
+            aria-label={t('lesson.tiles.playPromptAudio')}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-b-4 border-duo-blue-lip bg-duo-blue text-white transition-transform active:translate-y-[2px]"
+          >
+            <Volume2 className="h-5 w-5" aria-hidden="true" />
+          </button>
+        )}
+      </DuoCard>
+
+      {/* Answer Tray */}
+      <div
+        className={cn(
+          'min-h-[104px] rounded-2xl border-2 border-dashed p-3 transition-colors',
+          locked && isCorrectResult === true
+            ? 'border-duo-green bg-duo-green/10'
+            : locked && isCorrectResult === false
+              ? 'border-duo-red bg-duo-red/10'
+              : 'border-border-light bg-card-light/60 dark:border-border-dark dark:bg-card-dark/60',
+        )}
+      >
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <span className="text-[11px] font-extrabold tracking-wide text-[#777777] uppercase dark:text-[#AFAFAF]">
+            {t('lesson.tiles.answerTrayLabel')}
+          </span>
+          {selectedTokens.length > 0 && !locked && (
+            <button
+              type="button"
+              onClick={() => {
+                if (hapticsEnabled) void triggerLightHaptic()
+                onClearTokens()
+              }}
+              className="inline-flex min-h-[44px] items-center gap-1 px-2 text-xs font-extrabold text-duo-blue uppercase"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{t('lesson.tiles.clearTray')}</span>
+            </button>
+          )}
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {selectedTokens.map((tok) => (
+            <button
+              key={tok.id}
+              type="button"
+              disabled={locked}
+              onClick={() => handleTapToken(tok.id)}
+              aria-label={t('lesson.tiles.removeToken', { token: tok.text })}
+              lang={exercise.direction === 'en_to_sv' ? 'sv' : 'en'}
+              className="min-h-[44px] min-w-[44px] rounded-xl border-2 border-b-4 border-duo-blue bg-canvas-light px-3.5 py-2 text-sm font-extrabold text-[#3C3C3C] select-none transition-transform active:translate-y-[2px] dark:bg-canvas-dark dark:text-white"
+            >
+              {tok.text}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Word Bank */}
+      <div className="flex flex-wrap justify-center gap-2 pt-2">
+        {exercise.bankTokens.map((tok) => {
+          const isUsed = selectedSet.has(tok.id)
+          return (
+            <button
+              key={tok.id}
+              type="button"
+              disabled={locked || isUsed}
+              onClick={() => handleTapToken(tok.id)}
+              aria-label={t('lesson.tiles.addToken', { token: tok.text })}
+              lang={exercise.direction === 'en_to_sv' ? 'sv' : 'en'}
+              className={cn(
+                'min-h-[44px] min-w-[44px] rounded-xl border-2 border-b-4 px-3.5 py-2 text-sm font-extrabold select-none transition-all',
+                isUsed
+                  ? 'border-border-light bg-border-light/60 text-transparent dark:border-border-dark dark:bg-border-dark/60'
+                  : 'border-border-light bg-card-light text-[#3C3C3C] active:translate-y-[2px] dark:border-border-dark dark:bg-card-dark dark:text-white',
+              )}
+            >
+              {tok.text}
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}

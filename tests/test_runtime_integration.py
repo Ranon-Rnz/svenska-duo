@@ -253,6 +253,30 @@ def run_tests() -> None:
             assert "malformed FSRS card" in sync_report["negativeStability"], sync_report
             assert sync_report["heatmapLen"] == 49, sync_report
 
+            # 5. Verify completeLessonSession unlocks Unit 2 Node 1 when finishing Unit 1 Trophy
+            unlock_report = page.evaluate(
+                """async () => {
+                  const fsrsMod = await import('/src/core/fsrs/index.ts');
+                  const dbMod = await import('/src/data/db.ts');
+                  const res = await fsrsMod.completeLessonSession({
+                    mode: 'unit_review',
+                    nodeId: 'sec1-unit1-node6',
+                    xpEarned: 30,
+                    totalSteps: 10,
+                  });
+                  const unit2Node1 = await dbMod.db.lessonProgress.get('sec1-unit2-node1');
+                  const unit1Trophy = await dbMod.db.lessonProgress.get('sec1-unit1-node6');
+                  return {
+                    unlockedNodeId: res.unlockedNodeId,
+                    unit2Node1Status: unit2Node1?.status,
+                    unit1TrophyStatus: unit1Trophy?.status,
+                  };
+                }"""
+            )
+            assert unlock_report["unlockedNodeId"] == "sec1-unit2-node1", unlock_report
+            assert unlock_report["unit2Node1Status"] == "active", unlock_report
+            assert unlock_report["unit1TrophyStatus"] == "completed", unlock_report
+
             browser.close()
 
         assert not console_errors, f"Console errors detected: {console_errors}"

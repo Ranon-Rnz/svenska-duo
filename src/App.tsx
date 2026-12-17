@@ -3,6 +3,7 @@ import { StatusBar, Style } from '@capacitor/status-bar'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect } from 'react'
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { sfxService } from './core/audio/sfxService'
 import { db } from './data/db'
 import {
   DEFAULT_USER_STATS,
@@ -13,6 +14,7 @@ import {
 } from './data/seed/seedData'
 import { useAppStore } from './data/stores/useAppStore'
 import { LearnPage } from './features/learn/LearnPage'
+import { LessonRunnerPage } from './features/lesson/LessonRunnerPage'
 import { ProfilePage } from './features/profile/ProfilePage'
 import { FlashcardsPage } from './features/review/FlashcardsPage'
 import { ReviewPage } from './features/review/ReviewPage'
@@ -21,6 +23,11 @@ import { MobileShell } from './ui/layout/MobileShell'
 
 function useSyncDocumentTheme() {
   const theme = useAppStore((s) => s.theme)
+  const sfxEnabled = useAppStore((s) => s.sfxEnabled)
+
+  useEffect(() => {
+    sfxService.setEnabled(sfxEnabled)
+  }, [sfxEnabled])
 
   useEffect(() => {
     const root = document.documentElement
@@ -84,6 +91,11 @@ export default function App() {
   return (
     <HashRouter>
       <Routes>
+        <Route path="/lesson/:nodeId" element={<LessonRunnerPage mode="lesson" />} />
+        <Route
+          path="/review/weak-drill"
+          element={<LessonRunnerPage mode="weak-drill" />}
+        />
         <Route path="/review/flashcards" element={<FlashcardsPage />} />
         <Route
           path="*"
