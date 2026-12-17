@@ -7,6 +7,7 @@ import {
   type Grade,
 } from 'ts-fsrs'
 import type {
+  ForecastDay,
   FSRSCardRecord,
   FsrsRatingKey,
   ReviewLogRecord,
@@ -392,4 +393,71 @@ export function isCardDue(
   now: Date = new Date(),
 ): boolean {
   return new Date(record.due).getTime() <= now.getTime()
+}
+
+function toLocalDateKeyEngine(date: Date): string {
+  const y = date.getFullYear()
+  const m = String(date.getMonth() + 1).padStart(2, '0')
+  const d = String(date.getDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
+}
+
+/**
+ * Computes a 7-day FSRS review forecast starting from today (`offsetDays = 0..6`).
+ * Today includes all cards currently due (including overdue) or due before midnight tonight.
+ */
+export function buildSevenDayForecast(
+  cards: readonly Pick<FSRSCardRecord, 'due' | 'state' | 'reps'>[],
+  now: Date = new Date(),
+): ForecastDay[] {
+  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+  const days: ForecastDay[] = []
+  for (let offset = 0; offset < 7; offset += 1) {
+    const dayDate = new Date(
+      startOfToday.getFullYear(),
+      startOfToday.getMonth(),
+      startOfToday.getDate() + offset,
+    )
+    days.push({
+      dateKey: toLocalDateKeyEngine(dayDate),
+      offsetDays: offset,
+      dueCount: 0,
+    })
+  }
+
+  const endOfTodayMs = new Date(
+    startOfToday.getFullYear(),
+    startOfToday.getMonth(),
+    startOfToday.getDate(),
+    23,
+    59,
+    59,
+    999,
+  ).getTime()
+
+  for (const card of cards) {
+    if (card.state === State.New || card.reps === 0) continue
+    const dueMs = new Date(card.due).getTime()
+    if (Number.isNaN(dueMs)) continue
+
+    if (dueMs <= endOfTodayMs) {
+      days[0].dueCount += 1
+      continue
+    }
+
+    const dueDate = new Date(dueMs)
+    const dueMidnight = new Date(
+      dueDate.getFullYear(),
+      dueDate.getMonth(),
+      dueDate.getDate(),
+    )
+    const diffDays = Math.round(
+      (dueMidnight.getTime() - startOfToday.getTime()) / 86_400_000,
+    )
+    if (diffDays >= 1 && diffDays < 7) {
+      days[diffDays].dueCount += 1
+    }
+  }
+
+  return days
 }

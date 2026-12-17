@@ -1,8 +1,6 @@
 import { BookOpen, Compass, Layers, User } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { NavLink } from 'react-router-dom'
-import { triggerLightHaptic } from '../../core/haptics/hapticsService'
-import { useAppStore } from '../../data/stores/useAppStore'
 import { cn } from '../utils/cn'
 
 const NAV_ITEMS = [
@@ -14,7 +12,6 @@ const NAV_ITEMS = [
 
 export function BottomNav() {
   const { t } = useTranslation()
-  const hapticsEnabled = useAppStore((s) => s.hapticsEnabled)
 
   return (
     <nav
@@ -28,11 +25,6 @@ export function BottomNav() {
             key={to}
             to={to}
             end={to === '/'}
-            onClick={() => {
-              if (hapticsEnabled) {
-                void triggerLightHaptic()
-              }
-            }}
             className={({ isActive }) =>
               cn(
                 'flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-xl border-2 px-1 transition-colors',

@@ -10,12 +10,14 @@ interface AppPreferencesState {
   hapticsEnabled: boolean
   sfxEnabled: boolean
   activeSectionId: ActiveSectionId
+  exploreMode: boolean
   setTheme: (theme: ThemeMode) => void
   toggleTheme: () => void
   setLanguage: (language: AppLanguage) => void
   setHapticsEnabled: (enabled: boolean) => void
   setSfxEnabled: (enabled: boolean) => void
   setActiveSectionId: (sectionId: ActiveSectionId) => void
+  setExploreMode: (enabled: boolean) => void
 }
 
 export const useAppStore = create<AppPreferencesState>()(
@@ -26,12 +28,14 @@ export const useAppStore = create<AppPreferencesState>()(
       hapticsEnabled: true,
       sfxEnabled: true,
       activeSectionId: 'sec1',
+      exploreMode: false,
       setTheme: (theme) => set({ theme }),
       toggleTheme: () => set({ theme: get().theme === 'dark' ? 'light' : 'dark' }),
       setLanguage: (language) => set({ language }),
       setHapticsEnabled: (hapticsEnabled) => set({ hapticsEnabled }),
       setSfxEnabled: (sfxEnabled) => set({ sfxEnabled }),
       setActiveSectionId: (activeSectionId) => set({ activeSectionId }),
+      setExploreMode: (exploreMode) => set({ exploreMode }),
     }),
     {
       name: 'svenskaduo-prefs',

@@ -269,6 +269,9 @@ export function validateSyncSnapshot(input: unknown): SyncSnapshot {
         isFiniteNonNegative(item.totalSteps) && item.totalSteps >= 1
           ? item.totalSteps
           : 4,
+      stepsCompleted: isFiniteNonNegative(item.stepsCompleted)
+        ? item.stepsCompleted
+        : undefined,
       lastCompletedAt: isValidDateString(item.lastCompletedAt)
         ? item.lastCompletedAt
         : undefined,

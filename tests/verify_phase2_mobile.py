@@ -392,14 +392,10 @@ def run_phase2_verification() -> None:
                 "BottomNav must not appear in full-screen LessonRunnerPage"
             )
 
-            # 2. Complete main pass with 1 deliberate mistake on the first Multiple Choice
-            #    Also test mid-lesson Exit Confirmation dialog ("Keep Learning") after step 1
-            made_mistake = False
+            # 2. Complete Step 1/3 cleanly (testing mid-lesson Exit Confirmation dialog & accent tip)
             tested_exit_dialog = False
             steps = 0
             while steps < 20:
-                if page.get_by_text("Let's review the exercises you missed!").count() > 0:
-                    break
                 if page.get_by_text("Lesson Complete!").count() > 0:
                     break
                 if not tested_exit_dialog and steps == 1:
@@ -409,6 +405,50 @@ def run_phase2_verification() -> None:
                     exit_dialog.get_by_role("button", name="Keep Learning").click()
                     assert page.locator("dialog[open]").count() == 0
                     tested_exit_dialog = True
+                solve_current_exercise(
+                    page,
+                    mp3_history,
+                    make_deliberate_mistake=False,
+                    screenshot_prefix="01-dark" if steps in (0, 3, 5, 8) else None,
+                    test_accent_tip=(steps >= 8),
+                )
+                steps += 1
+                page.wait_for_timeout(120)
+
+            assert tested_exit_dialog, "Expected to verify mid-lesson Exit Confirmation dialog"
+            page.get_by_text("Lesson Complete!").wait_for(timeout=5000)
+            page.get_by_role("button", name="Continue").click()
+
+            # 3. Verify Node 1 is at Step 1/3, complete Step 2/3 cleanly, then trigger 1 deliberate mistake on Step 3/3
+            page.get_by_text("Step 1/3").wait_for(timeout=5000)
+            page.get_by_role("button", name="First Greetings — START").click()
+            p_dlg = page.locator("dialog[open]")
+            p_dlg.get_by_role("button", name="Continue Step 2/3").click()
+            page.get_by_role("button", name="Exit lesson").wait_for(timeout=10000)
+            guard = 0
+            while guard < 20:
+                if page.get_by_text("Lesson Complete!").count() > 0:
+                    break
+                solve_current_exercise(page, mp3_history, make_deliberate_mistake=False)
+                guard += 1
+                page.wait_for_timeout(120)
+            page.get_by_text("Lesson Complete!").wait_for(timeout=5000)
+            page.get_by_role("button", name="Continue").click()
+
+            # Step 3/3 with 1 deliberate mistake -> Mistakes Review pass -> Lesson Complete!
+            page.get_by_text("Step 2/3").wait_for(timeout=5000)
+            page.get_by_role("button", name="First Greetings — START").click()
+            p_dlg = page.locator("dialog[open]")
+            p_dlg.get_by_role("button", name="Continue Step 3/3").click()
+            page.get_by_role("button", name="Exit lesson").wait_for(timeout=10000)
+
+            made_mistake = False
+            step3_guard = 0
+            while step3_guard < 20:
+                if page.get_by_text("Let's review the exercises you missed!").count() > 0:
+                    break
+                if page.get_by_text("Lesson Complete!").count() > 0:
+                    break
                 heading = page.locator("main h1").first.inner_text().strip()
                 should_miss = (
                     not made_mistake
@@ -422,23 +462,20 @@ def run_phase2_verification() -> None:
                     page,
                     mp3_history,
                     make_deliberate_mistake=should_miss,
-                    screenshot_prefix="01-dark" if steps in (0, 3, 5, 8) else None,
-                    test_accent_tip=(steps >= 8),
                 )
                 if missed:
                     made_mistake = True
-                steps += 1
+                step3_guard += 1
                 page.wait_for_timeout(120)
 
-            assert tested_exit_dialog, "Expected to verify mid-lesson Exit Confirmation dialog"
-            assert made_mistake, "Expected to trigger 1 deliberate mistake in Lesson 1"
+            assert made_mistake, "Expected to trigger 1 deliberate mistake in Step 3/3"
             page.get_by_text("Let's review the exercises you missed!").wait_for(
                 timeout=5000
             )
             page.screenshot(path=str(SHOT_DIR / "02-mistakes-intro-dark.png"))
             page.get_by_role("button", name="Review Mistakes").click()
 
-            # 3. Complete Mistakes Review pass -> Lesson Complete!
+            # Complete Mistakes Review pass -> Lesson Complete!
             retry_steps = 0
             while retry_steps < 5:
                 if page.get_by_text("Lesson Complete!").count() > 0:
@@ -454,7 +491,6 @@ def run_phase2_verification() -> None:
             page.screenshot(path=str(SHOT_DIR / "03-lesson-complete-dark.png"))
             page.get_by_role("button", name="Continue").click()
 
-            # 4. Verify Node 1 completed & Node 2 unlocked on LearnPage
             page.get_by_role("button", name="First Greetings — Completed").wait_for(
                 timeout=5000
             )

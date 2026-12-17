@@ -3,13 +3,11 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { audioService } from '../../core/audio/audioService'
 import { formatIntervalLabel, isCardDue } from '../../core/fsrs'
-import { triggerLightHaptic } from '../../core/haptics/hapticsService'
 import type {
   FSRSCardRecord,
   Lexeme,
   WordMasteryBucket,
 } from '../../core/types/domain'
-import { useAppStore } from '../../data/stores/useAppStore'
 import { DuoCard } from '../../ui/components/DuoCard'
 import { MasteryBar } from '../../ui/components/MasteryBar'
 import { cn } from '../../ui/utils/cn'
@@ -51,7 +49,6 @@ function buildInflectionEntries(
 
 export function WordsPage({ lexemes, cards }: WordsPageProps) {
   const { t } = useTranslation()
-  const hapticsEnabled = useAppStore((s) => s.hapticsEnabled)
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<FilterOption>('all')
   const [playingKey, setPlayingKey] = useState<string | null>(null)
@@ -106,7 +103,6 @@ export function WordsPage({ lexemes, cards }: WordsPageProps) {
     audioFile: string,
     speed: 'normal' | 'slow',
   ) => {
-    if (hapticsEnabled) void triggerLightHaptic()
     setPlayingKey(key)
     await audioService.playWord(textSv, audioFile, { speed })
     window.setTimeout(() => {
@@ -150,7 +146,6 @@ export function WordsPage({ lexemes, cards }: WordsPageProps) {
               key={item.id}
               type="button"
               onClick={() => {
-                if (hapticsEnabled) void triggerLightHaptic()
                 setFilter(item.id)
               }}
               className={cn(
@@ -218,7 +213,6 @@ export function WordsPage({ lexemes, cards }: WordsPageProps) {
                           : t('words.details.expand', { word: item.sv })
                       }
                       onClick={() => {
-                        if (hapticsEnabled) void triggerLightHaptic()
                         setExpandedId((prev) => (prev === item.id ? null : item.id))
                       }}
                       className="flex min-h-[44px] min-w-0 flex-1 items-center justify-between gap-2 text-left"

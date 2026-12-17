@@ -1,11 +1,14 @@
 import type {
   FSRSCardRecord,
   LessonNodeSpec,
+  LessonProgress,
   Lexeme,
+  PathNodeKind,
   PhraseChunk,
 } from '../types/domain'
 
 export type ExerciseMode = 'lesson' | 'unit_review' | 'weak_drill'
+export type LessonStepNumber = 1 | 2 | 3
 
 export type ExerciseKind =
   | 'intro'
@@ -132,6 +135,7 @@ export interface GenerateLessonSessionInput {
   reviewPoolLexemes?: Lexeme[]
   seed?: string | number
   targetCount?: number
+  lessonStep?: LessonStepNumber
 }
 
 export type TypedAnswerMatchQuality = 'exact' | 'accent_tip' | 'typo' | 'wrong'
@@ -996,6 +1000,7 @@ export function generateLessonSession(
     reviewPoolLexemes,
     seed = 'svenska-duo-default',
     targetCount,
+    lessonStep = 1,
   } = input
 
   if (targetLexemes.length === 0) {
@@ -1012,7 +1017,12 @@ export function generateLessonSession(
   const targetIds = new Set(targetLexemes.map((l) => l.id))
   const hybridReview =
     mode === 'lesson'
-      ? selectHybridReviewLexemes(reviewPoolLexemes, targetIds, cardMap, 2)
+      ? selectHybridReviewLexemes(
+          reviewPoolLexemes,
+          targetIds,
+          cardMap,
+          lessonStep === 3 ? 3 : 2,
+        )
       : []
 
   const shuffledTargets = shuffleWithPrng(targetLexemes, rng)
@@ -1022,9 +1032,9 @@ export function generateLessonSession(
   let seq = 0
   const nextId = (prefix: string) => `${prefix}-${seq++}`
 
-  // Phase A: Intro cards for unseen words in 'lesson' mode (up to 3-4)
+  // Phase A: Intro cards only in Step 1 of 'lesson' mode (Steps 2 & 3 skip intros)
   const introLexemes: Lexeme[] = []
-  if (mode === 'lesson') {
+  if (mode === 'lesson' && lessonStep === 1) {
     const unseen = shuffledTargets.filter((l) =>
       isUnseenLexeme(getCard(cardMap, l.id)),
     )
@@ -1052,12 +1062,21 @@ export function generateLessonSession(
   const phaseBAndC: ExerciseItem[] = []
   const phaseD: ExerciseItem[] = []
 
-  // Reserve 2 slots in Phase D for Type Answer (1 translate + 1 cloze)
-  const typeCount = Math.min(2, Math.max(1, Math.floor(remainingSlots * 0.25)))
+  // Step 3 prioritizes typed active recall (up to 3 slots); Steps 1 & 2 reserve 2 slots
+  const desiredTypeSlots = mode === 'lesson' && lessonStep === 3 ? 3 : 2
+  const typeCount = Math.min(
+    desiredTypeSlots,
+    Math.max(1, Math.floor(remainingSlots * (lessonStep === 3 ? 0.34 : 0.25))),
+  )
   const nonTypeSlots = remainingSlots - typeCount
 
   // Build Phase D (placed at the end after recognition & construction)
-  const rawPhaseDPool = introLexemes.length > 0 ? introLexemes : shuffledTargets
+  const rawPhaseDPool =
+    introLexemes.length > 0
+      ? introLexemes
+      : lessonStep === 3 && hybridReview.length > 0
+        ? [...shuffledTargets, hybridReview[0]]
+        : shuffledTargets
   const phaseDPool = [
     ...rawPhaseDPool.filter(
       (l) => l.sv.replace(/^(en|ett|att)\s+/i, '').trim().length >= 4,
@@ -1132,20 +1151,31 @@ export function generateLessonSession(
       }
     }
   } else {
-    // Lesson or Unit Review: structured progression
-    // First ensure at least 1 multiple_choice, 1 listening, 1 match_pairs (if >=4), 1 tile_assembly
+    // Lesson or Unit Review: structured progression tailored by lessonStep (1 / 2 / 3)
     const orderedKinds: Array<'multiple_choice' | 'listening' | 'match_pairs' | 'tile_assembly'> = []
-    if (nonTypeSlots >= 1) orderedKinds.push('multiple_choice')
-    if (nonTypeSlots >= 2) orderedKinds.push('listening')
-    if (nonTypeSlots >= 3 && hasMatchPairs) orderedKinds.push('match_pairs')
-    if (nonTypeSlots >= 4) orderedKinds.push('tile_assembly')
+    if (mode === 'lesson' && lessonStep === 2) {
+      if (nonTypeSlots >= 1) orderedKinds.push('listening')
+      if (nonTypeSlots >= 2) orderedKinds.push('tile_assembly')
+      if (nonTypeSlots >= 3 && hasMatchPairs) orderedKinds.push('match_pairs')
+      if (nonTypeSlots >= 4) orderedKinds.push('listening')
+    } else if (mode === 'lesson' && lessonStep === 3) {
+      if (nonTypeSlots >= 1) orderedKinds.push('tile_assembly')
+      if (nonTypeSlots >= 2) orderedKinds.push('listening')
+      if (nonTypeSlots >= 3) orderedKinds.push('tile_assembly')
+      if (nonTypeSlots >= 4) orderedKinds.push('multiple_choice')
+    } else {
+      if (nonTypeSlots >= 1) orderedKinds.push('multiple_choice')
+      if (nonTypeSlots >= 2) orderedKinds.push('listening')
+      if (nonTypeSlots >= 3 && hasMatchPairs) orderedKinds.push('match_pairs')
+      if (nonTypeSlots >= 4) orderedKinds.push('tile_assembly')
+    }
 
-    const fillerCycle: Array<'multiple_choice' | 'tile_assembly' | 'listening'> = [
-      'multiple_choice',
-      'tile_assembly',
-      'listening',
-      'tile_assembly',
-    ]
+    const fillerCycle: Array<'multiple_choice' | 'tile_assembly' | 'listening'> =
+      mode === 'lesson' && lessonStep === 2
+        ? ['listening', 'tile_assembly', 'multiple_choice', 'tile_assembly']
+        : mode === 'lesson' && lessonStep === 3
+          ? ['tile_assembly', 'listening', 'tile_assembly', 'multiple_choice']
+          : ['multiple_choice', 'tile_assembly', 'listening', 'tile_assembly']
     let fillerIdx = 0
     while (orderedKinds.length < nonTypeSlots) {
       orderedKinds.push(fillerCycle[fillerIdx % fillerCycle.length])
@@ -1169,7 +1199,7 @@ export function generateLessonSession(
       let lex: Lexeme
       if (i === 0 && introLexemes.length > 0) {
         lex = introLexemes[0]
-      } else if (reviewQueue.length > 0 && i >= 2) {
+      } else if (reviewQueue.length > 0 && i >= (lessonStep === 3 ? 1 : 2)) {
         lex = reviewQueue.shift() as Lexeme
       } else {
         lex = pickNextLexeme(shuffledTargets)
@@ -1189,7 +1219,14 @@ export function generateLessonSession(
           ),
         )
       } else if (kind === 'listening') {
-        const variant = i % 2 === 1 ? 'tile_assembly' : 'multiple_choice'
+        const variant =
+          lessonStep === 2
+            ? i % 2 === 0
+              ? 'tile_assembly'
+              : 'multiple_choice'
+            : i % 2 === 1
+              ? 'tile_assembly'
+              : 'multiple_choice'
         phaseBAndC.push(
           buildListeningExercise(
             nextId('listen'),
@@ -1201,7 +1238,12 @@ export function generateLessonSession(
           ),
         )
       } else {
-        const dir: ExerciseDirection = tileCount % 2 === 0 ? 'en_to_sv' : 'sv_to_en'
+        const dir: ExerciseDirection =
+          lessonStep === 3
+            ? 'en_to_sv'
+            : tileCount % 2 === 0
+              ? 'en_to_sv'
+              : 'sv_to_en'
         tileCount += 1
         phaseBAndC.push(
           buildTileAssemblyExercise(nextId('tile'), lex, dir, allLexemes, rng),
@@ -1357,4 +1399,46 @@ export function findNextNodeToUnlock(
     return null
   }
   return orderedNodes[idx + 1]
+}
+
+export function getNodeTotalSteps(kind: PathNodeKind): number {
+  return kind === 'lesson' ? 3 : 1
+}
+
+export function resolveNodeStepsCompleted(
+  progress:
+    | Pick<LessonProgress, 'status' | 'stepsCompleted' | 'completedCount' | 'totalSteps'>
+    | undefined,
+  kind: PathNodeKind,
+): number {
+  const total = getNodeTotalSteps(kind)
+  if (!progress) return 0
+  if (progress.status === 'completed') return total
+  if (typeof progress.stepsCompleted === 'number' && Number.isFinite(progress.stepsCompleted)) {
+    return Math.max(0, Math.min(total - 1, Math.floor(progress.stepsCompleted)))
+  }
+  if (
+    progress.totalSteps === total &&
+    Number.isFinite(progress.completedCount) &&
+    progress.completedCount > 0
+  ) {
+    return Math.max(0, Math.min(total - 1, Math.floor(progress.completedCount)))
+  }
+  return 0
+}
+
+export function getNextLessonStep(
+  progress:
+    | Pick<LessonProgress, 'status' | 'stepsCompleted' | 'completedCount' | 'totalSteps'>
+    | undefined,
+  kind: PathNodeKind,
+): LessonStepNumber {
+  const total = getNodeTotalSteps(kind)
+  if (total <= 1) return 1
+  const done = resolveNodeStepsCompleted(progress, kind)
+  if (!progress || progress.status === 'completed') return 1
+  const next = done + 1
+  if (next >= 3) return 3
+  if (next === 2) return 2
+  return 1
 }

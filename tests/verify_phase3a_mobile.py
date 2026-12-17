@@ -445,6 +445,22 @@ def run_phase3a_verification() -> None:
             assert flags["tile_tap_audio"], "Did not verify Tile Assembly tap-to-speak"
             assert flags["typo_tip"], "Did not verify typo tolerance tip"
             page.get_by_role("button", name="Continue").click()
+            page.get_by_text("Step 1/3").wait_for(timeout=5000)
+            for extra_step in (2, 3):
+                page.get_by_role("button", name="Long vs Short Vowels — START").click()
+                p_dlg = page.locator("dialog[open]")
+                p_dlg.get_by_role("button", name=f"Continue Step {extra_step}/3").click()
+                page.get_by_role("button", name="Exit lesson").wait_for(timeout=10000)
+                guard = 0
+                while guard < 20:
+                    if page.get_by_text("Lesson Complete!").count() > 0:
+                        break
+                    solve_exercise_with_phase3a_checks(page, flags)
+                    guard += 1
+                    page.wait_for_timeout(180)
+                page.get_by_text("Lesson Complete!").wait_for(timeout=5000)
+                page.get_by_role("button", name="Continue").click()
+
             page.get_by_role("button", name="Long vs Short Vowels — Completed").wait_for(
                 timeout=5000
             )

@@ -88,6 +88,8 @@ export interface LessonNodeSpec {
 export interface LessonNode extends LessonNodeSpec {
   status: PathNodeStatus
   progressPercent: number
+  stepsCompleted?: number
+  totalSteps?: number
 }
 
 export interface CourseUnit {
@@ -180,7 +182,22 @@ export interface LessonProgress {
   status: PathNodeStatus
   completedCount: number
   totalSteps: number
+  stepsCompleted?: number
   lastCompletedAt?: string
+}
+
+export interface DailyQuestActivity {
+  dateKey: string
+  lessonStepsToday: number
+  flashcardsToday: number
+  minimalPairsRoundsToday: number
+  reviewItemsToday: number
+}
+
+export interface ForecastDay {
+  dateKey: string
+  offsetDays: number
+  dueCount: number
 }
 
 export interface HeatmapDay {

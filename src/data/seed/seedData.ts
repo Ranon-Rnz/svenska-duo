@@ -1,4 +1,8 @@
 import {
+  getNodeTotalSteps,
+  resolveNodeStepsCompleted,
+} from '../../core/exercises/exerciseEngine'
+import {
   computeStreakFromReviewLogs,
   createInitialUserStats,
   createNewFsrsCardSync,
@@ -23,7 +27,7 @@ import {
 } from '../curriculum/curriculumRegistry'
 import { db } from '../db'
 
-export const CURRICULUM_VERSION = '2026-phase3a-a0a1-v1'
+export const CURRICULUM_VERSION = '2026-phase3b-v1'
 
 export const STARTER_BUNDLE = MERGED_CURRICULUM_BUNDLE
 
@@ -140,6 +144,32 @@ async function runSeedCurriculum(): Promise<void> {
         await db.lessonProgress.bulkPut(migratedProgress)
       }
 
+      const migratedStepRows: LessonProgress[] = []
+      const nodeSpecById = new Map(STARTER_NODES.map((n) => [n.id, n]))
+      for (const [nodeId, row] of progressByNode.entries()) {
+        const spec = nodeSpecById.get(nodeId)
+        if (!spec) continue
+        const targetTotal = getNodeTotalSteps(spec.kind)
+        const expectedSteps = resolveNodeStepsCompleted(row, spec.kind)
+        if (
+          row.totalSteps !== targetTotal ||
+          row.stepsCompleted !== expectedSteps ||
+          row.completedCount !== expectedSteps
+        ) {
+          const upgraded: LessonProgress = {
+            ...row,
+            totalSteps: targetTotal,
+            stepsCompleted: expectedSteps,
+            completedCount: expectedSteps,
+          }
+          progressByNode.set(nodeId, upgraded)
+          migratedStepRows.push(upgraded)
+        }
+      }
+      if (migratedStepRows.length > 0) {
+        await db.lessonProgress.bulkPut(migratedStepRows)
+      }
+
       const sec0HasAnyActiveOrCompleted = STARTER_NODES.some((node) => {
         if (!node.unitId.startsWith('sec0-')) return false
         const row = progressByNode.get(node.id)
@@ -157,12 +187,14 @@ async function runSeedCurriculum(): Promise<void> {
         const isInitialActive =
           (!sec0HasAnyActiveOrCompleted && node.id === 'sec0-unit1-node1') ||
           (!sec1HasAnyActiveOrCompleted && node.id === 'sec1-unit1-node1')
+        const targetTotal = getNodeTotalSteps(node.kind)
         missingProgress.push({
           nodeId: node.id,
           unitId: node.unitId,
           status: isInitialActive ? 'active' : 'locked',
           completedCount: 0,
-          totalSteps: 4,
+          totalSteps: targetTotal,
+          stepsCompleted: 0,
         })
       }
       if (missingProgress.length > 0) {

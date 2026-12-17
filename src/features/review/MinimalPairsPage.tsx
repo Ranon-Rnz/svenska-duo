@@ -19,7 +19,6 @@ import { sfxService } from '../../core/audio/sfxService'
 import {
   triggerLessonCompleteHaptic,
   triggerLightHaptic,
-  triggerSelectionHaptic,
   triggerWrongHaptic,
 } from '../../core/haptics/hapticsService'
 import {
@@ -140,7 +139,6 @@ export function MinimalPairsPage() {
 
   const playTargetClip = async (speed: 'normal' | 'slow') => {
     if (!currentQuestion) return
-    if (hapticsEnabled) void triggerSelectionHaptic()
     setActiveSpeed(speed)
     await audioService.playWord(
       currentQuestion.targetWord,
@@ -157,7 +155,6 @@ export function MinimalPairsPage() {
     word: string,
     audioFile: string,
   ) => {
-    if (hapticsEnabled) void triggerSelectionHaptic()
     setActiveReplayId(key)
     await audioService.playWord(word, audioFile, { speed: 'normal' })
     window.setTimeout(() => {

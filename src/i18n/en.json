@@ -16,6 +16,9 @@
     "start": "START",
     "completed": "Completed",
     "locked": "Locked",
+    "previewAction": "Preview",
+    "exploreBanner": "Explore Mode active — tap any locked node to preview",
+    "stepCounter": "Step {{done}}/{{total}}",
     "loading": "Loading Swedish curriculum...",
     "sections": {
       "switcherLabel": "Course Section",
@@ -38,7 +41,9 @@
       "badge": "Interactive Lesson",
       "badgeReview": "Unit Review",
       "badgeChest": "Unit Trophy Challenge",
+      "badgePreview": "Preview Mode",
       "description": "Practice these core Swedish words with recognition, listening, word-bank tiles, matching pairs, and Swedish typing.",
+      "previewDescription": "Preview this locked lesson freely — explore the words and exercises without changing your real progress or FSRS schedule.",
       "xpLabel": "+{{xp}} XP reward",
       "targetWords": "Words in this lesson",
       "playWord": "Play audio for {{word}}",
@@ -46,7 +51,14 @@
       "mixWordBank": "Word-bank tile assembly",
       "mixListening": "Offline neural audio listening",
       "mixForced": "Forced Swedish typing output",
+      "stepLabel": "Step {{step}} of {{total}}",
+      "allStepsComplete": "All {{total}} steps completed",
+      "step1Focus": "Intro & recognition",
+      "step2Focus": "Listening & phrase building",
+      "step3Focus": "Active recall & Swedish typing",
       "startLesson": "Start Lesson",
+      "continueStep": "Continue Step {{step}}/{{total}}",
+      "startPreview": "Start Preview",
       "startReview": "Start Review",
       "startChallenge": "Start Unit Challenge",
       "practiceAgain": "Practice Again",
@@ -60,6 +72,97 @@
       "playSlow": "Play slowly {{text}}",
       "slowBadge": "0.72x",
       "close": "Back to Path"
+    },
+    "visualGrammar": {
+      "a0u1Vowels": {
+        "badge": "Extra Letters",
+        "title": "Å, Ä & Ö Are Unique Letters",
+        "caption": "They sit at the very end of the Swedish alphabet (A–Z, Å, Ä, Ö).",
+        "s1Sub": "like \"law\" (åka)",
+        "s2Sub": "like \"air\" (älg)",
+        "s3Sub": "like \"fur\" (öga)"
+      },
+      "a0u1Length": {
+        "badge": "Vowel Length",
+        "title": "1 Consonant = Long · 2 Consonants = Short",
+        "caption": "Stressed syllables always balance vowel length vs consonant length:",
+        "leftBadge": "LONG",
+        "rightBadge": "SHORT"
+      },
+      "a0u2HardSoft": {
+        "badge": "Sound Switch",
+        "title": "Hard vs Soft Vowels Control K, G, SK",
+        "caption": "Look at the vowel right after k, g, or sk:",
+        "leftBadge": "HARD (a,o,u,å)",
+        "rightBadge": "SOFT (e,i,y,ä,ö)"
+      },
+      "a0u2Clusters": {
+        "badge": "Clusters",
+        "title": "One Smooth Sound Per Cluster",
+        "caption": "Swedish blends these letter pairs into single sounds:",
+        "s1Sub": "airy /ɧ/ (sju, skjorta)",
+        "s2Sub": "crisp /ɕ/ (tjugo, kök)",
+        "s3Sub": "silent l → /j/ (ljus)"
+      },
+      "a1u1V2": {
+        "badge": "V2 Rule",
+        "title": "The Verb Always Takes Slot #2",
+        "caption": "In Swedish statements, the conjugated verb is locked in position 2:",
+        "s1Label": "1. Topic / Subject",
+        "s2Label": "2. VERB",
+        "s3Label": "3. Subject / Rest"
+      },
+      "a1u1Gender": {
+        "badge": "Nouns",
+        "title": "Two Genders: En (~75%) vs Ett (~25%)",
+        "caption": "Always learn each noun together with its article:",
+        "leftBadge": "EN (75%)",
+        "rightBadge": "ETT (25%)"
+      },
+      "a1u2Definite": {
+        "badge": "Glued \"The\"",
+        "title": "Glue -en or -et to the End for \"The\"",
+        "caption": "Swedish attaches \"the\" directly onto the noun instead of placing a word before it:",
+        "leftBadge": "EN → -en/-n",
+        "rightBadge": "ETT → -et/-t"
+      },
+      "a1u2Verbs": {
+        "badge": "Easy Verbs",
+        "title": "One Verb Form Fits Every Person",
+        "caption": "No conjugation endings for I / you / we / they:",
+        "s1Sub": "all use the same verb!",
+        "s2Sub": "eat · drink · cook"
+      },
+      "a1u3Negation": {
+        "badge": "Negation",
+        "title": "Put \"inte\" Right After the Verb",
+        "caption": "Main clauses place inte (\"not\") immediately after the #2 verb:",
+        "s1Sub": "Subject",
+        "s2Sub": "Verb #2",
+        "s3Sub": "Negation"
+      },
+      "a1u3Questions": {
+        "badge": "Questions",
+        "title": "Flip Verb & Subject for Yes/No Questions",
+        "caption": "No helper word like \"do\" is needed — just put the verb first:",
+        "leftBadge": "STATEMENT",
+        "rightBadge": "QUESTION"
+      },
+      "a1u4TimeV2": {
+        "badge": "Time + V2",
+        "title": "Time First? Verb Still Stays #2!",
+        "caption": "Starting with a time word pushes the subject to slot #3:",
+        "s1Sub": "Time (Slot 1)",
+        "s2Sub": "Verb (Slot 2)",
+        "s3Sub": "Subject (Slot 3)"
+      },
+      "a1u4Wh": {
+        "badge": "Questions",
+        "title": "Question Words Keep Verb #2",
+        "caption": "Question words (Vad, Var, När, Vem, Hur) fill Slot 1 before the verb:",
+        "leftBadge": "SLOT 1 + 2",
+        "rightBadge": "SLOT 1 + 2"
+      }
     }
   },
   "review": {
@@ -85,6 +188,20 @@
     "statLearning": "Learning",
     "statWeak": "Weak",
     "statMastered": "Mastered",
+    "quests": {
+      "title": "Daily Solo Quests",
+      "completedCount": "{{done}}/3 complete",
+      "xpGoalTitle": "Hit your daily XP goal",
+      "lessonOrCardsTitle": "Complete 1 lesson step or 10 flashcards",
+      "pairsOrReviewTitle": "Finish 1 Minimal Pairs round or 5 reviews",
+      "doneTag": "Done"
+    },
+    "forecast": {
+      "title": "7-Day FSRS Forecast",
+      "subtitle": "Upcoming due reviews based on current memory stability",
+      "todayLabel": "Today",
+      "totalUpcoming": "{{count}} due over 7 days"
+    },
     "weakModal": {
       "title": "Weak Words Drill",
       "subtitle": "Phase 2 Hybrid Exercise Mode",
@@ -218,10 +335,16 @@
     "wordsMasteredLine": "{{mastered}} words mastered ({{learned}} active in FSRS)",
     "dailyGoalTitle": "Daily XP Goal",
     "dailyGoalProgress": "{{current}} of {{goal}} XP today",
+    "dailyGoalSelectLabel": "Choose daily XP target",
     "heatmapTitle": "7-Week Activity Heatmap",
-    "heatmapSubtitle": "Personal consistency — no hearts or leaderboards",
+    "heatmapSubtitle": "Tap any day square to inspect daily XP",
+    "heatmapSelectedDay": "{{date}} · {{xp}} XP",
     "less": "Less",
     "more": "More",
+    "exploreTitle": "Explore / Preview Mode",
+    "exploreDesc": "Inspect any locked lesson freely without changing real progression or FSRS memory",
+    "exploreOn": "Explore On",
+    "exploreOff": "Explore Off",
     "appearanceTitle": "Appearance",
     "appearanceDesc": "Switch between crisp Duolingo Dark Mode and Light Mode",
     "darkMode": "Dark Mode",
@@ -240,7 +363,7 @@
     "languageTitle": "App Interface Language",
     "langEnglish": "English",
     "langActive": "Active",
-    "langRussian": "Russian",
+    "langRussian": "Русский",
     "langComingSoon": "Coming Soon"
   },
   "lesson": {
@@ -256,6 +379,7 @@
     "mistakesRetryBadge": "Mistakes Review",
     "weakDrillBadge": "Weak Words Drill",
     "unitChallengeBadge": "Unit Challenge",
+    "previewBadge": "Preview Mode",
     "comboBadge": "{{count}} in a row!",
     "exitConfirmTitle": "Quit this lesson?",
     "exitConfirmBody": "You will lose your progress in this session if you leave now.",
@@ -321,7 +445,9 @@
       "title": "Lesson Complete!",
       "titleWeakDrill": "Weak Words Drill Complete!",
       "titleUnitChallenge": "Unit Challenge Complete!",
+      "titlePreview": "Preview Complete!",
       "subtitle": "Your FSRS memory intervals, XP, and path progress are saved offline.",
+      "subtitlePreview": "Preview finished — no XP, streaks, or FSRS intervals were modified.",
       "xpLabel": "XP Earned",
       "accuracyLabel": "Accuracy",
       "mistakesFixedLabel": "Mistakes Fixed",

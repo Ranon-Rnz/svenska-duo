@@ -1,8 +1,11 @@
-import { BookOpen, Check, ChevronDown, Lock, Play, Star, Trophy, X } from 'lucide-react'
+import { BookOpen, Check, ChevronDown, Compass, Lock, Play, Star, Trophy, X } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { triggerSelectionHaptic } from '../../core/haptics/hapticsService'
+import {
+  getNodeTotalSteps,
+  resolveNodeStepsCompleted,
+} from '../../core/exercises/exerciseEngine'
 import type {
   CourseUnit,
   LessonNode,
@@ -62,9 +65,9 @@ const BANNER_STYLES: Record<
 
 export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
   const { t } = useTranslation()
-  const hapticsEnabled = useAppStore((s) => s.hapticsEnabled)
   const activeSectionId = useAppStore((s) => s.activeSectionId)
   const setActiveSectionId = useAppStore((s) => s.setActiveSectionId)
+  const exploreMode = useAppStore((s) => s.exploreMode)
 
   const [selectedGuideUnit, setSelectedGuideUnit] = useState<CourseUnit | null>(null)
   const [selectedNode, setSelectedNode] = useState<LessonNode | null>(null)
@@ -122,17 +125,21 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
       const defaultActive =
         spec.id === 'sec1-unit1-node1' || spec.id === 'sec0-unit1-node1'
       const status = prog?.status ?? (defaultActive ? 'active' : 'locked')
+      const totalSteps = getNodeTotalSteps(spec.kind)
+      const stepsCompleted = resolveNodeStepsCompleted(prog, spec.kind)
       const progressPercent =
         status === 'completed'
           ? 100
-          : prog && prog.totalSteps > 0
-            ? Math.round((prog.completedCount / prog.totalSteps) * 100)
+          : totalSteps > 0
+            ? Math.round((stepsCompleted / totalSteps) * 100)
             : 0
       const list = grouped.get(spec.unitId) ?? []
       list.push({
         ...spec,
         status,
         progressPercent,
+        stepsCompleted,
+        totalSteps,
       })
       grouped.set(spec.unitId, list)
     }
@@ -151,10 +158,7 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
   }, [lexemeMap, selectedNode])
 
   const handleNodeClick = (node: LessonNode) => {
-    if (hapticsEnabled) {
-      void triggerSelectionHaptic()
-    }
-    if (node.status === 'active' || node.status === 'completed') {
+    if (node.status === 'active' || node.status === 'completed' || exploreMode) {
       setSelectedNode(node)
     }
   }
@@ -178,7 +182,6 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
         <button
           type="button"
           onClick={() => {
-            if (hapticsEnabled) void triggerSelectionHaptic()
             setSwitcherOpen(true)
           }}
           aria-label={t('learn.sections.changeSection')}
@@ -217,7 +220,6 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => {
-                  if (hapticsEnabled) void triggerSelectionHaptic()
                   setActiveSectionId(secId)
                 }}
                 className={cn(
@@ -237,6 +239,18 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
           })}
         </div>
       </DuoCard>
+
+      {exploreMode && (
+        <div
+          role="status"
+          className="flex items-center justify-between gap-2 rounded-2xl border-2 border-duo-purple/50 bg-duo-purple/12 px-3.5 py-2.5 text-xs font-extrabold text-duo-purple"
+        >
+          <span className="inline-flex items-center gap-2">
+            <Compass className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{t('learn.exploreBanner')}</span>
+          </span>
+        </div>
+      )}
 
       {visibleUnits.map((unit, unitIndex) => {
         const theme = BANNER_STYLES[unit.accentColor] ?? BANNER_STYLES.green
@@ -277,7 +291,6 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
                 <button
                   type="button"
                   onClick={() => {
-                    if (hapticsEnabled) void triggerSelectionHaptic()
                     setSelectedGuideUnit(unit)
                   }}
                   aria-label={`${t('learn.guidebook')} — ${unit.title}`}
@@ -356,14 +369,16 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
 
                       <button
                         type="button"
-                        disabled={node.status === 'locked'}
+                        disabled={node.status === 'locked' && !exploreMode}
                         onClick={() => handleNodeClick(node)}
                         aria-label={`${node.title} — ${
                           isCompleted
                             ? t('learn.completed')
                             : isActive
                               ? t('learn.start')
-                              : t('learn.locked')
+                              : exploreMode
+                                ? t('learn.previewAction')
+                                : t('learn.locked')
                         }`}
                         className={cn(
                           'flex items-center justify-center select-none transition-transform duration-100',
@@ -376,7 +391,9 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
                           isActive &&
                             `${theme.activeNode} border-b-[6px] active:translate-y-[3px] active:border-b-2`,
                           node.status === 'locked' &&
-                            'cursor-not-allowed border-b-[6px] border-[#C9C9C9] bg-[#E5E5E5] text-[#9A9A9A] dark:border-[#243239] dark:bg-[#2B3B43] dark:text-[#667882]',
+                            (exploreMode
+                              ? 'border-2 border-dashed border-duo-purple bg-duo-purple/15 text-duo-purple active:translate-y-[2px]'
+                              : 'cursor-not-allowed border-b-[6px] border-[#C9C9C9] bg-[#E5E5E5] text-[#9A9A9A] dark:border-[#243239] dark:bg-[#2B3B43] dark:text-[#667882]'),
                         )}
                       >
                         {isChest ? (
@@ -398,10 +415,18 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
                     </div>
 
                     <div className="mt-2 max-w-[160px] text-center">
+                      {isActive && (node.totalSteps ?? 1) > 1 && (
+                        <span className="mb-1 inline-block rounded-full bg-duo-green/15 px-2 py-0.5 text-[10px] font-extrabold tabular-nums text-duo-green">
+                          {t('learn.stepCounter', {
+                            done: node.stepsCompleted ?? 0,
+                            total: node.totalSteps ?? 3,
+                          })}
+                        </span>
+                      )}
                       <p
                         className={cn(
                           'text-xs font-extrabold',
-                          node.status === 'locked'
+                          node.status === 'locked' && !exploreMode
                             ? 'text-[#9A9A9A] dark:text-[#667882]'
                             : 'text-[#3C3C3C] dark:text-white',
                         )}
@@ -464,7 +489,6 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
                 disabled={!slot.available}
                 onClick={() => {
                   if (!slot.available) return
-                  if (hapticsEnabled) void triggerSelectionHaptic()
                   setActiveSectionId(slot.id as ActiveSectionId)
                   setSwitcherOpen(false)
                 }}
@@ -528,6 +552,7 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
       <LessonPreviewModal
         node={selectedNode}
         lexemes={selectedNodeLexemes}
+        exploreMode={exploreMode}
         onClose={() => setSelectedNode(null)}
       />
     </div>

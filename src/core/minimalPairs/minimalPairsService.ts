@@ -3,6 +3,7 @@ import {
   buildEmptyHeatmap,
   computeStreakFromReviewLogs,
   createInitialUserStats,
+  recordDailyQuestIncrementInTx,
   toLocalDateKey,
 } from '../fsrs'
 import type { HeatmapDay, UserStats } from '../types/domain'
@@ -143,6 +144,11 @@ export async function completeMinimalPairRound(params: {
         heatmap: mergeHeatmapWithXp(baseStats.heatmap, todayKey, xpEarned, now),
       }
       await db.userStats.put(nextUserStats)
+      await recordDailyQuestIncrementInTx(
+        todayKey,
+        { minimalPairsRoundsToday: 1 },
+        nowIso,
+      )
 
       return {
         statsMap: nextMap,

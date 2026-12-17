@@ -1,5 +1,5 @@
 import { Capacitor } from '@capacitor/core'
-import { Haptics, ImpactStyle } from '@capacitor/haptics'
+import { Haptics } from '@capacitor/haptics'
 import { useAppStore } from '../../data/stores/useAppStore'
 
 function isHapticsAllowed(): boolean {
@@ -16,83 +16,51 @@ function sleep(ms: number): Promise<void> {
   })
 }
 
+async function vibrateNativeOrWeb(pattern: number[]): Promise<void> {
+  if (!isHapticsAllowed() || pattern.length === 0) return
+  try {
+    if (Capacitor.isNativePlatform()) {
+      for (let i = 0; i < pattern.length; i += 1) {
+        const ms = pattern[i]
+        if (i % 2 === 0) {
+          if (ms > 0) {
+            await Haptics.vibrate({ duration: ms })
+          }
+        } else if (ms > 0) {
+          await sleep(ms)
+        }
+      }
+      return
+    }
+    if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+      navigator.vibrate(pattern.length === 1 ? pattern[0] : pattern)
+    }
+  } catch {
+    // Web or unsupported devices silently ignore haptic errors.
+  }
+}
+
+/** Tile / choice tap (8ms) — learning exercises only. */
 export async function triggerSelectionHaptic(): Promise<void> {
-  if (!isHapticsAllowed()) return
-  try {
-    if (Capacitor.isNativePlatform()) {
-      await Haptics.selectionChanged()
-      return
-    }
-    if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-      navigator.vibrate(8)
-    }
-  } catch {
-    // Web or unsupported devices silently ignore haptic errors.
-  }
+  await vibrateNativeOrWeb([8])
 }
 
+/** Correct answer confirmation (22ms). */
+export async function triggerCorrectHaptic(): Promise<void> {
+  await vibrateNativeOrWeb([22])
+}
+
+/** Backward-compatible alias for correct answer light feedback (22ms). */
 export async function triggerLightHaptic(): Promise<void> {
-  if (!isHapticsAllowed()) return
-  try {
-    if (Capacitor.isNativePlatform()) {
-      await Haptics.impact({ style: ImpactStyle.Light })
-      return
-    }
-    if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-      navigator.vibrate(15)
-    }
-  } catch {
-    // Web or unsupported devices silently ignore haptic errors.
-  }
+  await triggerCorrectHaptic()
 }
 
-export async function triggerMediumHaptic(): Promise<void> {
-  if (!isHapticsAllowed()) return
-  try {
-    if (Capacitor.isNativePlatform()) {
-      await Haptics.impact({ style: ImpactStyle.Medium })
-      return
-    }
-    if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-      navigator.vibrate(18)
-    }
-  } catch {
-    // Ignore unsupported platform haptic calls.
-  }
-}
-
+/** Wrong answer asymmetric double pulse (18ms, 55ms pause, 38ms). */
 export async function triggerWrongHaptic(): Promise<void> {
-  if (!isHapticsAllowed()) return
-  try {
-    if (Capacitor.isNativePlatform()) {
-      await Haptics.vibrate({ duration: 12 })
-      await sleep(45)
-      await Haptics.vibrate({ duration: 20 })
-      return
-    }
-    if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-      navigator.vibrate([12, 45, 20])
-    }
-  } catch {
-    // Ignore unsupported platform haptic calls.
-  }
+  await vibrateNativeOrWeb([18, 55, 38])
 }
 
+/** Lesson / round completion triple pulse (15ms, 45ms, 15ms, 45ms, 35ms). */
 export async function triggerLessonCompleteHaptic(): Promise<void> {
-  if (!isHapticsAllowed()) return
-  try {
-    if (Capacitor.isNativePlatform()) {
-      await Haptics.vibrate({ duration: 14 })
-      await sleep(50)
-      await Haptics.vibrate({ duration: 14 })
-      await sleep(50)
-      await Haptics.vibrate({ duration: 26 })
-      return
-    }
-    if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-      navigator.vibrate([14, 50, 14, 50, 26])
-    }
-  } catch {
-    // Ignore unsupported platform haptic calls.
-  }
+  await vibrateNativeOrWeb([15, 45, 15, 45, 35])
 }

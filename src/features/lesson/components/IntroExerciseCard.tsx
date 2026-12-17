@@ -3,8 +3,6 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { audioService } from '../../../core/audio/audioService'
 import type { IntroExercise } from '../../../core/exercises/exerciseEngine'
-import { triggerLightHaptic } from '../../../core/haptics/hapticsService'
-import { useAppStore } from '../../../data/stores/useAppStore'
 import { DuoButton } from '../../../ui/components/DuoButton'
 import { DuoCard } from '../../../ui/components/DuoCard'
 import { cn } from '../../../ui/utils/cn'
@@ -15,7 +13,6 @@ export interface IntroExerciseCardProps {
 
 export function IntroExerciseCard({ exercise }: IntroExerciseCardProps) {
   const { t } = useTranslation()
-  const hapticsEnabled = useAppStore((s) => s.hapticsEnabled)
   const [activeAudio, setActiveAudio] = useState<'word-normal' | 'word-slow' | 'chunk' | null>(
     null,
   )
@@ -38,7 +35,6 @@ export function IntroExerciseCard({ exercise }: IntroExerciseCardProps) {
     audioFile: string,
     speed: 'normal' | 'slow',
   ) => {
-    if (hapticsEnabled) void triggerLightHaptic()
     setActiveAudio(key)
     await audioService.playWord(textSv, audioFile, { speed })
     window.setTimeout(() => {

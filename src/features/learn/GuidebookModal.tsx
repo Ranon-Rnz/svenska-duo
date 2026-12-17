@@ -2,13 +2,11 @@ import { BookOpen, Turtle, Volume2, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { audioService } from '../../core/audio/audioService'
-import { triggerLightHaptic } from '../../core/haptics/hapticsService'
 import type { CourseUnit, PhraseChunk } from '../../core/types/domain'
 import {
   VISUAL_GRAMMAR_CARDS_BY_UNIT,
   type VisualCardTone,
 } from '../../data/curriculum/visualGrammarCards'
-import { useAppStore } from '../../data/stores/useAppStore'
 import { DuoButton } from '../../ui/components/DuoButton'
 import { DuoCard } from '../../ui/components/DuoCard'
 import { useBackButtonHandler } from '../../ui/hooks/useAndroidBackButton'
@@ -28,7 +26,6 @@ export interface GuidebookModalProps {
 
 export function GuidebookModal({ unit, onClose }: GuidebookModalProps) {
   const { t } = useTranslation()
-  const hapticsEnabled = useAppStore((s) => s.hapticsEnabled)
   const dialogRef = useRef<HTMLDialogElement>(null)
   const pressedOutsideRef = useRef(false)
   const [activeAudioId, setActiveAudioId] = useState<string | null>(null)
@@ -65,7 +62,6 @@ export function GuidebookModal({ unit, onClose }: GuidebookModalProps) {
     example: PhraseChunk,
     speed: 'normal' | 'slow',
   ) => {
-    if (hapticsEnabled) void triggerLightHaptic()
     const key = `${example.id}-${speed}`
     setActiveAudioId(key)
     await audioService.playWord(example.sv, example.audioFile, { speed })
@@ -142,14 +138,14 @@ export function GuidebookModal({ unit, onClose }: GuidebookModalProps) {
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="rounded-lg bg-duo-blue/15 px-2 py-0.5 text-[10px] font-extrabold tracking-wide text-duo-blue uppercase">
-                          {card.badge}
+                          {t(card.badgeKey)}
                         </span>
                       </div>
                       <h2 className="text-sm font-extrabold text-[#3C3C3C] dark:text-white">
-                        {card.title}
+                        {t(card.titleKey)}
                       </h2>
                       <p className="text-xs font-semibold text-[#5A5A5A] dark:text-[#C5D1D8]">
-                        {card.caption}
+                        {t(card.captionKey)}
                       </p>
                       {card.slots && (
                         <div
@@ -158,39 +154,49 @@ export function GuidebookModal({ unit, onClose }: GuidebookModalProps) {
                             card.slots.length === 2 ? 'grid-cols-2' : 'grid-cols-3',
                           )}
                         >
-                          {card.slots.map((slot) => (
-                            <div
-                              key={slot.label}
-                              className={cn(
-                                'rounded-xl border-2 px-2 py-2 text-center',
-                                VISUAL_TONE_CLASSES[slot.tone],
-                              )}
-                            >
-                              <p
-                                lang="sv"
-                                className="text-xs font-extrabold leading-tight"
+                          {card.slots.map((slot, sIdx) => {
+                            const primaryText = slot.labelKey
+                              ? t(slot.labelKey)
+                              : (slot.label ?? '')
+                            const secondaryText = slot.sublabelKey
+                              ? t(slot.sublabelKey)
+                              : slot.labelKey
+                                ? slot.label
+                                : undefined
+                            return (
+                              <div
+                                key={`${card.id}-slot-${sIdx}`}
+                                className={cn(
+                                  'rounded-xl border-2 px-2 py-2 text-center',
+                                  VISUAL_TONE_CLASSES[slot.tone],
+                                )}
                               >
-                                {slot.label}
-                              </p>
-                              {slot.sublabel && (
-                                <p className="mt-0.5 text-[10px] font-bold text-[#4B4B4B] dark:text-[#D9E2E6]">
-                                  {slot.sublabel}
+                                <p
+                                  lang={slot.labelKey ? undefined : 'sv'}
+                                  className="text-xs font-extrabold leading-tight"
+                                >
+                                  {primaryText}
                                 </p>
-                              )}
-                            </div>
-                          ))}
+                                {secondaryText && (
+                                  <p className="mt-0.5 text-[10px] font-bold text-[#4B4B4B] dark:text-[#D9E2E6]">
+                                    {secondaryText}
+                                  </p>
+                                )}
+                              </div>
+                            )
+                          })}
                         </div>
                       )}
                       {card.rows && (
                         <div className="space-y-1.5">
-                          {card.rows.map((row) => (
+                          {card.rows.map((row, rIdx) => (
                             <div
-                              key={row.leftBadge}
+                              key={`${card.id}-row-${rIdx}`}
                               className="grid grid-cols-2 gap-2"
                             >
                               <div className="rounded-xl border border-duo-blue/40 bg-duo-blue/10 p-2">
                                 <span className="block text-[10px] font-extrabold text-duo-blue uppercase">
-                                  {row.leftBadge}
+                                  {t(row.leftBadgeKey)}
                                 </span>
                                 <span
                                   lang="sv"
@@ -201,7 +207,7 @@ export function GuidebookModal({ unit, onClose }: GuidebookModalProps) {
                               </div>
                               <div className="rounded-xl border border-duo-purple/40 bg-duo-purple/10 p-2">
                                 <span className="block text-[10px] font-extrabold text-duo-purple uppercase">
-                                  {row.rightBadge}
+                                  {t(row.rightBadgeKey)}
                                 </span>
                                 <span
                                   lang="sv"

@@ -93,7 +93,6 @@ export function MultipleChoiceExercise({
           <button
             type="button"
             onClick={() => {
-              if (hapticsEnabled) void triggerSelectionHaptic()
               void audioService.playWord(exercise.promptText, exercise.audioFile, {
                 speed: 'normal',
               })

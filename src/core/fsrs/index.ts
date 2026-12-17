@@ -1,5 +1,6 @@
 export {
   FSRS_RATINGS,
+  buildSevenDayForecast,
   computeMasteryBucket,
   computeStrengthPercent,
   createNewFsrsCard,
@@ -34,7 +35,17 @@ export {
   recordExerciseResult,
   submitReview,
   toLocalDateKey,
+  updateDailyGoalXp,
 } from './fsrsService'
+export {
+  DAILY_QUEST_XP_KEY_PREFIX,
+  createEmptyDailyQuestActivity,
+  evaluateDailyQuests,
+  getDailyQuestMetaKey,
+  parseDailyQuestActivity,
+} from './questsEngine'
+export type { EvaluatedDailyQuest } from './questsEngine'
+export { recordDailyQuestIncrementInTx } from './questsService'
 export type {
   CompleteLessonSessionInput,
   CompleteLessonSessionOutput,

@@ -106,7 +106,6 @@ export function TypeAnswerExercise({
             <button
               type="button"
               onClick={() => {
-                if (hapticsEnabled) void triggerSelectionHaptic()
                 if (exercise.audioTextSv) {
                   void audioService.playWord(exercise.audioTextSv, exercise.audioFile, {
                     speed: 'normal',

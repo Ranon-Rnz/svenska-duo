@@ -2,6 +2,8 @@ import { State } from 'ts-fsrs'
 import {
   buildOrderedPathNodes,
   findNextNodeToUnlock,
+  getNodeTotalSteps,
+  resolveNodeStepsCompleted,
   type ExerciseMode,
 } from '../exercises/exerciseEngine'
 import type {
@@ -22,6 +24,7 @@ import {
   isCardDue,
   rateCardWithScheduler,
 } from './fsrsEngine'
+import { recordDailyQuestIncrementInTx } from './questsService'
 
 const XP_BY_RATING: Record<FsrsRatingKey, number> = {
   again: 5,
@@ -159,6 +162,7 @@ export async function submitReview(
     db.reviewLogs,
     db.mistakeLogs,
     db.userStats,
+    db.metadata,
     async () => {
       const existingCard =
         (await db.fsrsCards.where('lexemeId').equals(lexemeId).first()) ??
@@ -225,6 +229,11 @@ export async function submitReview(
       }
 
       await db.userStats.put(nextStats)
+      await recordDailyQuestIncrementInTx(
+        todayKey,
+        { flashcardsToday: 1, reviewItemsToday: 1 },
+        nowIso,
+      )
 
       return {
         card: nextCard,
@@ -254,6 +263,7 @@ export async function recordExerciseResult(
 ): Promise<RecordExerciseOutput> {
   const scheduler = await getFsrsScheduler()
   const nowIso = now.toISOString()
+  const todayKey = toLocalDateKey(now)
 
   return db.transaction(
     'rw',
@@ -261,6 +271,7 @@ export async function recordExerciseResult(
     db.reviewLogs,
     db.mistakeLogs,
     db.userStats,
+    db.metadata,
     async () => {
       const existing = await db.fsrsCards.where('lexemeId').equals(lexemeId).first()
       const currentCard =
@@ -337,6 +348,10 @@ export async function recordExerciseResult(
           wordsLearned: allCards.filter((c) => c.reps > 0).length,
           wordsMastered: allCards.filter((c) => c.bucket === 'mastered').length,
         })
+      }
+
+      if (result.source === 'weak_drill') {
+        await recordDailyQuestIncrementInTx(todayKey, { reviewItemsToday: 1 }, nowIso)
       }
 
       return { card: finalCard, lapsed }
@@ -541,18 +556,45 @@ export interface CompleteLessonSessionInput {
   nodeId?: string
   xpEarned: number
   totalSteps: number
+  preview?: boolean
   now?: Date
 }
 
 export interface CompleteLessonSessionOutput {
   userStats: UserStats
   unlockedNodeId: string | null
+  stepsCompleted?: number
+  nodeTotalSteps?: number
+}
+
+export async function updateDailyGoalXp(
+  dailyGoalXp: 20 | 30 | 50 | 100,
+  now: Date = new Date(),
+): Promise<UserStats> {
+  return db.transaction('rw', db.userStats, async () => {
+    const existing = (await db.userStats.get('local-user')) ?? createInitialUserStats(now)
+    const updated: UserStats = {
+      ...existing,
+      dailyGoalXp,
+    }
+    await db.userStats.put(updated)
+    return updated
+  })
 }
 
 export async function completeLessonSession(
   params: CompleteLessonSessionInput,
 ): Promise<CompleteLessonSessionOutput> {
   const now = params.now ?? new Date()
+  if (params.preview) {
+    const existingStats =
+      (await db.userStats.get('local-user')) ?? createInitialUserStats(now)
+    return {
+      userStats: existingStats,
+      unlockedNodeId: null,
+    }
+  }
+
   const nowIso = now.toISOString()
   const todayKey = toLocalDateKey(now)
   const xpEarned = Math.max(0, Math.round(params.xpEarned))
@@ -566,6 +608,7 @@ export async function completeLessonSession(
       db.userStats,
       db.reviewLogs,
       db.fsrsCards,
+      db.metadata,
     ],
     async () => {
       const [allCards, allLogs, currentStats, units, nodes] = await Promise.all([
@@ -593,34 +636,59 @@ export async function completeLessonSession(
         heatmap: mergeHeatmapWithXp(baseStats.heatmap, todayKey, xpEarned, now),
       }
       await db.userStats.put(nextStats)
+      await recordDailyQuestIncrementInTx(todayKey, { lessonStepsToday: 1 }, nowIso)
 
       let unlockedNodeId: string | null = null
+      let resultStepsCompleted: number | undefined
+      let resultNodeTotalSteps: number | undefined
+
       if (params.nodeId) {
         const orderedNodes = buildOrderedPathNodes(units, nodes)
         const currentNode = orderedNodes.find((n) => n.id === params.nodeId)
         if (currentNode) {
-          const completedRow: LessonProgress = {
+          const nodeTotalSteps = getNodeTotalSteps(currentNode.kind)
+          const existingRow = await db.lessonProgress.get(currentNode.id)
+          const wasCompleted = existingRow?.status === 'completed'
+          const prevSteps = resolveNodeStepsCompleted(existingRow, currentNode.kind)
+          const nextSteps = wasCompleted
+            ? nodeTotalSteps
+            : Math.min(nodeTotalSteps, prevSteps + 1)
+          const isNowCompleted = wasCompleted || nextSteps >= nodeTotalSteps
+
+          resultStepsCompleted = nextSteps
+          resultNodeTotalSteps = nodeTotalSteps
+
+          const updatedRow: LessonProgress = {
             nodeId: currentNode.id,
             unitId: currentNode.unitId,
-            status: 'completed',
-            completedCount: Math.max(1, params.totalSteps),
-            totalSteps: Math.max(1, params.totalSteps),
-            lastCompletedAt: nowIso,
+            status: isNowCompleted ? 'completed' : 'active',
+            completedCount: nextSteps,
+            totalSteps: nodeTotalSteps,
+            stepsCompleted: nextSteps,
+            lastCompletedAt: isNowCompleted ? nowIso : existingRow?.lastCompletedAt,
           }
-          await db.lessonProgress.put(completedRow)
+          await db.lessonProgress.put(updatedRow)
 
-          const nextNode = findNextNodeToUnlock(orderedNodes, currentNode.id)
-          if (nextNode) {
-            const existingNext = await db.lessonProgress.get(nextNode.id)
-            if (!existingNext || existingNext.status === 'locked') {
-              await db.lessonProgress.put({
-                nodeId: nextNode.id,
-                unitId: nextNode.unitId,
-                status: 'active',
-                completedCount: existingNext?.completedCount ?? 0,
-                totalSteps: existingNext?.totalSteps ?? 4,
-              })
-              unlockedNodeId = nextNode.id
+          if (isNowCompleted) {
+            const currentSectionPrefix = currentNode.unitId.split('-')[0]
+            const sectionOrdered = orderedNodes.filter(
+              (n) => n.unitId.split('-')[0] === currentSectionPrefix,
+            )
+            const nextNode = findNextNodeToUnlock(sectionOrdered, currentNode.id)
+            if (nextNode) {
+              const existingNext = await db.lessonProgress.get(nextNode.id)
+              if (!existingNext || existingNext.status === 'locked') {
+                const nextTotal = getNodeTotalSteps(nextNode.kind)
+                await db.lessonProgress.put({
+                  nodeId: nextNode.id,
+                  unitId: nextNode.unitId,
+                  status: 'active',
+                  completedCount: 0,
+                  totalSteps: nextTotal,
+                  stepsCompleted: 0,
+                })
+                unlockedNodeId = nextNode.id
+              }
             }
           }
         }
@@ -629,6 +697,8 @@ export async function completeLessonSession(
       return {
         userStats: nextStats,
         unlockedNodeId,
+        stepsCompleted: resultStepsCompleted,
+        nodeTotalSteps: resultNodeTotalSteps,
       }
     },
   )

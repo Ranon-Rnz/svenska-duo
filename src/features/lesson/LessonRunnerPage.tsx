@@ -13,12 +13,14 @@ import {
 import { AnimatePresence, motion } from 'framer-motion'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { audioService } from '../../core/audio/audioService'
 import { sfxService } from '../../core/audio/sfxService'
 import {
   createLessonQueueState,
   generateLessonSession,
+  getNextLessonStep,
+  getNodeTotalSteps,
   gradeTileAssembly,
   gradeTypedAnswer,
   recordQueueOutcome,
@@ -26,6 +28,7 @@ import {
   type ExerciseItem,
   type ExerciseMode,
   type LessonQueueState,
+  type LessonStepNumber,
 } from '../../core/exercises/exerciseEngine'
 import {
   buildWeakDrillLexemes,
@@ -36,7 +39,6 @@ import {
 import {
   triggerLessonCompleteHaptic,
   triggerLightHaptic,
-  triggerSelectionHaptic,
   triggerWrongHaptic,
 } from '../../core/haptics/hapticsService'
 import type { LessonNodeSpec, Lexeme } from '../../core/types/domain'
@@ -72,6 +74,8 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { nodeId } = useParams<{ nodeId: string }>()
+  const [searchParams] = useSearchParams()
+  const isPreview = mode === 'lesson' && searchParams.get('preview') === '1'
   const hapticsEnabled = useAppStore((s) => s.hapticsEnabled)
 
   const backRoute = mode === 'weak-drill' ? '/review' : '/'
@@ -79,6 +83,7 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState<'not_found' | 'empty' | null>(null)
   const [nodeSpec, setNodeSpec] = useState<LessonNodeSpec | null>(null)
+  const [activeLessonStep, setActiveLessonStep] = useState<LessonStepNumber>(1)
   const [exerciseMode, setExerciseMode] = useState<ExerciseMode>(
     mode === 'weak-drill' ? 'weak_drill' : 'lesson',
   )
@@ -181,10 +186,11 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
         return
       }
 
-      const [node, allCards, reviewPool] = await Promise.all([
+      const [node, allCards, reviewPool, nodeProgress] = await Promise.all([
         db.lessonNodes.get(nodeId),
         db.fsrsCards.toArray(),
         getUnlockedReviewPool(nodeId),
+        db.lessonProgress.get(nodeId),
       ])
 
       if (cancelled) return
@@ -207,18 +213,23 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
       const cardMap = new Map(allCards.map((c) => [c.lexemeId, c]))
       const resolvedMode: ExerciseMode =
         node.kind === 'lesson' ? 'lesson' : 'unit_review'
+      const stepNumber: LessonStepNumber = isPreview
+        ? 1
+        : getNextLessonStep(nodeProgress, node.kind)
       const items = generateLessonSession({
         mode: resolvedMode,
         targetLexemes,
         allLexemes,
         cardMap,
         reviewPoolLexemes: reviewPool,
-        seed: `${node.id}-${Date.now()}`,
+        seed: `${node.id}-s${stepNumber}-${Date.now()}`,
         targetCount: resolvedMode === 'lesson' ? 11 : 10,
+        lessonStep: stepNumber,
       })
 
       setExerciseMode(resolvedMode)
       setNodeSpec(node)
+      setActiveLessonStep(stepNumber)
       setLexemeById(lexMap)
       setQueueState(createLessonQueueState(items))
       setLoading(false)
@@ -229,7 +240,7 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
       cancelled = true
       audioService.stop()
     }
-  }, [mode, nodeId])
+  }, [isPreview, mode, nodeId])
 
   useEffect(() => {
     const dialog = exitDialogRef.current
@@ -279,7 +290,7 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
       mainGradedCount > 0 ? Math.round((mainCorrectCount / mainGradedCount) * 100) : 100
     const baseXp = nodeSpec?.xpReward ?? 15
     const bonusXp = accuracy >= 85 ? 5 : 0
-    const totalXp = baseXp + bonusXp
+    const totalXp = isPreview ? 0 : baseXp + bonusXp
     setEarnedXp(totalXp)
 
     sfxService.playLessonCompleteFanfare()
@@ -291,12 +302,14 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
       nodeId: nodeSpec?.id,
       xpEarned: totalXp,
       totalSteps: queueState.mainItems.length,
+      preview: isPreview,
     }).finally(() => {
       setSavingCompletion(false)
     })
   }, [
     exerciseMode,
     hapticsEnabled,
+    isPreview,
     loadError,
     loading,
     mainCorrectCount,
@@ -366,10 +379,9 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
     if (!currentItem || currentItem.kind !== 'intro' || submitting) return
     audioService.stop()
     sfxService.playTapClick()
-    if (hapticsEnabled) void triggerSelectionHaptic()
     const { nextState } = recordQueueOutcome(queueState, currentItem, true)
     setQueueState(nextState)
-  }, [currentItem, hapticsEnabled, queueState, submitting])
+  }, [currentItem, queueState, submitting])
 
   const handleCheck = useCallback(async () => {
     if (!currentItem || feedback || submitting) return
@@ -437,8 +449,11 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
         } else {
           missedLexemesInSessionRef.current.add(currentItem.lexemeId)
         }
-        if (isCorrect && missedLexemesInSessionRef.current.has(currentItem.lexemeId)) {
-          // Preserve weakScore >= 1 within the same session if missed earlier
+        if (
+          isPreview ||
+          (isCorrect && missedLexemesInSessionRef.current.has(currentItem.lexemeId))
+        ) {
+          // Preview Mode and same-session recovery skip FSRS mutation
         } else {
           await recordExerciseResult(currentItem.lexemeId, {
             correct: isCorrect,
@@ -479,6 +494,7 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
     feedback,
     handleIntroContinue,
     hapticsEnabled,
+    isPreview,
     queueState.phase,
     resultSource,
     selectedOptionId,
@@ -493,7 +509,7 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
     (lexemeId: string) => {
       matchPairHadMistakeRef.current = true
       setStreakInLesson(0)
-      if (queueState.phase !== 'main') return
+      if (queueState.phase !== 'main' || isPreview) return
       missedLexemesInSessionRef.current.add(lexemeId)
       if (penalizedMatchLexemesRef.current.has(lexemeId)) return
       penalizedMatchLexemesRef.current.add(lexemeId)
@@ -504,7 +520,7 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
       })
       pendingMatchPenaltiesRef.current.push(promise)
     },
-    [queueState.phase, resultSource],
+    [isPreview, queueState.phase, resultSource],
   )
 
   const handleMatchAllMatched = useCallback(async () => {
@@ -529,21 +545,23 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
         if (!matchPairHadMistakeRef.current) {
           setMainCorrectCount((n) => n + 1)
         }
-        const uniquePairLexemes = [
-          ...new Set(currentItem.pairs.map((p) => p.lexemeId)),
-        ]
-        for (const lexId of uniquePairLexemes) {
-          if (
-            penalizedMatchLexemesRef.current.has(lexId) ||
-            missedLexemesInSessionRef.current.has(lexId)
-          ) {
-            continue
+        if (!isPreview) {
+          const uniquePairLexemes = [
+            ...new Set(currentItem.pairs.map((p) => p.lexemeId)),
+          ]
+          for (const lexId of uniquePairLexemes) {
+            if (
+              penalizedMatchLexemesRef.current.has(lexId) ||
+              missedLexemesInSessionRef.current.has(lexId)
+            ) {
+              continue
+            }
+            await recordExerciseResult(lexId, {
+              correct: true,
+              hintsUsed: false,
+              source: resultSource,
+            })
           }
-          await recordExerciseResult(lexId, {
-            correct: true,
-            hintsUsed: false,
-            source: resultSource,
-          })
         }
       }
 
@@ -565,6 +583,7 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
     currentItem,
     feedback,
     hapticsEnabled,
+    isPreview,
     queueState.phase,
     resultSource,
     t,
@@ -641,18 +660,16 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
     )
   }
 
-  // Segmented progress metrics
+  // Segmented progress metrics (kept strictly monotonic per phase)
+  const isMistakesPhase = queueState.phase === 'mistakes_retry'
   const totalMain = Math.max(1, queueState.mainItems.length)
-  const completedSegments =
-    queueState.phase === 'main'
+  const totalMistakes = Math.max(1, queueState.mistakesQueue.length)
+  const completedSegments = isMistakesPhase
+    ? Math.min(queueState.mistakesFixed, totalMistakes)
+    : queueState.phase === 'main'
       ? queueState.mainIndex
-      : queueState.phase === 'mistakes_retry'
-        ? queueState.retryIndex
-        : totalMain
-  const totalSegments =
-    queueState.phase === 'mistakes_retry'
-      ? Math.max(1, queueState.retryQueue.length)
       : totalMain
+  const totalSegments = isMistakesPhase ? totalMistakes : totalMain
 
   const accuracyPercent =
     mainGradedCount > 0 ? Math.round((mainCorrectCount / mainGradedCount) * 100) : 100
@@ -682,6 +699,7 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
             {/* Segmented Progress Bar */}
             <div className="min-w-0 flex-1 space-y-1">
               <div
+                key={isMistakesPhase ? 'progress-mistakes' : 'progress-main'}
                 role="progressbar"
                 aria-label={t('lesson.progressLabel')}
                 aria-valuemin={0}
@@ -691,19 +709,16 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
               >
                 {Array.from({ length: totalSegments }).map((_, idx) => {
                   const filled = idx < completedSegments
-                  const active = idx === completedSegments
                   return (
                     <div
-                      key={idx}
+                      key={`${isMistakesPhase ? 'm' : 'n'}-${idx}`}
                       className="h-full flex-1 overflow-hidden rounded-full bg-border-light dark:bg-border-dark"
                     >
                       <div
                         className={cn(
-                          'h-full rounded-full transition-all duration-300',
-                          queueState.phase === 'mistakes_retry'
-                            ? 'bg-duo-gold'
-                            : 'bg-duo-green',
-                          filled ? 'w-full' : active ? 'w-1/3 opacity-70' : 'w-0',
+                          'h-full rounded-full transition-[width] duration-300 ease-out',
+                          isMistakesPhase ? 'bg-duo-gold' : 'bg-duo-green',
+                          filled ? 'w-full' : 'w-0',
                         )}
                       />
                     </div>
@@ -712,7 +727,11 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
               </div>
 
               <div className="flex items-center justify-between gap-2">
-                {queueState.phase === 'mistakes_retry' ? (
+                {isPreview ? (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-duo-purple/15 px-2 py-0.5 text-[10px] font-extrabold tracking-wide text-duo-purple uppercase">
+                    {t('lesson.previewBadge')}
+                  </span>
+                ) : isMistakesPhase ? (
                   <span className="text-[11px] font-extrabold tracking-wide text-duo-gold uppercase">
                     {t('lesson.mistakesRetryBadge')}
                   </span>
@@ -727,6 +746,9 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
                 ) : (
                   <span className="truncate text-[11px] font-extrabold tracking-wide text-[#777777] uppercase dark:text-[#AFAFAF]">
                     {nodeSpec?.title ?? ''}
+                    {nodeSpec && getNodeTotalSteps(nodeSpec.kind) > 1
+                      ? ` · ${activeLessonStep}/${getNodeTotalSteps(nodeSpec.kind)}`
+                      : ''}
                   </span>
                 )}
 
@@ -1002,7 +1024,6 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
                             <button
                               type="button"
                               onClick={() => {
-                                if (hapticsEnabled) void triggerLightHaptic()
                                 void audioService.playWord(
                                   feedback.audioTextSv as string,
                                   feedback.audioFile,
@@ -1078,14 +1099,18 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
                   <Award className="h-11 w-11" aria-hidden="true" />
                 </motion.div>
                 <h1 className="text-2xl font-extrabold text-[#3C3C3C] dark:text-white">
-                  {exerciseMode === 'weak_drill'
-                    ? t('lesson.complete.titleWeakDrill')
-                    : nodeSpec?.kind === 'chest'
-                      ? t('lesson.complete.titleUnitChallenge')
-                      : t('lesson.complete.title')}
+                  {isPreview
+                    ? t('lesson.complete.titlePreview')
+                    : exerciseMode === 'weak_drill'
+                      ? t('lesson.complete.titleWeakDrill')
+                      : nodeSpec?.kind === 'chest'
+                        ? t('lesson.complete.titleUnitChallenge')
+                        : t('lesson.complete.title')}
                 </h1>
                 <p className="mt-1 text-sm font-semibold text-[#777777] dark:text-[#AFAFAF]">
-                  {t('lesson.complete.subtitle')}
+                  {isPreview
+                    ? t('lesson.complete.subtitlePreview')
+                    : t('lesson.complete.subtitle')}
                 </p>
               </div>
 
@@ -1155,7 +1180,6 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
                         <button
                           type="button"
                           onClick={() => {
-                            if (hapticsEnabled) void triggerLightHaptic()
                             void audioService.playWord(lex.sv, lex.audioFile, {
                               speed: 'normal',
                             })

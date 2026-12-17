@@ -47,7 +47,7 @@ export function DuoButton({
   variant = 'green',
   size = 'md',
   fullWidth = false,
-  withHaptic = true,
+  withHaptic = false,
   className,
   onClick,
   disabled,

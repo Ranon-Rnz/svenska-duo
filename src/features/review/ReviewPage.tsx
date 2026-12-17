@@ -1,9 +1,25 @@
-import { Brain, Dumbbell, Ear, Layers, Sparkles } from 'lucide-react'
+import {
+  BarChart3,
+  Brain,
+  CheckCircle2,
+  Dumbbell,
+  Ear,
+  Layers,
+  Sparkles,
+  Target,
+} from 'lucide-react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import { isCardDue } from '../../core/fsrs'
+import {
+  buildSevenDayForecast,
+  evaluateDailyQuests,
+  getDailyQuestMetaKey,
+  isCardDue,
+  parseDailyQuestActivity,
+  toLocalDateKey,
+} from '../../core/fsrs'
 import { summarizeMinimalPairStats } from '../../core/minimalPairs/minimalPairsEngine'
 import {
   MINIMAL_PAIR_STATS_META_KEY,
@@ -14,10 +30,14 @@ import { db } from '../../data/db'
 import { STARTER_MINIMAL_PAIRS } from '../../data/seed/seedData'
 import { DuoButton } from '../../ui/components/DuoButton'
 import { DuoCard } from '../../ui/components/DuoCard'
+import { ProgressBar } from '../../ui/components/ProgressBar'
+import { cn } from '../../ui/utils/cn'
 
 export interface ReviewPageProps {
   cards: FSRSCardRecord[]
   totalLexemesCount: number
+  dailyXp?: number
+  dailyGoalXp?: number
 }
 
 const RATING_PILLS = [
@@ -27,9 +47,15 @@ const RATING_PILLS = [
   { key: 'review.ratingEasy', color: 'border-duo-blue-lip bg-duo-blue text-white' },
 ] as const
 
-export function ReviewPage({ cards, totalLexemesCount }: ReviewPageProps) {
-  const { t } = useTranslation()
+export function ReviewPage({
+  cards,
+  totalLexemesCount,
+  dailyXp = 0,
+  dailyGoalXp = 50,
+}: ReviewPageProps) {
+  const { t, i18n } = useTranslation()
   const navigate = useNavigate()
+  const todayKey = toLocalDateKey()
 
   const minimalPairsCount = useLiveQuery(
     () => db.minimalPairs.count(),
@@ -41,9 +67,44 @@ export function ReviewPage({ cards, totalLexemesCount }: ReviewPageProps) {
     [],
     undefined,
   )
+  const questMeta = useLiveQuery(
+    () => db.metadata.get(getDailyQuestMetaKey(todayKey)),
+    [todayKey],
+    undefined,
+  )
+
   const minimalPairSummary = useMemo(
     () => summarizeMinimalPairStats(parseMinimalPairStats(minimalPairMeta?.value)),
     [minimalPairMeta?.value],
+  )
+
+  const questActivity = useMemo(
+    () => parseDailyQuestActivity(questMeta?.value, todayKey),
+    [questMeta?.value, todayKey],
+  )
+
+  const quests = useMemo(
+    () => evaluateDailyQuests(questActivity, dailyXp, dailyGoalXp),
+    [dailyGoalXp, dailyXp, questActivity],
+  )
+  const questsDoneCount = quests.filter((q) => q.completed).length
+
+  const forecast = useMemo(() => buildSevenDayForecast(cards, new Date()), [cards])
+  const maxForecastCount = useMemo(
+    () => Math.max(1, ...forecast.map((d) => d.dueCount)),
+    [forecast],
+  )
+  const totalForecastCount = useMemo(
+    () => forecast.reduce((sum, d) => sum + d.dueCount, 0),
+    [forecast],
+  )
+
+  const weekdayFormatter = useMemo(
+    () =>
+      new Intl.DateTimeFormat(i18n.language === 'ru' ? 'ru-RU' : 'en-US', {
+        weekday: 'short',
+      }),
+    [i18n.language],
   )
 
   const stats = useMemo(() => {
@@ -152,6 +213,70 @@ export function ReviewPage({ cards, totalLexemesCount }: ReviewPageProps) {
         </div>
       </DuoCard>
 
+      {/* Daily Solo Quests */}
+      <DuoCard className="space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Target className="h-4 w-4 text-duo-gold" aria-hidden="true" />
+            <h2 className="text-sm font-extrabold text-[#3C3C3C] dark:text-white">
+              {t('review.quests.title')}
+            </h2>
+          </div>
+          <span className="rounded-full bg-duo-gold/15 px-2.5 py-0.5 text-[11px] font-extrabold tabular-nums text-[#9A6E00] dark:text-duo-gold">
+            {t('review.quests.completedCount', { done: questsDoneCount })}
+          </span>
+        </div>
+
+        <div className="space-y-2.5">
+          {quests.map((q) => {
+            const titleKey =
+              q.id === 'xp_goal'
+                ? 'review.quests.xpGoalTitle'
+                : q.id === 'lesson_or_cards'
+                  ? 'review.quests.lessonOrCardsTitle'
+                  : 'review.quests.pairsOrReviewTitle'
+            return (
+              <div
+                key={q.id}
+                className={cn(
+                  'space-y-1.5 rounded-xl border p-2.5',
+                  q.completed
+                    ? 'border-duo-green/50 bg-duo-green/10'
+                    : 'border-border-light bg-canvas-light dark:border-border-dark dark:bg-canvas-dark',
+                )}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex min-w-0 items-center gap-1.5 text-xs font-extrabold text-[#3C3C3C] dark:text-white">
+                    <CheckCircle2
+                      className={cn(
+                        'h-4 w-4 shrink-0',
+                        q.completed
+                          ? 'text-duo-green'
+                          : 'text-[#B8B8B8] dark:text-[#556770]',
+                      )}
+                      aria-hidden="true"
+                    />
+                    <span className="truncate">{t(titleKey)}</span>
+                  </span>
+                  <span className="shrink-0 text-[11px] font-extrabold tabular-nums text-[#777777] dark:text-[#AFAFAF]">
+                    {q.completed
+                      ? t('review.quests.doneTag')
+                      : `${q.current}/${q.target}`}
+                  </span>
+                </div>
+                <ProgressBar
+                  value={q.current}
+                  max={q.target}
+                  tone={q.completed ? 'green' : 'gold'}
+                  heightClass="h-2"
+                  label={t(titleKey)}
+                />
+              </div>
+            )
+          })}
+        </div>
+      </DuoCard>
+
       {/* Minimal Pairs Ear Trainer Card */}
       <DuoCard
         elevated
@@ -190,6 +315,70 @@ export function ReviewPage({ cards, totalLexemesCount }: ReviewPageProps) {
         <p className="text-center text-xs font-semibold text-[#777777] dark:text-[#AFAFAF]">
           {t('review.minimalPairsCard.hint')}
         </p>
+      </DuoCard>
+
+      {/* 7-Day FSRS Forecast */}
+      <DuoCard className="space-y-3">
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <div className="flex items-center gap-1.5">
+              <BarChart3 className="h-4 w-4 text-duo-blue" aria-hidden="true" />
+              <h2 className="text-sm font-extrabold text-[#3C3C3C] dark:text-white">
+                {t('review.forecast.title')}
+              </h2>
+            </div>
+            <p className="mt-0.5 text-xs font-semibold text-[#777777] dark:text-[#AFAFAF]">
+              {t('review.forecast.subtitle')}
+            </p>
+          </div>
+          <span className="shrink-0 rounded-lg bg-duo-blue/15 px-2 py-0.5 text-[11px] font-extrabold tabular-nums text-duo-blue">
+            {t('review.forecast.totalUpcoming', { count: totalForecastCount })}
+          </span>
+        </div>
+
+        <div
+          className="grid grid-cols-7 items-end gap-1.5 pt-2"
+          role="img"
+          aria-label={t('review.forecast.title')}
+        >
+          {forecast.map((day) => {
+            const barHeightPct =
+              day.dueCount === 0
+                ? 8
+                : Math.max(16, Math.round((day.dueCount / maxForecastCount) * 100))
+            const parsedDate = new Date(`${day.dateKey}T12:00:00`)
+            const dayLabel =
+              day.offsetDays === 0
+                ? t('review.forecast.todayLabel')
+                : weekdayFormatter.format(parsedDate)
+            return (
+              <div
+                key={day.dateKey}
+                className="flex flex-col items-center gap-1"
+              >
+                <span className="text-[10px] font-extrabold tabular-nums text-[#777777] dark:text-[#AFAFAF]">
+                  {day.dueCount}
+                </span>
+                <div className="flex h-20 w-full items-end rounded-lg bg-canvas-light p-1 dark:bg-canvas-dark">
+                  <div
+                    className={cn(
+                      'w-full rounded-md transition-all duration-300',
+                      day.dueCount === 0
+                        ? 'bg-border-light dark:bg-border-dark'
+                        : day.offsetDays === 0
+                          ? 'bg-duo-green'
+                          : 'bg-duo-blue',
+                    )}
+                    style={{ height: `${barHeightPct}%` }}
+                  />
+                </div>
+                <span className="text-[10px] font-extrabold uppercase text-[#777777] dark:text-[#AFAFAF]">
+                  {dayLabel}
+                </span>
+              </div>
+            )
+          })}
+        </div>
       </DuoCard>
 
       {/* 4-Button FSRS Scale Preview */}

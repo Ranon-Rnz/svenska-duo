@@ -6,6 +6,7 @@ import { useEffect } from 'react'
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { sfxService } from './core/audio/sfxService'
 import { db } from './data/db'
+import i18n from './i18n'
 import {
   DEFAULT_USER_STATS,
   seedCurriculumIfNeeded,
@@ -27,10 +28,18 @@ import { MobileShell } from './ui/layout/MobileShell'
 function useSyncDocumentTheme() {
   const theme = useAppStore((s) => s.theme)
   const sfxEnabled = useAppStore((s) => s.sfxEnabled)
+  const language = useAppStore((s) => s.language)
 
   useEffect(() => {
     sfxService.setEnabled(sfxEnabled)
   }, [sfxEnabled])
+
+  useEffect(() => {
+    if (i18n.language !== language) {
+      void i18n.changeLanguage(language)
+    }
+    document.documentElement.lang = language
+  }, [language])
 
   useEffect(() => {
     const root = document.documentElement
@@ -123,6 +132,8 @@ function AppRoutes() {
                   <ReviewPage
                     cards={cards}
                     totalLexemesCount={lexemes.length}
+                    dailyXp={activeStats.dailyXp}
+                    dailyGoalXp={activeStats.dailyGoalXp}
                   />
                 }
               />
