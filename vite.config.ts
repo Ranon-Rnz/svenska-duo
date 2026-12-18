@@ -44,6 +44,26 @@ export default defineConfig({
               test: /node_modules[\\/]ts-fsrs[\\/]/,
               priority: 15,
             },
+            {
+              name: 'curriculum-core',
+              test: /src[\\/]data[\\/]curriculum[\\/](section-a0-alphabet|section-a1-starter|visualGrammarCards|curriculumRegistry)/,
+              priority: 12,
+            },
+            {
+              name: 'curriculum-a1-expansion',
+              test: /src[\\/]data[\\/]curriculum[\\/]section-a1-expansion\.json/,
+              priority: 12,
+            },
+            {
+              name: 'curriculum-drills-audio',
+              test: /src[\\/]data[\\/]curriculum[\\/](v2-drills|word-audio-map)\.json/,
+              priority: 12,
+            },
+            {
+              name: 'i18n-locales',
+              test: /src[\\/]i18n[\\/]/,
+              priority: 10,
+            },
           ],
         },
       },

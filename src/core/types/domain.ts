@@ -42,6 +42,7 @@ export interface PhraseChunk {
   id: string
   sv: string
   en: string
+  ru?: string
   audioFile: string
 }
 
@@ -64,8 +65,11 @@ export interface Lexeme {
 export interface GuidebookTip {
   id: string
   title: string
+  titleRu?: string
   summary: string
+  summaryRu?: string
   ruleBullets: string[]
+  ruleBulletsRu?: string[]
   examples: PhraseChunk[]
 }
 

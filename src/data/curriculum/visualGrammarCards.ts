@@ -253,4 +253,139 @@ export const VISUAL_GRAMMAR_CARDS_BY_UNIT: Record<string, VisualGrammarCard[]> =
       ],
     },
   ],
+  'sec1-unit5': [
+    {
+      id: 'vg-a1-u5-def',
+      badgeKey: 'learn.visualGrammar.a1u5Def.badge',
+      titleKey: 'learn.visualGrammar.a1u5Def.title',
+      captionKey: 'learn.visualGrammar.a1u5Def.caption',
+      rows: [
+        {
+          leftBadgeKey: 'learn.visualGrammar.a1u5Def.leftBadge',
+          leftText: 'nyckel → nyckeln · dator → datorn',
+          rightBadgeKey: 'learn.visualGrammar.a1u5Def.rightBadge',
+          rightText: 'fönster → fönstret · jobb → jobbet',
+        },
+      ],
+    },
+  ],
+  'sec1-unit6': [
+    {
+      id: 'vg-a1-u6-time',
+      badgeKey: 'learn.visualGrammar.a1u6Time.badge',
+      titleKey: 'learn.visualGrammar.a1u6Time.title',
+      captionKey: 'learn.visualGrammar.a1u6Time.caption',
+      slots: [
+        { label: '06:15', sublabelKey: 'learn.visualGrammar.a1u6Time.s1Sub', tone: 'blue' },
+        { label: '06:30', sublabelKey: 'learn.visualGrammar.a1u6Time.s2Sub', tone: 'gold' },
+        { label: '06:45', sublabelKey: 'learn.visualGrammar.a1u6Time.s3Sub', tone: 'purple' },
+      ],
+    },
+  ],
+  'sec1-unit7': [
+    {
+      id: 'vg-a1-u7-modals',
+      badgeKey: 'learn.visualGrammar.a1u7Modals.badge',
+      titleKey: 'learn.visualGrammar.a1u7Modals.title',
+      captionKey: 'learn.visualGrammar.a1u7Modals.caption',
+      rows: [
+        {
+          leftBadgeKey: 'learn.visualGrammar.a1u7Modals.leftBadge',
+          leftText: 'ska · måste · vill · kan',
+          rightBadgeKey: 'learn.visualGrammar.a1u7Modals.rightBadge',
+          rightText: 'Jag ska beställa kaffe.',
+        },
+      ],
+    },
+  ],
+  'sec1-unit8': [
+    {
+      id: 'vg-a1-u8-freq',
+      badgeKey: 'learn.visualGrammar.a1u8Freq.badge',
+      titleKey: 'learn.visualGrammar.a1u8Freq.title',
+      captionKey: 'learn.visualGrammar.a1u8Freq.caption',
+      slots: [
+        { label: 'Jag', sublabelKey: 'learn.visualGrammar.a1u8Freq.s1Sub', tone: 'blue' },
+        { label: 'brukar', sublabelKey: 'learn.visualGrammar.a1u8Freq.s2Sub', tone: 'green' },
+        { label: 'ofta', sublabelKey: 'learn.visualGrammar.a1u8Freq.s3Sub', tone: 'gold' },
+      ],
+    },
+  ],
+  'sec1-unit9': [
+    {
+      id: 'vg-a1-u9-past',
+      badgeKey: 'learn.visualGrammar.a1u9Past.badge',
+      titleKey: 'learn.visualGrammar.a1u9Past.title',
+      captionKey: 'learn.visualGrammar.a1u9Past.caption',
+      rows: [
+        {
+          leftBadgeKey: 'learn.visualGrammar.a1u9Past.leftBadge',
+          leftText: 'i går · i måndags · i somras',
+          rightBadgeKey: 'learn.visualGrammar.a1u9Past.rightBadge',
+          rightText: 'flyttade · började · föddes',
+        },
+      ],
+    },
+  ],
+  'sec1-unit10': [
+    {
+      id: 'vg-a1-u10-neg',
+      badgeKey: 'learn.visualGrammar.a1u10Neg.badge',
+      titleKey: 'learn.visualGrammar.a1u10Neg.title',
+      captionKey: 'learn.visualGrammar.a1u10Neg.caption',
+      rows: [
+        {
+          leftBadgeKey: 'learn.visualGrammar.a1u10Neg.leftBadge',
+          leftText: 'Jag har ingen jacka.',
+          rightBadgeKey: 'learn.visualGrammar.a1u10Neg.rightBadge',
+          rightText: 'Jag vill inte köpa någon jacka.',
+        },
+      ],
+    },
+  ],
+  'sec1-unit11': [
+    {
+      id: 'vg-a1-u11-perf',
+      badgeKey: 'learn.visualGrammar.a1u11Perf.badge',
+      titleKey: 'learn.visualGrammar.a1u11Perf.title',
+      captionKey: 'learn.visualGrammar.a1u11Perf.caption',
+      rows: [
+        {
+          leftBadgeKey: 'learn.visualGrammar.a1u11Perf.leftBadge',
+          leftText: 'Jag har bokat ett hotell.',
+          rightBadgeKey: 'learn.visualGrammar.a1u11Perf.rightBadge',
+          rightText: 'Jag bokade resan i går.',
+        },
+      ],
+    },
+  ],
+  'sec1-unit12': [
+    {
+      id: 'vg-a1-u12-part',
+      badgeKey: 'learn.visualGrammar.a1u12Part.badge',
+      titleKey: 'learn.visualGrammar.a1u12Part.title',
+      captionKey: 'learn.visualGrammar.a1u12Part.caption',
+      slots: [
+        { label: 'checkar', sublabelKey: 'learn.visualGrammar.a1u12Part.s1Sub', tone: 'green' },
+        { label: 'in', sublabelKey: 'learn.visualGrammar.a1u12Part.s2Sub', tone: 'purple' },
+        { label: 'väskan', sublabelKey: 'learn.visualGrammar.a1u12Part.s3Sub', tone: 'blue' },
+      ],
+    },
+  ],
+  'sec1-unit13': [
+    {
+      id: 'vg-a1-u13-synth',
+      badgeKey: 'learn.visualGrammar.a1u13Synth.badge',
+      titleKey: 'learn.visualGrammar.a1u13Synth.title',
+      captionKey: 'learn.visualGrammar.a1u13Synth.caption',
+      rows: [
+        {
+          leftBadgeKey: 'learn.visualGrammar.a1u13Synth.leftBadge',
+          leftText: 'utveckla · utvecklar · utvecklade · utvecklat',
+          rightBadgeKey: 'learn.visualGrammar.a1u13Synth.rightBadge',
+          rightText: 'hjälp · hjälper · hjälpte · hjälpt',
+        },
+      ],
+    },
+  ],
 }

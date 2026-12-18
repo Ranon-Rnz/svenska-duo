@@ -9,6 +9,7 @@ import type {
 } from '../../core/types/domain'
 import rawSectionA0 from './section-a0-alphabet.json'
 import rawSectionA1 from './section-a1-starter.json'
+import rawSectionA1Expansion from './section-a1-expansion.json'
 
 export interface SectionRegistrySlot {
   id: string
@@ -56,19 +57,33 @@ export const CURRICULUM_SECTION_SLOTS: readonly SectionRegistrySlot[] = [
 
 const SECTION_A0_BUNDLE = rawSectionA0 as CurriculumBundle
 const SECTION_A1_BUNDLE = rawSectionA1 as CurriculumBundle
+const SECTION_A1_EXPANSION_BUNDLE = rawSectionA1Expansion as CurriculumBundle
+
+const MERGED_SEC1: CourseSection = {
+  ...SECTION_A1_BUNDLE.sections[0],
+  units: [
+    ...SECTION_A1_BUNDLE.sections[0].units,
+    ...SECTION_A1_EXPANSION_BUNDLE.sections[0].units,
+  ].sort((a, b) => a.order - b.order),
+}
 
 export const MERGED_SECTIONS: CourseSection[] = [
   ...SECTION_A0_BUNDLE.sections,
-  ...SECTION_A1_BUNDLE.sections,
+  MERGED_SEC1,
 ]
 
 export const MERGED_CURRICULUM_BUNDLE: CurriculumBundle = {
   version: 2,
-  curriculumId: 'svenska-a0-a1-v1',
+  curriculumId: 'svenska-a0-a1-v2',
   sections: MERGED_SECTIONS,
-  lexemes: [...SECTION_A1_BUNDLE.lexemes, ...SECTION_A0_BUNDLE.lexemes],
+  lexemes: [
+    ...SECTION_A1_BUNDLE.lexemes,
+    ...SECTION_A1_EXPANSION_BUNDLE.lexemes,
+    ...SECTION_A0_BUNDLE.lexemes,
+  ],
   minimalPairs: [
     ...SECTION_A1_BUNDLE.minimalPairs,
+    ...SECTION_A1_EXPANSION_BUNDLE.minimalPairs,
     ...SECTION_A0_BUNDLE.minimalPairs,
   ],
 }

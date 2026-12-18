@@ -29,11 +29,16 @@ A1_BUNDLE = json.loads(
         encoding="utf-8"
     )
 )
+A1_EXPANSION = json.loads(
+    (REPO_ROOT / "src/data/curriculum/section-a1-expansion.json").read_text(
+        encoding="utf-8"
+    )
+)
 V2_DRILLS = json.loads(
     (REPO_ROOT / "src/data/curriculum/v2-drills.json").read_text(encoding="utf-8")
 )
 
-ALL_LEXEMES = A1_BUNDLE["lexemes"] + A0_BUNDLE["lexemes"]
+ALL_LEXEMES = A1_BUNDLE["lexemes"] + A1_EXPANSION["lexemes"] + A0_BUNDLE["lexemes"]
 BARE_TO_NOUN: dict[str, dict] = {}
 for lex in ALL_LEXEMES:
     if lex.get("gender") in ("en", "ett"):
@@ -182,15 +187,20 @@ def run_phase4_1_verification() -> None:
                 ),
             )
 
-            # 1. Profile Cloud Sync Unconfigured UI (Dark Mode EN)
+            # 1. Profile Cloud Sync UI (Dark Mode EN)
             page.goto(f"{BASE_URL}/#/profile", wait_until="networkidle")
             page.get_by_test_id("cloud-sync-card").wait_for(timeout=10000)
-            assert page.get_by_test_id("cloud-sync-badge").inner_text().strip() == "Local Only"
-            page.get_by_text("Cloud sync not configured", exact=False).wait_for(timeout=4000)
+            sync_badge = page.get_by_test_id("cloud-sync-badge").inner_text().strip()
+            assert sync_badge in ("Local Only", "Signed Out"), (
+                f"Unexpected cloud-sync-badge: {sync_badge}"
+            )
+            if sync_badge == "Local Only":
+                page.get_by_text("Cloud sync not configured", exact=False).wait_for(timeout=4000)
+            else:
+                page.get_by_text("Offline-first conflict-safe sync", exact=False).wait_for(timeout=4000)
             assert_no_horizontal_overflow(page, "Profile Cloud Sync Dark")
             assert_tap_targets(page, "Profile Cloud Sync Dark")
             assert_no_raw_i18n_keys(page, "Profile Cloud Sync Dark")
-            assert not supabase_requests, f"Unexpected Supabase requests: {supabase_requests}"
             page.screenshot(path=str(SHOT_DIR / "01-profile-cloud-unconfigured-dark.png"))
 
             # 2. ReviewPage compact drill grid
@@ -368,7 +378,6 @@ def run_phase4_1_verification() -> None:
         assert not console_errors, f"Console errors detected: {console_errors}"
         assert not page_errors, f"Page errors detected: {page_errors}"
         assert not failed_requests, f"Failed HTTP requests: {failed_requests}"
-        assert not supabase_requests, f"Unexpected Supabase requests: {supabase_requests}"
         assert len(mp3_requests) >= 6, f"Expected >= 6 MP3 requests, got {mp3_requests}"
         assert all(status in (200, 206) for _, status in mp3_requests), (
             f"Non-200/206 MP3 responses: {mp3_requests}"

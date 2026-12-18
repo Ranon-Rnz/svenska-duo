@@ -1442,3 +1442,130 @@ export function getNextLessonStep(
   if (next === 2) return 2
   return 1
 }
+
+export interface ReconcileProgressResult {
+  deleteIds: string[]
+  upsertRows: LessonProgress[]
+}
+
+const LEGACY_NODE_ID_MAP: Record<string, string> = {
+  'node-1': 'sec1-unit1-node1',
+  'node-2': 'sec1-unit1-node2',
+  'node-3': 'sec1-unit1-node3',
+  'node-4': 'sec1-unit1-node4',
+  'node-5': 'sec1-unit1-node5',
+  'node-6': 'sec1-unit1-node6',
+}
+
+export function reconcileLessonProgress(
+  existingRows: readonly LessonProgress[],
+  units: readonly { id: string; sectionId?: string; order: number }[],
+  nodes: readonly LessonNodeSpec[],
+): ReconcileProgressResult {
+  const progressByNode = new Map<string, LessonProgress>(
+    existingRows.map((row) => [row.nodeId, row]),
+  )
+  const upsertByNode = new Map<string, LessonProgress>()
+  const deleteIds: string[] = []
+
+  // 1. Migrate legacy Phase 0 node-1..node-6 rows
+  for (const row of existingRows) {
+    const mappedId = LEGACY_NODE_ID_MAP[row.nodeId]
+    if (!mappedId) continue
+    deleteIds.push(row.nodeId)
+    if (!progressByNode.has(mappedId)) {
+      const migrated: LessonProgress = { ...row, nodeId: mappedId }
+      progressByNode.set(mappedId, migrated)
+      upsertByNode.set(mappedId, migrated)
+    }
+  }
+
+  // 2. Normalize totalSteps / stepsCompleted / completedCount
+  const nodeSpecById = new Map(nodes.map((n) => [n.id, n]))
+  for (const [nodeId, row] of progressByNode.entries()) {
+    const spec = nodeSpecById.get(nodeId)
+    if (!spec) continue
+    const targetTotal = getNodeTotalSteps(spec.kind)
+    const expectedSteps = resolveNodeStepsCompleted(row, spec.kind)
+    if (
+      row.totalSteps !== targetTotal ||
+      row.stepsCompleted !== expectedSteps ||
+      row.completedCount !== expectedSteps
+    ) {
+      const upgraded: LessonProgress = {
+        ...row,
+        totalSteps: targetTotal,
+        stepsCompleted: expectedSteps,
+        completedCount: expectedSteps,
+      }
+      progressByNode.set(nodeId, upgraded)
+      upsertByNode.set(nodeId, upgraded)
+    }
+  }
+
+  // 3. Reconcile missing nodes and cross-unit unlock transitions per section
+  const unitSectionById = new Map(
+    units.map((u) => [u.id, u.sectionId || 'sec1']),
+  )
+  const orderedNodes = buildOrderedPathNodes(units, nodes)
+  const nodesBySection = new Map<string, LessonNodeSpec[]>()
+  for (const node of orderedNodes) {
+    const secId = unitSectionById.get(node.unitId) ?? 'sec1'
+    const bucket = nodesBySection.get(secId) ?? []
+    bucket.push(node)
+    nodesBySection.set(secId, bucket)
+  }
+
+  for (const sectionNodes of nodesBySection.values()) {
+    let hasAnyActiveOrCompleted = sectionNodes.some((n) => {
+      const row = progressByNode.get(n.id)
+      return row?.status === 'active' || row?.status === 'completed'
+    })
+
+    for (let i = 0; i < sectionNodes.length; i += 1) {
+      const node = sectionNodes[i]
+      const existing = progressByNode.get(node.id)
+      const prevRow = i > 0 ? progressByNode.get(sectionNodes[i - 1].id) : undefined
+      const prevCompleted = prevRow?.status === 'completed'
+      const hasLaterActiveOrCompleted = sectionNodes.slice(i + 1).some((n) => {
+        const r = progressByNode.get(n.id)
+        return r?.status === 'active' || r?.status === 'completed'
+      })
+
+      if (!existing) {
+        const shouldActivate =
+          (i === 0 && !hasAnyActiveOrCompleted) ||
+          (prevCompleted && !hasLaterActiveOrCompleted)
+        if (shouldActivate) {
+          hasAnyActiveOrCompleted = true
+        }
+        const created: LessonProgress = {
+          nodeId: node.id,
+          unitId: node.unitId,
+          status: shouldActivate ? 'active' : 'locked',
+          completedCount: 0,
+          totalSteps: getNodeTotalSteps(node.kind),
+          stepsCompleted: 0,
+        }
+        progressByNode.set(node.id, created)
+        upsertByNode.set(node.id, created)
+      } else if (
+        existing.status === 'locked' &&
+        prevCompleted &&
+        !hasLaterActiveOrCompleted
+      ) {
+        const unlocked: LessonProgress = {
+          ...existing,
+          status: 'active',
+        }
+        progressByNode.set(node.id, unlocked)
+        upsertByNode.set(node.id, unlocked)
+      }
+    }
+  }
+
+  return {
+    deleteIds,
+    upsertRows: [...upsertByNode.values()],
+  }
+}

@@ -29,7 +29,12 @@ A1_BUNDLE = json.loads(
         encoding="utf-8"
     )
 )
-ALL_LEXEMES = A1_BUNDLE["lexemes"] + A0_BUNDLE["lexemes"]
+A1_EXPANSION = json.loads(
+    (REPO_ROOT / "src/data/curriculum/section-a1-expansion.json").read_text(
+        encoding="utf-8"
+    )
+)
+ALL_LEXEMES = A1_BUNDLE["lexemes"] + A1_EXPANSION["lexemes"] + A0_BUNDLE["lexemes"]
 SV_TO_EN = {l["sv"]: l["en"] for l in ALL_LEXEMES}
 EN_TO_SV = {l["en"]: l["sv"] for l in ALL_LEXEMES}
 AUDIO_TO_SV: dict[str, str] = {}

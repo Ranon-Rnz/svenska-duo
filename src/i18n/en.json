@@ -31,7 +31,7 @@
       "sec0Subtitle": "Å, Ä, Ö, vowel length & tricky clusters",
       "sec1Badge": "A1",
       "sec1Title": "Section 1: A1 Foundation",
-      "sec1Subtitle": "112 core words, V2 order & everyday phrases",
+      "sec1Subtitle": "436 A1 words, V2 order, tenses & everyday Swedish",
       "sec2Title": "Section 2: A2 Elementary",
       "sec2Subtitle": "Past tense, subordinate clauses & travel",
       "sec3Title": "Section 3: B1 Intermediate",
@@ -162,6 +162,72 @@
         "caption": "Question words (Vad, Var, När, Vem, Hur) fill Slot 1 before the verb:",
         "leftBadge": "SLOT 1 + 2",
         "rightBadge": "SLOT 1 + 2"
+      },
+      "a1u5Def": {
+        "badge": "Definite Traps",
+        "title": "Drop the Extra 'e' on -el / -er / -or Nouns",
+        "caption": "Unstressed endings attach -n/-t cleanly without an extra vowel:",
+        "leftBadge": "EN (-n)",
+        "rightBadge": "ETT (-ret / -met)"
+      },
+      "a1u6Time": {
+        "badge": "Clock Trap",
+        "title": "'Halv sju' Means 6:30 (Halfway TO Seven!)",
+        "caption": "Swedish counts forward toward the next hour, just like 'half to seven':",
+        "s1Sub": "6:15 (kvart över sex)",
+        "s2Sub": "6:30 (halv sju)",
+        "s3Sub": "6:45 (kvart i sju)"
+      },
+      "a1u7Modals": {
+        "badge": "Modal + Infinitive",
+        "title": "Never Put 'att' After Modals",
+        "caption": "Use kan, ska, vill, måste + bare infinitive directly:",
+        "leftBadge": "MODAL",
+        "rightBadge": "NO 'att' + INF"
+      },
+      "a1u8Freq": {
+        "badge": "Adverb Position",
+        "title": "'alltid / ofta / aldrig' Sit After Verb #2",
+        "caption": "Frequency adverbs follow the finite verb (like inte); ibland can start:",
+        "s1Sub": "1. Subject",
+        "s2Sub": "2. Verb",
+        "s3Sub": "3. Adverb"
+      },
+      "a1u9Past": {
+        "badge": "Preteritum",
+        "title": "Specific Past Time Uses Preteritum",
+        "caption": "Markers like i går, i måndags, i somras pair with past tense (-ade/-de/-te):",
+        "leftBadge": "DÅ-ADVERB",
+        "rightBadge": "PAST VERB"
+      },
+      "a1u10Neg": {
+        "badge": "2-Verb Negation",
+        "title": "Two Verbs? Use 'inte någon', Never 'inte ingen'",
+        "caption": "Split negation between modal/auxiliary and object:",
+        "leftBadge": "1 VERB: ingen",
+        "rightBadge": "2 VERBS: inte någon"
+      },
+      "a1u11Perf": {
+        "badge": "Perfekt vs Preteritum",
+        "title": "Life Experience Uses 'har + supinum'",
+        "caption": "Use har + supine when time is open; use preteritum for a finished time:",
+        "leftBadge": "OPEN / EXPERIENCE",
+        "rightBadge": "FINISHED TIME"
+      },
+      "a1u12Part": {
+        "badge": "Phrasal Verbs",
+        "title": "Keep the Particle Together Before the Object",
+        "caption": "Stressed particles (in, ner, ihåg, på) come right before the object:",
+        "s1Sub": "Verb",
+        "s2Sub": "Particle",
+        "s3Sub": "Object"
+      },
+      "a1u13Synth": {
+        "badge": "4 Verb Forms",
+        "title": "Every Swedish Verb Has 4 Core Forms",
+        "caption": "Master Imperative, Present, Past, and Supine to unlock A2:",
+        "leftBadge": "GROUP 1 (-ar/-ade/-at)",
+        "rightBadge": "GROUP 2 (-er/-de/-t)"
       }
     }
   },
@@ -291,7 +357,7 @@
     "enEttCard": {
       "title": "En / Ett Sprint",
       "cta": "60s Blitz",
-      "statsNew": "65 nouns ready",
+      "statsNew": "218 nouns ready",
       "statsTrained": "Best {{best}} · {{accuracy}}%"
     },
     "enEttSprint": {
@@ -323,7 +389,7 @@
     "v2Card": {
       "title": "V2 Word Order",
       "cta": "Start V2",
-      "statsNew": "18 V2 drills ready",
+      "statsNew": "40 V2 drills ready",
       "statsTrained": "Best {{accuracy}}% acc."
     },
     "v2Trainer": {

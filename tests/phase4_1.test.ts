@@ -31,6 +31,9 @@ const A0_BUNDLE = JSON.parse(
 const A1_BUNDLE = JSON.parse(
   readFileSync(join(REPO_ROOT, 'src/data/curriculum/section-a1-starter.json'), 'utf-8'),
 ) as CurriculumBundle
+const A1_EXPANSION_BUNDLE = JSON.parse(
+  readFileSync(join(REPO_ROOT, 'src/data/curriculum/section-a1-expansion.json'), 'utf-8'),
+) as CurriculumBundle
 const V2_DRILLS = JSON.parse(
   readFileSync(join(REPO_ROOT, 'src/data/curriculum/v2-drills.json'), 'utf-8'),
 ) as V2DrillItem[]
@@ -39,6 +42,7 @@ const WORD_AUDIO_MAP = JSON.parse(
 ) as Record<string, string>
 
 const ALL_LEXEMES: Lexeme[] = [...A1_BUNDLE.lexemes, ...A0_BUNDLE.lexemes]
+const EXPANDED_LEXEMES: Lexeme[] = [...ALL_LEXEMES, ...A1_EXPANSION_BUNDLE.lexemes]
 
 function flattenKeys(
   obj: Record<string, unknown>,
@@ -313,13 +317,13 @@ test('En / Ett Sprint noun pool, article stripping, queue variety, and XP scorin
   assert.equal(computeEnEttRoundXp(10, 10), 25)
 })
 
-test('V2 Word-Order Trainer validates 18 drills, offline MP3 assets, and inversion mistakes', () => {
-  assert.equal(V2_DRILLS.length, 18)
+test('V2 Word-Order Trainer validates 40 drills, offline MP3 assets, and inversion mistakes', () => {
+  assert.equal(V2_DRILLS.length, 40)
 
   const knownAudioKeys = new Set<string>(
     Object.keys(WORD_AUDIO_MAP).map((k) => normalizeV2Token(k)),
   )
-  for (const lex of ALL_LEXEMES) {
+  for (const lex of EXPANDED_LEXEMES) {
     knownAudioKeys.add(normalizeV2Token(lex.sv))
     knownAudioKeys.add(normalizeV2Token(stripSwedishArticle(lex.sv)))
     knownAudioKeys.add(normalizeV2Token(lex.sv.replace(/^att\s+/i, '')))

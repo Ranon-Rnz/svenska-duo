@@ -29,8 +29,13 @@ A1_BUNDLE = json.loads(
         encoding="utf-8"
     )
 )
-ALL_LEXEMES = A1_BUNDLE["lexemes"] + A0_BUNDLE["lexemes"]
-ALL_PAIRS = A1_BUNDLE["minimalPairs"] + A0_BUNDLE["minimalPairs"]
+A1_EXPANSION = json.loads(
+    (REPO_ROOT / "src/data/curriculum/section-a1-expansion.json").read_text(
+        encoding="utf-8"
+    )
+)
+ALL_LEXEMES = A1_BUNDLE["lexemes"] + A1_EXPANSION["lexemes"] + A0_BUNDLE["lexemes"]
+ALL_PAIRS = A1_BUNDLE["minimalPairs"] + A1_EXPANSION["minimalPairs"] + A0_BUNDLE["minimalPairs"]
 
 SV_TO_EN = {l["sv"]: l["en"] for l in ALL_LEXEMES}
 EN_TO_SV = {l["en"]: l["sv"] for l in ALL_LEXEMES}
@@ -471,7 +476,7 @@ def run_phase3a_verification() -> None:
             # 3. Instant-Rate Anki Flashcards (1-tap rating before Show Answer + tap-to-flip)
             page.get_by_role("link", name="Review").click()
             page.get_by_text("Minimal Pairs Ear Trainer").wait_for(timeout=5000)
-            page.get_by_text("16 pairs ready").wait_for(timeout=5000)
+            page.get_by_text("28 pairs ready").wait_for(timeout=5000)
             assert_no_horizontal_overflow(page, "Review Dark")
             assert_tap_targets(page, "Review Dark")
             page.screenshot(path=str(SHOT_DIR / "03-review-hub-dark.png"))
@@ -550,7 +555,7 @@ def run_phase3a_verification() -> None:
             page.get_by_role("button", name="Back to Review").click()
 
             # Verify persisted accuracy appears on ReviewPage card
-            page.get_by_text("16 pairs · 90% accuracy").wait_for(timeout=5000)
+            page.get_by_text("28 pairs · 90% accuracy").wait_for(timeout=5000)
 
             browser.close()
 

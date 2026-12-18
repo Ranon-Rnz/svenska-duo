@@ -45,6 +45,7 @@ class PhraseChunk(BaseModel):
     id: str = Field(min_length=1)
     sv: str = Field(min_length=1)
     en: str = Field(min_length=1)
+    ru: str | None = None
     audioFile: str = Field(pattern=r"^[a-z0-9][a-z0-9\-]*\.mp3$")
 
 
@@ -67,8 +68,11 @@ class Lexeme(BaseModel):
 class GuidebookTip(BaseModel):
     id: str = Field(min_length=1)
     title: str = Field(min_length=1)
+    titleRu: str | None = None
     summary: str = Field(min_length=1)
+    summaryRu: str | None = None
     ruleBullets: list[str] = Field(min_length=1)
+    ruleBulletsRu: list[str] | None = None
     examples: list[PhraseChunk] = Field(min_length=1)
 
 

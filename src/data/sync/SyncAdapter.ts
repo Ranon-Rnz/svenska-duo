@@ -1,3 +1,4 @@
+import { reconcileLessonProgress } from '../../core/exercises/exerciseEngine'
 import {
   computeMasteryBucket,
   computeStrengthPercent,
@@ -21,7 +22,13 @@ import type {
   UserStats,
   V2Stats,
 } from '../../core/types/domain'
-import { MERGED_CURRICULUM_BUNDLE } from '../curriculum/curriculumRegistry'
+import {
+  MERGED_CURRICULUM_BUNDLE,
+  MERGED_LEXEMES,
+  MERGED_MINIMAL_PAIRS,
+  MERGED_NODES,
+  MERGED_UNITS,
+} from '../curriculum/curriculumRegistry'
 import { db } from '../db'
 import { useAppStore } from '../stores/useAppStore'
 import { getSupabaseClient } from './supabaseClient'
@@ -639,15 +646,22 @@ export class LocalOnlySyncAdapter implements SyncAdapter {
         if (snapshot.units && snapshot.units.length > 0) {
           await db.units.bulkPut(snapshot.units)
         }
+        await db.units.bulkPut(MERGED_UNITS)
+
         if (snapshot.lessonNodes && snapshot.lessonNodes.length > 0) {
           await db.lessonNodes.bulkPut(snapshot.lessonNodes)
         }
+        await db.lessonNodes.bulkPut(MERGED_NODES)
+
         if (snapshot.minimalPairs && snapshot.minimalPairs.length > 0) {
           await db.minimalPairs.bulkPut(snapshot.minimalPairs)
         }
+        await db.minimalPairs.bulkPut(MERGED_MINIMAL_PAIRS)
+
         if (snapshot.lexemes.length > 0 && snapshot.version >= 2) {
           await db.lexemes.bulkPut(snapshot.lexemes)
         }
+        await db.lexemes.bulkPut(MERGED_LEXEMES)
 
         await db.fsrsCards.clear()
         if (snapshot.fsrsCards.length > 0) {
@@ -680,7 +694,21 @@ export class LocalOnlySyncAdapter implements SyncAdapter {
           if (snapshot.version >= 2) {
             await db.lessonProgress.clear()
           }
-          await db.lessonProgress.bulkPut(normalizedProgress)
+          const reconciled = reconcileLessonProgress(
+            normalizedProgress,
+            MERGED_UNITS,
+            MERGED_NODES,
+          )
+          const reconciledMap = new Map(
+            normalizedProgress.map((row) => [row.nodeId, row]),
+          )
+          for (const delId of reconciled.deleteIds) {
+            reconciledMap.delete(delId)
+          }
+          for (const upRow of reconciled.upsertRows) {
+            reconciledMap.set(upRow.nodeId, upRow)
+          }
+          await db.lessonProgress.bulkPut([...reconciledMap.values()])
         }
 
         if (snapshot.userStats) {

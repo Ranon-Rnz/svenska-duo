@@ -25,7 +25,8 @@ export interface GuidebookModalProps {
 }
 
 export function GuidebookModal({ unit, onClose }: GuidebookModalProps) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const isRu = i18n.language.toLowerCase().startsWith('ru')
   const dialogRef = useRef<HTMLDialogElement>(null)
   const pressedOutsideRef = useRef(false)
   const [activeAudioId, setActiveAudioId] = useState<string | null>(null)
@@ -225,7 +226,16 @@ export function GuidebookModal({ unit, onClose }: GuidebookModalProps) {
                 </div>
               )}
 
-            {unit.guidebook.map((tip, idx) => (
+            {unit.guidebook.map((tip, idx) => {
+              const tipTitle = isRu ? (tip.titleRu ?? tip.title) : tip.title
+              const tipSummary = isRu ? (tip.summaryRu ?? tip.summary) : tip.summary
+              const tipBullets = isRu
+                ? (tip.ruleBulletsRu && tip.ruleBulletsRu.length > 0
+                    ? tip.ruleBulletsRu
+                    : tip.ruleBullets)
+                : tip.ruleBullets
+
+              return (
               <DuoCard key={tip.id} className="space-y-2.5">
                 <h2
                   className={cn(
@@ -233,13 +243,13 @@ export function GuidebookModal({ unit, onClose }: GuidebookModalProps) {
                     idx % 2 === 0 ? 'text-duo-purple' : 'text-duo-blue',
                   )}
                 >
-                  {tip.title}
+                  {tipTitle}
                 </h2>
                 <p className="text-sm leading-relaxed text-[#4B4B4B] dark:text-[#D9E2E6]">
-                  {tip.summary}
+                  {tipSummary}
                 </p>
                 <ul className="list-disc space-y-1 pl-4 text-xs leading-relaxed font-semibold text-[#5A5A5A] dark:text-[#C5D1D8]">
-                  {tip.ruleBullets.map((bullet) => (
+                  {tipBullets.map((bullet) => (
                     <li key={bullet}>{bullet}</li>
                   ))}
                 </ul>
@@ -252,6 +262,7 @@ export function GuidebookModal({ unit, onClose }: GuidebookModalProps) {
                     {tip.examples.map((ex) => {
                       const normalActive = activeAudioId === `${ex.id}-normal`
                       const slowActive = activeAudioId === `${ex.id}-slow`
+                      const exampleTranslation = isRu ? (ex.ru ?? ex.en) : ex.en
                       return (
                         <div
                           key={ex.id}
@@ -262,7 +273,7 @@ export function GuidebookModal({ unit, onClose }: GuidebookModalProps) {
                               {ex.sv}
                             </p>
                             <p className="text-xs font-semibold text-[#777777] dark:text-[#AFAFAF]">
-                              {ex.en}
+                              {exampleTranslation}
                             </p>
                           </div>
                           <div className="flex shrink-0 items-center gap-1.5">
@@ -303,7 +314,8 @@ export function GuidebookModal({ unit, onClose }: GuidebookModalProps) {
                   </div>
                 )}
               </DuoCard>
-            ))}
+              )
+            })}
           </div>
 
           <div className="mt-5">

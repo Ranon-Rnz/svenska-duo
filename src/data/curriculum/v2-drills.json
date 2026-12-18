@@ -4,7 +4,12 @@
     "neutralSv": "Jag dricker kaffe idag.",
     "frontedStarter": "Idag ...",
     "targetSv": "Idag dricker jag kaffe.",
-    "targetTokens": ["Idag", "dricker", "jag", "kaffe"],
+    "targetTokens": [
+      "Idag",
+      "dricker",
+      "jag",
+      "kaffe"
+    ],
     "en": "Today I drink coffee.",
     "slots": {
       "slot1": "Idag",
@@ -19,7 +24,13 @@
     "neutralSv": "Vi äter frukost på morgonen.",
     "frontedStarter": "På morgonen ...",
     "targetSv": "På morgonen äter vi frukost.",
-    "targetTokens": ["På", "morgonen", "äter", "vi", "frukost"],
+    "targetTokens": [
+      "På",
+      "morgonen",
+      "äter",
+      "vi",
+      "frukost"
+    ],
     "en": "In the morning we eat breakfast.",
     "slots": {
       "slot1": "På morgonen",
@@ -34,7 +45,13 @@
     "neutralSv": "Hon läser en bok nu.",
     "frontedStarter": "Nu ...",
     "targetSv": "Nu läser hon en bok.",
-    "targetTokens": ["Nu", "läser", "hon", "en", "bok"],
+    "targetTokens": [
+      "Nu",
+      "läser",
+      "hon",
+      "en",
+      "bok"
+    ],
     "en": "Now she is reading a book.",
     "slots": {
       "slot1": "Nu",
@@ -49,7 +66,13 @@
     "neutralSv": "Han skriver ett brev ikväll.",
     "frontedStarter": "Ikväll ...",
     "targetSv": "Ikväll skriver han ett brev.",
-    "targetTokens": ["Ikväll", "skriver", "han", "ett", "brev"],
+    "targetTokens": [
+      "Ikväll",
+      "skriver",
+      "han",
+      "ett",
+      "brev"
+    ],
     "en": "Tonight he is writing a letter.",
     "slots": {
       "slot1": "Ikväll",
@@ -64,7 +87,13 @@
     "neutralSv": "De bor i Sverige nu.",
     "frontedStarter": "I Sverige ...",
     "targetSv": "I Sverige bor de nu.",
-    "targetTokens": ["I", "Sverige", "bor", "de", "nu"],
+    "targetTokens": [
+      "I",
+      "Sverige",
+      "bor",
+      "de",
+      "nu"
+    ],
     "en": "In Sweden they live now.",
     "slots": {
       "slot1": "I Sverige",
@@ -79,7 +108,12 @@
     "neutralSv": "Jag arbetar hemma imorgon.",
     "frontedStarter": "Imorgon ...",
     "targetSv": "Imorgon arbetar jag hemma.",
-    "targetTokens": ["Imorgon", "arbetar", "jag", "hemma"],
+    "targetTokens": [
+      "Imorgon",
+      "arbetar",
+      "jag",
+      "hemma"
+    ],
     "en": "Tomorrow I work at home.",
     "slots": {
       "slot1": "Imorgon",
@@ -94,7 +128,12 @@
     "neutralSv": "Vi lagar soppa hemma.",
     "frontedStarter": "Hemma ...",
     "targetSv": "Hemma lagar vi soppa.",
-    "targetTokens": ["Hemma", "lagar", "vi", "soppa"],
+    "targetTokens": [
+      "Hemma",
+      "lagar",
+      "vi",
+      "soppa"
+    ],
     "en": "At home we cook soup.",
     "slots": {
       "slot1": "Hemma",
@@ -109,7 +148,12 @@
     "neutralSv": "Du kommer hem imorgon.",
     "frontedStarter": "Imorgon ...",
     "targetSv": "Imorgon kommer du hem.",
-    "targetTokens": ["Imorgon", "kommer", "du", "hem"],
+    "targetTokens": [
+      "Imorgon",
+      "kommer",
+      "du",
+      "hem"
+    ],
     "en": "Tomorrow you are coming home.",
     "slots": {
       "slot1": "Imorgon",
@@ -124,7 +168,12 @@
     "neutralSv": "Jag pratar svenska ofta.",
     "frontedStarter": "Ofta ...",
     "targetSv": "Ofta pratar jag svenska.",
-    "targetTokens": ["Ofta", "pratar", "jag", "svenska"],
+    "targetTokens": [
+      "Ofta",
+      "pratar",
+      "jag",
+      "svenska"
+    ],
     "en": "Often I speak Swedish.",
     "slots": {
       "slot1": "Ofta",
@@ -139,7 +188,14 @@
     "neutralSv": "Vi köper bröd och mjölk idag.",
     "frontedStarter": "Idag ...",
     "targetSv": "Idag köper vi bröd och mjölk.",
-    "targetTokens": ["Idag", "köper", "vi", "bröd", "och", "mjölk"],
+    "targetTokens": [
+      "Idag",
+      "köper",
+      "vi",
+      "bröd",
+      "och",
+      "mjölk"
+    ],
     "en": "Today we buy bread and milk.",
     "slots": {
       "slot1": "Idag",
@@ -154,7 +210,12 @@
     "neutralSv": "Hon sover gott ikväll.",
     "frontedStarter": "Ikväll ...",
     "targetSv": "Ikväll sover hon gott.",
-    "targetTokens": ["Ikväll", "sover", "hon", "gott"],
+    "targetTokens": [
+      "Ikväll",
+      "sover",
+      "hon",
+      "gott"
+    ],
     "en": "Tonight she sleeps well.",
     "slots": {
       "slot1": "Ikväll",
@@ -169,7 +230,12 @@
     "neutralSv": "Jag förstår svenska nu.",
     "frontedStarter": "Nu ...",
     "targetSv": "Nu förstår jag svenska.",
-    "targetTokens": ["Nu", "förstår", "jag", "svenska"],
+    "targetTokens": [
+      "Nu",
+      "förstår",
+      "jag",
+      "svenska"
+    ],
     "en": "Now I understand Swedish.",
     "slots": {
       "slot1": "Nu",
@@ -184,7 +250,13 @@
     "neutralSv": "Ni dricker te på kvällen.",
     "frontedStarter": "På kvällen ...",
     "targetSv": "På kvällen dricker ni te.",
-    "targetTokens": ["På", "kvällen", "dricker", "ni", "te"],
+    "targetTokens": [
+      "På",
+      "kvällen",
+      "dricker",
+      "ni",
+      "te"
+    ],
     "en": "In the evening you drink tea.",
     "slots": {
       "slot1": "På kvällen",
@@ -199,7 +271,13 @@
     "neutralSv": "De läser tidningen på morgonen.",
     "frontedStarter": "På morgonen ...",
     "targetSv": "På morgonen läser de tidningen.",
-    "targetTokens": ["På", "morgonen", "läser", "de", "tidningen"],
+    "targetTokens": [
+      "På",
+      "morgonen",
+      "läser",
+      "de",
+      "tidningen"
+    ],
     "en": "In the morning they read the newspaper.",
     "slots": {
       "slot1": "På morgonen",
@@ -214,7 +292,14 @@
     "neutralSv": "Han äter fisk och potatis idag.",
     "frontedStarter": "Idag ...",
     "targetSv": "Idag äter han fisk och potatis.",
-    "targetTokens": ["Idag", "äter", "han", "fisk", "och", "potatis"],
+    "targetTokens": [
+      "Idag",
+      "äter",
+      "han",
+      "fisk",
+      "och",
+      "potatis"
+    ],
     "en": "Today he eats fish and potatoes.",
     "slots": {
       "slot1": "Idag",
@@ -229,7 +314,12 @@
     "neutralSv": "Jag betalar kaffet nu.",
     "frontedStarter": "Nu ...",
     "targetSv": "Nu betalar jag kaffet.",
-    "targetTokens": ["Nu", "betalar", "jag", "kaffet"],
+    "targetTokens": [
+      "Nu",
+      "betalar",
+      "jag",
+      "kaffet"
+    ],
     "en": "Now I am paying for the coffee.",
     "slots": {
       "slot1": "Nu",
@@ -244,7 +334,14 @@
     "neutralSv": "Vi ser en stor hund där.",
     "frontedStarter": "Där ...",
     "targetSv": "Där ser vi en stor hund.",
-    "targetTokens": ["Där", "ser", "vi", "en", "stor", "hund"],
+    "targetTokens": [
+      "Där",
+      "ser",
+      "vi",
+      "en",
+      "stor",
+      "hund"
+    ],
     "en": "There we see a big dog.",
     "slots": {
       "slot1": "Där",
@@ -259,7 +356,13 @@
     "neutralSv": "Hon hör en katt här.",
     "frontedStarter": "Här ...",
     "targetSv": "Här hör hon en katt.",
-    "targetTokens": ["Här", "hör", "hon", "en", "katt"],
+    "targetTokens": [
+      "Här",
+      "hör",
+      "hon",
+      "en",
+      "katt"
+    ],
     "en": "Here she hears a cat.",
     "slots": {
       "slot1": "Här",
@@ -268,5 +371,494 @@
       "rest": "en katt"
     },
     "audioFile": "v2-18.mp3"
+  },
+  {
+    "id": "v2-19",
+    "neutralSv": "Jag kan inte komma ikväll.",
+    "frontedStarter": "Ikväll ...",
+    "targetSv": "Ikväll kan jag inte komma.",
+    "targetTokens": [
+      "Ikväll",
+      "kan",
+      "jag",
+      "inte",
+      "komma"
+    ],
+    "en": "Tonight I cannot come.",
+    "slots": {
+      "slot1": "Ikväll",
+      "slot2Verb": "kan",
+      "slot3Subject": "jag",
+      "rest": "inte komma"
+    },
+    "audioFile": "v2-19.mp3"
+  },
+  {
+    "id": "v2-20",
+    "neutralSv": "Vi behöver inte packa idag.",
+    "frontedStarter": "Idag ...",
+    "targetSv": "Idag behöver vi inte packa.",
+    "targetTokens": [
+      "Idag",
+      "behöver",
+      "vi",
+      "inte",
+      "packa"
+    ],
+    "en": "Today we do not need to pack.",
+    "slots": {
+      "slot1": "Idag",
+      "slot2Verb": "behöver",
+      "slot3Subject": "vi",
+      "rest": "inte packa"
+    },
+    "audioFile": "v2-20.mp3"
+  },
+  {
+    "id": "v2-21",
+    "neutralSv": "Hon får inte glömma passet på resan.",
+    "frontedStarter": "På resan ...",
+    "targetSv": "På resan får hon inte glömma passet.",
+    "targetTokens": [
+      "På",
+      "resan",
+      "får",
+      "hon",
+      "inte",
+      "glömma",
+      "passet"
+    ],
+    "en": "On the trip she must not forget the passport.",
+    "slots": {
+      "slot1": "På resan",
+      "slot2Verb": "får",
+      "slot3Subject": "hon",
+      "rest": "inte glömma passet"
+    },
+    "audioFile": "v2-21.mp3"
+  },
+  {
+    "id": "v2-22",
+    "neutralSv": "Jag orkar inte gå till stationen nu.",
+    "frontedStarter": "Nu ...",
+    "targetSv": "Nu orkar jag inte gå till stationen.",
+    "targetTokens": [
+      "Nu",
+      "orkar",
+      "jag",
+      "inte",
+      "gå",
+      "till",
+      "stationen"
+    ],
+    "en": "Now I do not have the energy to walk to the station.",
+    "slots": {
+      "slot1": "Nu",
+      "slot2Verb": "orkar",
+      "slot3Subject": "jag",
+      "rest": "inte gå till stationen"
+    },
+    "audioFile": "v2-22.mp3"
+  },
+  {
+    "id": "v2-23",
+    "neutralSv": "Vi hinner inte byta tåg där.",
+    "frontedStarter": "Där ...",
+    "targetSv": "Där hinner vi inte byta tåg.",
+    "targetTokens": [
+      "Där",
+      "hinner",
+      "vi",
+      "inte",
+      "byta",
+      "tåg"
+    ],
+    "en": "There we do not have time to change trains.",
+    "slots": {
+      "slot1": "Där",
+      "slot2Verb": "hinner",
+      "slot3Subject": "vi",
+      "rest": "inte byta tåg"
+    },
+    "audioFile": "v2-23.mp3"
+  },
+  {
+    "id": "v2-24",
+    "neutralSv": "Vi åkte till Gotland i somras.",
+    "frontedStarter": "I somras ...",
+    "targetSv": "I somras åkte vi till Gotland.",
+    "targetTokens": [
+      "I",
+      "somras",
+      "åkte",
+      "vi",
+      "till",
+      "Gotland"
+    ],
+    "en": "Last summer we went to Gotland.",
+    "slots": {
+      "slot1": "I somras",
+      "slot2Verb": "åkte",
+      "slot3Subject": "vi",
+      "rest": "till Gotland"
+    },
+    "audioFile": "v2-24.mp3"
+  },
+  {
+    "id": "v2-25",
+    "neutralSv": "Jag bokade ett hotell igår.",
+    "frontedStarter": "Igår ...",
+    "targetSv": "Igår bokade jag ett hotell.",
+    "targetTokens": [
+      "Igår",
+      "bokade",
+      "jag",
+      "ett",
+      "hotell"
+    ],
+    "en": "Yesterday I booked a hotel.",
+    "slots": {
+      "slot1": "Igår",
+      "slot2Verb": "bokade",
+      "slot3Subject": "jag",
+      "rest": "ett hotell"
+    },
+    "audioFile": "v2-25.mp3"
+  },
+  {
+    "id": "v2-26",
+    "neutralSv": "Det regnade mycket i höstas.",
+    "frontedStarter": "I höstas ...",
+    "targetSv": "I höstas regnade det mycket.",
+    "targetTokens": [
+      "I",
+      "höstas",
+      "regnade",
+      "det",
+      "mycket"
+    ],
+    "en": "Last autumn it rained a lot.",
+    "slots": {
+      "slot1": "I höstas",
+      "slot2Verb": "regnade",
+      "slot3Subject": "det",
+      "rest": "mycket"
+    },
+    "audioFile": "v2-26.mp3"
+  },
+  {
+    "id": "v2-27",
+    "neutralSv": "Hon köpte en ny cykel förra veckan.",
+    "frontedStarter": "Förra veckan ...",
+    "targetSv": "Förra veckan köpte hon en ny cykel.",
+    "targetTokens": [
+      "Förra",
+      "veckan",
+      "köpte",
+      "hon",
+      "en",
+      "ny",
+      "cykel"
+    ],
+    "en": "Last week she bought a new bicycle.",
+    "slots": {
+      "slot1": "Förra veckan",
+      "slot2Verb": "köpte",
+      "slot3Subject": "hon",
+      "rest": "en ny cykel"
+    },
+    "audioFile": "v2-27.mp3"
+  },
+  {
+    "id": "v2-28",
+    "neutralSv": "De flyttade till Malmö för två år sedan.",
+    "frontedStarter": "För två år sedan ...",
+    "targetSv": "För två år sedan flyttade de till Malmö.",
+    "targetTokens": [
+      "För",
+      "två",
+      "år",
+      "sedan",
+      "flyttade",
+      "de",
+      "till",
+      "Malmö"
+    ],
+    "en": "Two years ago they moved to Malmö.",
+    "slots": {
+      "slot1": "För två år sedan",
+      "slot2Verb": "flyttade",
+      "slot3Subject": "de",
+      "rest": "till Malmö"
+    },
+    "audioFile": "v2-28.mp3"
+  },
+  {
+    "id": "v2-29",
+    "neutralSv": "Jag måste komma ihåg boken imorgon.",
+    "frontedStarter": "Imorgon ...",
+    "targetSv": "Imorgon måste jag komma ihåg boken.",
+    "targetTokens": [
+      "Imorgon",
+      "måste",
+      "jag",
+      "komma",
+      "ihåg",
+      "boken"
+    ],
+    "en": "Tomorrow I must remember the book.",
+    "slots": {
+      "slot1": "Imorgon",
+      "slot2Verb": "måste",
+      "slot3Subject": "jag",
+      "rest": "komma ihåg boken"
+    },
+    "audioFile": "v2-29.mp3"
+  },
+  {
+    "id": "v2-30",
+    "neutralSv": "Vi checkar in väskorna på flygplatsen.",
+    "frontedStarter": "På flygplatsen ...",
+    "targetSv": "På flygplatsen checkar vi in väskorna.",
+    "targetTokens": [
+      "På",
+      "flygplatsen",
+      "checkar",
+      "vi",
+      "in",
+      "väskorna"
+    ],
+    "en": "At the airport we check in the bags.",
+    "slots": {
+      "slot1": "På flygplatsen",
+      "slot2Verb": "checkar",
+      "slot3Subject": "vi",
+      "rest": "in väskorna"
+    },
+    "audioFile": "v2-30.mp3"
+  },
+  {
+    "id": "v2-31",
+    "neutralSv": "Han laddar ner biljetten nu.",
+    "frontedStarter": "Nu ...",
+    "targetSv": "Nu laddar han ner biljetten.",
+    "targetTokens": [
+      "Nu",
+      "laddar",
+      "han",
+      "ner",
+      "biljetten"
+    ],
+    "en": "Now he is downloading the ticket.",
+    "slots": {
+      "slot1": "Nu",
+      "slot2Verb": "laddar",
+      "slot3Subject": "han",
+      "rest": "ner biljetten"
+    },
+    "audioFile": "v2-31.mp3"
+  },
+  {
+    "id": "v2-32",
+    "neutralSv": "Vi hälsar på mormor på söndag.",
+    "frontedStarter": "På söndag ...",
+    "targetSv": "På söndag hälsar vi på mormor.",
+    "targetTokens": [
+      "På",
+      "söndag",
+      "hälsar",
+      "vi",
+      "på",
+      "mormor"
+    ],
+    "en": "On Sunday we are visiting grandmother.",
+    "slots": {
+      "slot1": "På söndag",
+      "slot2Verb": "hälsar",
+      "slot3Subject": "vi",
+      "rest": "på mormor"
+    },
+    "audioFile": "v2-32.mp3"
+  },
+  {
+    "id": "v2-33",
+    "neutralSv": "Tåget går till Lund om tio minuter.",
+    "frontedStarter": "Om tio minuter ...",
+    "targetSv": "Om tio minuter går tåget till Lund.",
+    "targetTokens": [
+      "Om",
+      "tio",
+      "minuter",
+      "går",
+      "tåget",
+      "till",
+      "Lund"
+    ],
+    "en": "In ten minutes the train leaves for Lund.",
+    "slots": {
+      "slot1": "Om tio minuter",
+      "slot2Verb": "går",
+      "slot3Subject": "tåget",
+      "rest": "till Lund"
+    },
+    "audioFile": "v2-33.mp3"
+  },
+  {
+    "id": "v2-34",
+    "neutralSv": "Bussen kommer till centrum om en kvart.",
+    "frontedStarter": "Om en kvart ...",
+    "targetSv": "Om en kvart kommer bussen till centrum.",
+    "targetTokens": [
+      "Om",
+      "en",
+      "kvart",
+      "kommer",
+      "bussen",
+      "till",
+      "centrum"
+    ],
+    "en": "In fifteen minutes the bus arrives downtown.",
+    "slots": {
+      "slot1": "Om en kvart",
+      "slot2Verb": "kommer",
+      "slot3Subject": "bussen",
+      "rest": "till centrum"
+    },
+    "audioFile": "v2-34.mp3"
+  },
+  {
+    "id": "v2-35",
+    "neutralSv": "Färjan gick från ön för en timme sedan.",
+    "frontedStarter": "För en timme sedan ...",
+    "targetSv": "För en timme sedan gick färjan från ön.",
+    "targetTokens": [
+      "För",
+      "en",
+      "timme",
+      "sedan",
+      "gick",
+      "färjan",
+      "från",
+      "ön"
+    ],
+    "en": "An hour ago the ferry left the island.",
+    "slots": {
+      "slot1": "För en timme sedan",
+      "slot2Verb": "gick",
+      "slot3Subject": "färjan",
+      "rest": "från ön"
+    },
+    "audioFile": "v2-35.mp3"
+  },
+  {
+    "id": "v2-36",
+    "neutralSv": "Jag fyller år den tredje maj.",
+    "frontedStarter": "Den tredje maj ...",
+    "targetSv": "Den tredje maj fyller jag år.",
+    "targetTokens": [
+      "Den",
+      "tredje",
+      "maj",
+      "fyller",
+      "jag",
+      "år"
+    ],
+    "en": "On the third of May is my birthday.",
+    "slots": {
+      "slot1": "Den tredje maj",
+      "slot2Verb": "fyller",
+      "slot3Subject": "jag",
+      "rest": "år"
+    },
+    "audioFile": "v2-36.mp3"
+  },
+  {
+    "id": "v2-37",
+    "neutralSv": "Det snöar mycket här på vintern.",
+    "frontedStarter": "På vintern ...",
+    "targetSv": "På vintern snöar det mycket här.",
+    "targetTokens": [
+      "På",
+      "vintern",
+      "snöar",
+      "det",
+      "mycket",
+      "här"
+    ],
+    "en": "In winter it snows a lot here.",
+    "slots": {
+      "slot1": "På vintern",
+      "slot2Verb": "snöar",
+      "slot3Subject": "det",
+      "rest": "mycket här"
+    },
+    "audioFile": "v2-37.mp3"
+  },
+  {
+    "id": "v2-38",
+    "neutralSv": "Det blåser kallt vid havet idag.",
+    "frontedStarter": "Idag ...",
+    "targetSv": "Idag blåser det kallt vid havet.",
+    "targetTokens": [
+      "Idag",
+      "blåser",
+      "det",
+      "kallt",
+      "vid",
+      "havet"
+    ],
+    "en": "Today it is blowing cold by the sea.",
+    "slots": {
+      "slot1": "Idag",
+      "slot2Verb": "blåser",
+      "slot3Subject": "det",
+      "rest": "kallt vid havet"
+    },
+    "audioFile": "v2-38.mp3"
+  },
+  {
+    "id": "v2-39",
+    "neutralSv": "Det är ofta soligt i södra Sverige.",
+    "frontedStarter": "I södra Sverige ...",
+    "targetSv": "I södra Sverige är det ofta soligt.",
+    "targetTokens": [
+      "I",
+      "södra",
+      "Sverige",
+      "är",
+      "det",
+      "ofta",
+      "soligt"
+    ],
+    "en": "In southern Sweden it is often sunny.",
+    "slots": {
+      "slot1": "I södra Sverige",
+      "slot2Verb": "är",
+      "slot3Subject": "det",
+      "rest": "ofta soligt"
+    },
+    "audioFile": "v2-39.mp3"
+  },
+  {
+    "id": "v2-40",
+    "neutralSv": "Vi åker skidor i fjällen ibland.",
+    "frontedStarter": "Ibland ...",
+    "targetSv": "Ibland åker vi skidor i fjällen.",
+    "targetTokens": [
+      "Ibland",
+      "åker",
+      "vi",
+      "skidor",
+      "i",
+      "fjällen"
+    ],
+    "en": "Sometimes we go skiing in the mountains.",
+    "slots": {
+      "slot1": "Ibland",
+      "slot2Verb": "åker",
+      "slot3Subject": "vi",
+      "rest": "skidor i fjällen"
+    },
+    "audioFile": "v2-40.mp3"
   }
 ]

@@ -1,6 +1,5 @@
 import {
-  getNodeTotalSteps,
-  resolveNodeStepsCompleted,
+  reconcileLessonProgress,
 } from '../../core/exercises/exerciseEngine'
 import {
   computeStreakFromReviewLogs,
@@ -13,7 +12,6 @@ import type {
   CourseUnit,
   FSRSCardRecord,
   LessonNodeSpec,
-  LessonProgress,
   Lexeme,
   MinimalPair,
   UserStats,
@@ -27,7 +25,7 @@ import {
 } from '../curriculum/curriculumRegistry'
 import { db } from '../db'
 
-export const CURRICULUM_VERSION = '2026-phase3b-v1'
+export const CURRICULUM_VERSION = '2026-phase4_2a-v1'
 
 export const STARTER_BUNDLE = MERGED_CURRICULUM_BUNDLE
 
@@ -112,93 +110,16 @@ async function runSeedCurriculum(): Promise<void> {
       }
 
       const existingProgress = await db.lessonProgress.toArray()
-      const progressByNode = new Map(
-        existingProgress.map((row) => [row.nodeId, row]),
+      const { deleteIds, upsertRows } = reconcileLessonProgress(
+        existingProgress,
+        STARTER_UNITS,
+        STARTER_NODES,
       )
-
-      // Migrate legacy Phase 0 node-1..node-6 progress and remove obsolete IDs.
-      const legacyNodeMap: Record<string, string> = {
-        'node-1': 'sec1-unit1-node1',
-        'node-2': 'sec1-unit1-node2',
-        'node-3': 'sec1-unit1-node3',
-        'node-4': 'sec1-unit1-node4',
-        'node-5': 'sec1-unit1-node5',
-        'node-6': 'sec1-unit1-node6',
+      if (deleteIds.length > 0) {
+        await db.lessonProgress.bulkDelete(deleteIds)
       }
-      const legacyIdsToDelete: string[] = []
-      const migratedProgress: LessonProgress[] = []
-      for (const row of existingProgress) {
-        const mappedId = legacyNodeMap[row.nodeId]
-        if (!mappedId) continue
-        legacyIdsToDelete.push(row.nodeId)
-        if (!progressByNode.has(mappedId)) {
-          const migrated: LessonProgress = { ...row, nodeId: mappedId }
-          progressByNode.set(mappedId, migrated)
-          migratedProgress.push(migrated)
-        }
-      }
-      if (legacyIdsToDelete.length > 0) {
-        await db.lessonProgress.bulkDelete(legacyIdsToDelete)
-      }
-      if (migratedProgress.length > 0) {
-        await db.lessonProgress.bulkPut(migratedProgress)
-      }
-
-      const migratedStepRows: LessonProgress[] = []
-      const nodeSpecById = new Map(STARTER_NODES.map((n) => [n.id, n]))
-      for (const [nodeId, row] of progressByNode.entries()) {
-        const spec = nodeSpecById.get(nodeId)
-        if (!spec) continue
-        const targetTotal = getNodeTotalSteps(spec.kind)
-        const expectedSteps = resolveNodeStepsCompleted(row, spec.kind)
-        if (
-          row.totalSteps !== targetTotal ||
-          row.stepsCompleted !== expectedSteps ||
-          row.completedCount !== expectedSteps
-        ) {
-          const upgraded: LessonProgress = {
-            ...row,
-            totalSteps: targetTotal,
-            stepsCompleted: expectedSteps,
-            completedCount: expectedSteps,
-          }
-          progressByNode.set(nodeId, upgraded)
-          migratedStepRows.push(upgraded)
-        }
-      }
-      if (migratedStepRows.length > 0) {
-        await db.lessonProgress.bulkPut(migratedStepRows)
-      }
-
-      const sec0HasAnyActiveOrCompleted = STARTER_NODES.some((node) => {
-        if (!node.unitId.startsWith('sec0-')) return false
-        const row = progressByNode.get(node.id)
-        return row?.status === 'active' || row?.status === 'completed'
-      })
-      const sec1HasAnyActiveOrCompleted = STARTER_NODES.some((node) => {
-        if (!node.unitId.startsWith('sec1-')) return false
-        const row = progressByNode.get(node.id)
-        return row?.status === 'active' || row?.status === 'completed'
-      })
-
-      const missingProgress: LessonProgress[] = []
-      for (const node of STARTER_NODES) {
-        if (progressByNode.has(node.id)) continue
-        const isInitialActive =
-          (!sec0HasAnyActiveOrCompleted && node.id === 'sec0-unit1-node1') ||
-          (!sec1HasAnyActiveOrCompleted && node.id === 'sec1-unit1-node1')
-        const targetTotal = getNodeTotalSteps(node.kind)
-        missingProgress.push({
-          nodeId: node.id,
-          unitId: node.unitId,
-          status: isInitialActive ? 'active' : 'locked',
-          completedCount: 0,
-          totalSteps: targetTotal,
-          stepsCompleted: 0,
-        })
-      }
-      if (missingProgress.length > 0) {
-        await db.lessonProgress.bulkPut(missingProgress)
+      if (upsertRows.length > 0) {
+        await db.lessonProgress.bulkPut(upsertRows)
       }
 
       // Seed Unit 1's first 10 words so Anki mode is immediately playable on launch.

@@ -32,14 +32,23 @@
                   "id": "gb-u0-1-ex1",
                   "sv": "Vi åker båt till ön.",
                   "en": "We travel by boat to the island.",
-                  "audioFile": "gb-u0-1-ex1.mp3"
+                  "audioFile": "gb-u0-1-ex1.mp3",
+                  "ru": "Мы плывём на лодке на остров."
                 },
                 {
                   "id": "gb-u0-1-ex2",
                   "sv": "En älg ser med ett öga.",
                   "en": "A moose sees with one eye.",
-                  "audioFile": "gb-u0-1-ex2.mp3"
+                  "audioFile": "gb-u0-1-ex2.mp3",
+                  "ru": "Лось видит одним глазом."
                 }
+              ],
+              "titleRu": "Три особые буквы: Å, Ä, Ö",
+              "summaryRu": "Å, Ä и Ö — это самостоятельные буквы в конце шведского алфавита, а не варианты A или O с диакритикой.",
+              "ruleBulletsRu": [
+                "Å звучит как глубокое «о» с округлёнными губами (как в англ. 'law': åka, båt).",
+                "Ä звучит как открытое «э» (как 'e' в 'bed' или 'ai' в 'air': älg, äta).",
+                "Ö звучит как русское «ё» без йота или нем. ö с округлёнными губами (öga, öra)."
               ]
             },
             {
@@ -56,14 +65,23 @@
                   "id": "gb-u0-1-ex3",
                   "sv": "Ett glas med kall glass.",
                   "en": "A glass with cold ice cream.",
-                  "audioFile": "gb-u0-1-ex3.mp3"
+                  "audioFile": "gb-u0-1-ex3.mp3",
+                  "ru": "Стакан с холодным мороженым."
                 },
                 {
                   "id": "gb-u0-1-ex4",
                   "sv": "Taket på vår villa är rött.",
                   "en": "The roof on our house is red.",
-                  "audioFile": "gb-u0-1-ex4.mp3"
+                  "audioFile": "gb-u0-1-ex4.mp3",
+                  "ru": "Крыша на нашей вилле красная."
                 }
+              ],
+              "titleRu": "Долгие и краткие гласные (удвоение согласных)",
+              "summaryRu": "В ударном слоге 1 согласная после гласной делает её ДОЛГОЙ, а 2 согласные делают гласную КРАТКОЙ и отрывистой.",
+              "ruleBulletsRu": [
+                "Долгая гласная + 1 согласная: glas (стакан), tak (крыша), mat (еда), vila (отдых).",
+                "Краткая гласная + 2 согласные: glass (мороженое), tack (спасибо), matt (усталый), villa (вилла).",
+                "Долгота звука полностью меняет смысл слова!"
               ]
             }
           ],
@@ -169,14 +187,22 @@
                   "id": "gb-u0-2-ex1",
                   "sv": "Vi har ett ljust kök.",
                   "en": "We have a bright kitchen.",
-                  "audioFile": "gb-u0-2-ex1.mp3"
+                  "audioFile": "gb-u0-2-ex1.mp3",
+                  "ru": "У нас светлая кухня."
                 },
                 {
                   "id": "gb-u0-2-ex2",
                   "sv": "Skolan ligger på vår gata.",
                   "en": "The school is on our street.",
-                  "audioFile": "gb-u0-2-ex2.mp3"
+                  "audioFile": "gb-u0-2-ex2.mp3",
+                  "ru": "Школа находится на нашей улице."
                 }
+              ],
+              "titleRu": "Твёрдые и мягкие гласные (K, G, SK)",
+              "summaryRu": "Гласная ПОСЛЕ k, g или sk определяет, как читается согласная — твёрдо или мягко.",
+              "ruleBulletsRu": [
+                "Перед твёрдыми гласными (a, o, u, å): k = /k/ (kaffe), g = /g/ (gata), sk = /sk/ (skola).",
+                "Перед мягкими гласными (e, i, y, ä, ö): k = /ɕ/ «ть/щ» (kök), g = /j/ «й» (gärna), sk = /ɧ/ «шх» (sked)."
               ]
             },
             {
@@ -193,14 +219,23 @@
                   "id": "gb-u0-2-ex3",
                   "sv": "Sju stjärnor lyser i natten.",
                   "en": "Seven stars shine in the night.",
-                  "audioFile": "gb-u0-2-ex3.mp3"
+                  "audioFile": "gb-u0-2-ex3.mp3",
+                  "ru": "Семь звёзд светят в ночи."
                 },
                 {
                   "id": "gb-u0-2-ex4",
                   "sv": "Han köper tjugo vita skjortor.",
                   "en": "He buys twenty white shirts.",
-                  "audioFile": "gb-u0-2-ex4.mp3"
+                  "audioFile": "gb-u0-2-ex4.mp3",
+                  "ru": "Он покупает двадцать белых рубашек."
                 }
+              ],
+              "titleRu": "Сложные сочетания: SJ, TJ и немая L (LJ)",
+              "summaryRu": "Шведские буквосочетания часто передают один слитный звук, а не отдельные согласные.",
+              "ruleBulletsRu": [
+                "SJ / SKJ / STJ дают воздушный шведский звук /ɧ/: sju (7), skjorta (рубашка), stjärna (звезда).",
+                "TJ и мягкое K дают чёткий звук /ɕ/ (мягкий «щ» у переднего нёба): tjugo (20), kök.",
+                "В сочетании LJ буква l не произносится — читается просто «й» /j/: ljus (светлый)."
               ]
             }
           ],

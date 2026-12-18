@@ -32,14 +32,23 @@
                   "id": "u1-gb-1-ex1",
                   "sv": "En hund dricker vatten i ett hus.",
                   "en": "A dog drinks water in a house.",
-                  "audioFile": "gb-u1-1-ex1.mp3"
+                  "audioFile": "gb-u1-1-ex1.mp3",
+                  "ru": "Собака пьёт воду в доме."
                 },
                 {
                   "id": "u1-gb-1-ex2",
                   "sv": "Ett barn läser en bok.",
                   "en": "A child is reading a book.",
-                  "audioFile": "gb-u1-1-ex2.mp3"
+                  "audioFile": "gb-u1-1-ex2.mp3",
+                  "ru": "Ребёнок читает книгу."
                 }
+              ],
+              "titleRu": "En и Ett (род существительных)",
+              "summaryRu": "Каждое шведское существительное относится к одному из двух родов: en-слова (~75%) или ett-слова (~25%).",
+              "ruleBulletsRu": [
+                "Всегда запоминайте слово вместе с неопределённым артиклем: en hund (собака) vs. ett hus (дом).",
+                "Люди и животные почти всегда en-слова (en man, en kvinna, en katt), но ett barn (ребёнок) — важное исключение с ett.",
+                "Неисчисляемые существительные тоже имеют род, который виден в определённой форме: vatten → vattnet (ett), kaffe → kaffet (ett)."
               ]
             },
             {
@@ -55,14 +64,22 @@
                   "id": "u1-gb-2-ex1",
                   "sv": "Hej! Jag heter Erik. Vad heter du?",
                   "en": "Hi! My name is Erik. What is your name?",
-                  "audioFile": "gb-u1-2-ex1.mp3"
+                  "audioFile": "gb-u1-2-ex1.mp3",
+                  "ru": "Привет! Меня зовут Эрик. Как тебя зовут?"
                 },
                 {
                   "id": "u1-gb-2-ex2",
                   "sv": "Varsågod, här är ditt kaffe.",
                   "en": "Here you go, here is your coffee.",
-                  "audioFile": "gb-u1-2-ex2.mp3"
+                  "audioFile": "gb-u1-2-ex2.mp3",
+                  "ru": "Пожалуйста, вот твой кофе."
                 }
+              ],
+              "titleRu": "Местоимения и повседневная вежливость",
+              "summaryRu": "В современном шведском языке ко всем в повседневной речи обращаются на «ты» — du.",
+              "ruleBulletsRu": [
+                "Личные местоимения: jag (я), du (ты), han (он), hon (она), vi (мы), ni (вы), de (они — читается «дом»).",
+                "Говорите hej в любое время дня, tack — «спасибо», а varsågod — когда передаёте что-то или отвечаете на tack."
               ]
             },
             {
@@ -79,8 +96,16 @@
                   "id": "u1-gb-3-ex1",
                   "sv": "Förlåt, var ligger kaféet?",
                   "en": "Sorry, where is the café?",
-                  "audioFile": "gb-u1-3-ex1.mp3"
+                  "audioFile": "gb-u1-3-ex1.mp3",
+                  "ru": "Извините, где находится кафе?"
                 }
+              ],
+              "titleRu": "Особые гласные шведского: Å, Ä, Ö",
+              "summaryRu": "Å, ä и ö — отдельные буквы в конце шведского алфавита, а не буквы a и o со значками.",
+              "ruleBulletsRu": [
+                "å звучит как глубокое «о» (hejdå, att gå).",
+                "ä звучит как открытое «э» (ett äpple, att äta).",
+                "ö — округлённый звук, похожий на «ё» без йота (bröd, mjölk)."
               ]
             }
           ],
@@ -246,14 +271,22 @@
                   "id": "u2-gb-1-ex1",
                   "sv": "Osten och brödet ligger på bordet.",
                   "en": "The cheese and the bread are on the table.",
-                  "audioFile": "gb-u2-1-ex1.mp3"
+                  "audioFile": "gb-u2-1-ex1.mp3",
+                  "ru": "Сыр и хлеб лежат на столе."
                 },
                 {
                   "id": "u2-gb-1-ex2",
                   "sv": "Mjölken är kall och kaffet är varmt.",
                   "en": "The milk is cold and the coffee is hot.",
-                  "audioFile": "gb-u2-1-ex2.mp3"
+                  "audioFile": "gb-u2-1-ex2.mp3",
+                  "ru": "Молоко холодное, а кофе горячий."
                 }
+              ],
+              "titleRu": "Определённый артикль клеится в конец (-en / -et)",
+              "summaryRu": "Шведский не ставит слово «the» перед существительным — определённый артикль присоединяется как суффикс.",
+              "ruleBulletsRu": [
+                "Для en-слов добавляйте -en (или -n после гласной): en ost → osten (сыр), en smörgås → smörgåsen.",
+                "Для ett-слов добавляйте -et (или -t после гласной): ett bröd → brödet (хлеб), ett äpple → äpplet."
               ]
             },
             {
@@ -270,14 +303,23 @@
                   "id": "u2-gb-2-ex1",
                   "sv": "Jag vill ha ett glas kallt vatten.",
                   "en": "I would like a glass of cold water.",
-                  "audioFile": "gb-u2-2-ex1.mp3"
+                  "audioFile": "gb-u2-2-ex1.mp3",
+                  "ru": "Я хотел бы стакан холодной воды."
                 },
                 {
                   "id": "u2-gb-2-ex2",
                   "sv": "Soppan är varm och väldigt god.",
                   "en": "The soup is warm and very tasty.",
-                  "audioFile": "gb-u2-2-ex2.mp3"
+                  "audioFile": "gb-u2-2-ex2.mp3",
+                  "ru": "Суп тёплый и очень вкусный."
                 }
+              ],
+              "titleRu": "Согласование прилагательных (god / gott / goda)",
+              "summaryRu": "Прилагательные согласуются по роду и числу с существительным, которое описывают.",
+              "ruleBulletsRu": [
+                "Базовая форма с en-словами: en god soppa (вкусный суп), varm mjölk.",
+                "Окончание -t с ett-словами: ett gott bröd (вкусный хлеб), kallt vatten, varmt te.",
+                "Окончание -a во множественном числе: goda äpplen (вкусные яблоки), varma smörgåsar."
               ]
             }
           ],
@@ -444,14 +486,23 @@
                   "id": "u3-gb-1-ex1",
                   "sv": "Jag pratar svenska och hon läser en bok.",
                   "en": "I speak Swedish and she reads a book.",
-                  "audioFile": "gb-u3-1-ex1.mp3"
+                  "audioFile": "gb-u3-1-ex1.mp3",
+                  "ru": "Я говорю по-шведски, а она читает книгу."
                 },
                 {
                   "id": "u3-gb-1-ex2",
                   "sv": "Vi bor i Sverige och arbetar här.",
                   "en": "We live in Sweden and work here.",
-                  "audioFile": "gb-u3-1-ex2.mp3"
+                  "audioFile": "gb-u3-1-ex2.mp3",
+                  "ru": "Мы живём в Швеции и работаем здесь."
                 }
+              ],
+              "titleRu": "Настоящее время — одна форма для всех лиц",
+              "summaryRu": "Шведские глаголы не спрягаются по лицам и числам — jag, du, han, vi и de используют одну и ту же форму.",
+              "ruleBulletsRu": [
+                "Группа 1 (-ar): att prata → jag/du/vi pratar; att arbeta → arbetar.",
+                "Группа 2 (-er): att läsa → läser; att skriva → skriver; att köpa → köper.",
+                "Группа 3 (-r) и неправильные: att bo → bor; att gå → går; att vara → är; att ha → har."
               ]
             },
             {
@@ -468,14 +519,23 @@
                   "id": "u3-gb-2-ex1",
                   "sv": "Idag dricker jag inte kaffe.",
                   "en": "Today I am not drinking coffee.",
-                  "audioFile": "gb-u3-2-ex1.mp3"
+                  "audioFile": "gb-u3-2-ex1.mp3",
+                  "ru": "Сегодня я не пью кофе."
                 },
                 {
                   "id": "u3-gb-2-ex2",
                   "sv": "Imorgon kommer hon till Stockholm.",
                   "en": "Tomorrow she is coming to Stockholm.",
-                  "audioFile": "gb-u3-2-ex2.mp3"
+                  "audioFile": "gb-u3-2-ex2.mp3",
+                  "ru": "Завтра она приезжает в Стокгольм."
                 }
+              ],
+              "titleRu": "Золотое правило V2 и отрицание 'inte'",
+              "summaryRu": "В шведском главном предложении личный глагол ВСЕГДА стоит на 2-м месте, а 'inte' — сразу после него.",
+              "ruleBulletsRu": [
+                "Прямой порядок: [Jag] (1) [dricker] (2) [inte] [kaffe].",
+                "Если на 1-м месте время или место, подлежащее уходит ПОСЛЕ глагола, чтобы глагол остался вторым: [Idag] (1) [arbetar] (2) [jag] inte.",
+                "Никогда не говорите *'Idag jag arbetar' — делайте инверсию подлежащего и глагола."
               ]
             }
           ],
@@ -642,14 +702,23 @@
                   "id": "u4-gb-1-ex1",
                   "sv": "Var bor din familj och när kommer ni?",
                   "en": "Where does your family live and when are you coming?",
-                  "audioFile": "gb-u4-1-ex1.mp3"
+                  "audioFile": "gb-u4-1-ex1.mp3",
+                  "ru": "Где живёт твоя семья и когда вы приедете?"
                 },
                 {
                   "id": "u4-gb-1-ex2",
                   "sv": "Vart ska ni gå ikväll?",
                   "en": "Where are you going tonight?",
-                  "audioFile": "gb-u4-1-ex2.mp3"
+                  "audioFile": "gb-u4-1-ex2.mp3",
+                  "ru": "Куда вы пойдёте сегодня вечером?"
                 }
+              ],
+              "titleRu": "Вопросительные слова и инверсия в да/нет-вопросах",
+              "summaryRu": "Специальные вопросы начинаются с вопросительного слова, за которым сразу идёт глагол (V2).",
+              "ruleBulletsRu": [
+                "Базовые вопросительные слова: vad (что), vem (кто), när (когда), varför (почему), hur (как).",
+                "Var спрашивает о месте (Var bor du? = Где ты живёшь?), а vart — о направлении (Vart går du? = Куда ты идёшь?).",
+                "Общие вопросы (да/нет) начинаются прямо с глагола: Dricker du kaffe? (Ты пьёшь кофе?)"
               ]
             },
             {
@@ -666,14 +735,23 @@
                   "id": "u4-gb-2-ex1",
                   "sv": "På morgonen äter min familj frukost tillsammans.",
                   "en": "In the morning my family eats breakfast together.",
-                  "audioFile": "gb-u4-2-ex1.mp3"
+                  "audioFile": "gb-u4-2-ex1.mp3",
+                  "ru": "Утром моя семья завтракает вместе."
                 },
                 {
                   "id": "u4-gb-2-ex2",
                   "sv": "Hon har två bröder och en liten syster.",
                   "en": "She has two brothers and a little sister.",
-                  "audioFile": "gb-u4-2-ex2.mp3"
+                  "audioFile": "gb-u4-2-ex2.mp3",
+                  "ru": "У неё два брата и маленькая сестра."
                 }
+              ],
+              "titleRu": "Неправильное мн. число семьи и время суток",
+              "summaryRu": "Многие слова темы «семья» меняют гласную во множественном числе, а части суток употребляются с предлогом på.",
+              "ruleBulletsRu": [
+                "en bror → bröder (братья), en syster → systrar (сёстры), en son → söner (сыновья), en dotter → döttrar (дочери).",
+                "Прилагательное liten (маленький) особое: ett litet barn (ед. ч. ett), små barn (мн. ч.).",
+                "Регулярное время суток строится с på + определённая форма: på morgonen (утром), på kvällen (вечером)."
               ]
             }
           ],
