@@ -16,6 +16,7 @@ import type {
   UserStats,
 } from '../../core/types/domain'
 import { db } from '../../data/db'
+import { notifyProgressMutated } from '../../data/sync/syncSignal'
 import {
   computeMasteryBucket,
   createNewFsrsCardSync,
@@ -156,7 +157,7 @@ export async function submitReview(
   const todayKey = toLocalDateKey(now)
   const xpEarned = XP_BY_RATING[rating]
 
-  return db.transaction(
+  const res = await db.transaction(
     'rw',
     db.fsrsCards,
     db.reviewLogs,
@@ -243,6 +244,8 @@ export async function submitReview(
       }
     },
   )
+  notifyProgressMutated()
+  return res
 }
 
 export interface ExerciseResultInput {
@@ -265,7 +268,7 @@ export async function recordExerciseResult(
   const nowIso = now.toISOString()
   const todayKey = toLocalDateKey(now)
 
-  return db.transaction(
+  const res = await db.transaction(
     'rw',
     db.fsrsCards,
     db.reviewLogs,
@@ -357,6 +360,7 @@ export async function recordExerciseResult(
       return { card: finalCard, lapsed }
     },
   )
+  return res
 }
 
 export interface QueuedFlashcardItem {
@@ -571,15 +575,17 @@ export async function updateDailyGoalXp(
   dailyGoalXp: 20 | 30 | 50 | 100,
   now: Date = new Date(),
 ): Promise<UserStats> {
-  return db.transaction('rw', db.userStats, async () => {
+  const updated = await db.transaction('rw', db.userStats, async () => {
     const existing = (await db.userStats.get('local-user')) ?? createInitialUserStats(now)
-    const updated: UserStats = {
+    const nextStats: UserStats = {
       ...existing,
       dailyGoalXp,
     }
-    await db.userStats.put(updated)
-    return updated
+    await db.userStats.put(nextStats)
+    return nextStats
   })
+  notifyProgressMutated()
+  return updated
 }
 
 export async function completeLessonSession(
@@ -599,7 +605,7 @@ export async function completeLessonSession(
   const todayKey = toLocalDateKey(now)
   const xpEarned = Math.max(0, Math.round(params.xpEarned))
 
-  return db.transaction(
+  const res = await db.transaction(
     'rw',
     [
       db.units,
@@ -702,4 +708,6 @@ export async function completeLessonSession(
       }
     },
   )
+  notifyProgressMutated()
+  return res
 }

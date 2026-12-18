@@ -2,11 +2,10 @@ import { Capacitor } from '@capacitor/core'
 import { StatusBar, Style } from '@capacitor/status-bar'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { MotionConfig } from 'framer-motion'
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { sfxService } from './core/audio/sfxService'
 import { db } from './data/db'
-import i18n from './i18n'
 import {
   DEFAULT_USER_STATS,
   seedCurriculumIfNeeded,
@@ -15,15 +14,64 @@ import {
   STARTER_UNITS,
 } from './data/seed/seedData'
 import { useAppStore } from './data/stores/useAppStore'
+import { initCloudSyncLifecycle } from './data/sync/syncService'
 import { LearnPage } from './features/learn/LearnPage'
-import { LessonRunnerPage } from './features/lesson/LessonRunnerPage'
-import { ProfilePage } from './features/profile/ProfilePage'
-import { FlashcardsPage } from './features/review/FlashcardsPage'
-import { MinimalPairsPage } from './features/review/MinimalPairsPage'
-import { ReviewPage } from './features/review/ReviewPage'
-import { WordsPage } from './features/words/WordsPage'
+import i18n from './i18n'
 import { useAndroidBackButton } from './ui/hooks/useAndroidBackButton'
 import { MobileShell } from './ui/layout/MobileShell'
+
+const LessonRunnerPage = lazy(() =>
+  import('./features/lesson/LessonRunnerPage').then((m) => ({
+    default: m.LessonRunnerPage,
+  })),
+)
+const FlashcardsPage = lazy(() =>
+  import('./features/review/FlashcardsPage').then((m) => ({
+    default: m.FlashcardsPage,
+  })),
+)
+const MinimalPairsPage = lazy(() =>
+  import('./features/review/MinimalPairsPage').then((m) => ({
+    default: m.MinimalPairsPage,
+  })),
+)
+const EnEttSprintPage = lazy(() =>
+  import('./features/review/EnEttSprintPage').then((m) => ({
+    default: m.EnEttSprintPage,
+  })),
+)
+const V2TrainerPage = lazy(() =>
+  import('./features/review/V2TrainerPage').then((m) => ({
+    default: m.V2TrainerPage,
+  })),
+)
+const ReviewPage = lazy(() =>
+  import('./features/review/ReviewPage').then((m) => ({
+    default: m.ReviewPage,
+  })),
+)
+const WordsPage = lazy(() =>
+  import('./features/words/WordsPage').then((m) => ({
+    default: m.WordsPage,
+  })),
+)
+const ProfilePage = lazy(() =>
+  import('./features/profile/ProfilePage').then((m) => ({
+    default: m.ProfilePage,
+  })),
+)
+
+function RouteFallback() {
+  return (
+    <div
+      className="flex min-h-[40vh] w-full items-center justify-center px-4 py-12"
+      role="status"
+      aria-live="polite"
+    >
+      <div className="h-7 w-7 animate-spin rounded-full border-4 border-duo-green/30 border-t-duo-green" />
+    </div>
+  )
+}
 
 function useSyncDocumentTheme() {
   const theme = useAppStore((s) => s.theme)
@@ -97,60 +145,66 @@ function AppRoutes() {
   const activeStats = stats ?? DEFAULT_USER_STATS
 
   return (
-    <Routes>
-      <Route path="/lesson/:nodeId" element={<LessonRunnerPage mode="lesson" />} />
-      <Route
-        path="/review/weak-drill"
-        element={<LessonRunnerPage mode="weak-drill" />}
-      />
-      <Route path="/review/flashcards" element={<FlashcardsPage />} />
-      <Route path="/review/minimal-pairs" element={<MinimalPairsPage />} />
-      <Route
-        path="*"
-        element={
-          <MobileShell
-            cefr={activeStats.currentCefr}
-            streakDays={activeStats.streakDays}
-            dailyXp={activeStats.dailyXp}
-            dailyGoalXp={activeStats.dailyGoalXp}
-          >
-            <Routes>
-              <Route
-                path="/"
-                element={
-                  <LearnPage
-                    units={units}
-                    nodes={lessonNodes}
-                    progress={lessonProgress}
-                    lexemes={lexemes}
+    <Suspense fallback={<RouteFallback />}>
+      <Routes>
+        <Route path="/lesson/:nodeId" element={<LessonRunnerPage mode="lesson" />} />
+        <Route
+          path="/review/weak-drill"
+          element={<LessonRunnerPage mode="weak-drill" />}
+        />
+        <Route path="/review/flashcards" element={<FlashcardsPage />} />
+        <Route path="/review/minimal-pairs" element={<MinimalPairsPage />} />
+        <Route path="/review/en-ett-sprint" element={<EnEttSprintPage />} />
+        <Route path="/review/v2-trainer" element={<V2TrainerPage />} />
+        <Route
+          path="*"
+          element={
+            <MobileShell
+              cefr={activeStats.currentCefr}
+              streakDays={activeStats.streakDays}
+              dailyXp={activeStats.dailyXp}
+              dailyGoalXp={activeStats.dailyGoalXp}
+            >
+              <Suspense fallback={<RouteFallback />}>
+                <Routes>
+                  <Route
+                    path="/"
+                    element={
+                      <LearnPage
+                        units={units}
+                        nodes={lessonNodes}
+                        progress={lessonProgress}
+                        lexemes={lexemes}
+                      />
+                    }
                   />
-                }
-              />
-              <Route
-                path="/review"
-                element={
-                  <ReviewPage
-                    cards={cards}
-                    totalLexemesCount={lexemes.length}
-                    dailyXp={activeStats.dailyXp}
-                    dailyGoalXp={activeStats.dailyGoalXp}
+                  <Route
+                    path="/review"
+                    element={
+                      <ReviewPage
+                        cards={cards}
+                        totalLexemesCount={lexemes.length}
+                        dailyXp={activeStats.dailyXp}
+                        dailyGoalXp={activeStats.dailyGoalXp}
+                      />
+                    }
                   />
-                }
-              />
-              <Route
-                path="/words"
-                element={<WordsPage lexemes={lexemes} cards={cards} />}
-              />
-              <Route
-                path="/profile"
-                element={<ProfilePage stats={activeStats} />}
-              />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </MobileShell>
-        }
-      />
-    </Routes>
+                  <Route
+                    path="/words"
+                    element={<WordsPage lexemes={lexemes} cards={cards} />}
+                  />
+                  <Route
+                    path="/profile"
+                    element={<ProfilePage stats={activeStats} />}
+                  />
+                  <Route path="*" element={<Navigate to="/" replace />} />
+                </Routes>
+              </Suspense>
+            </MobileShell>
+          }
+        />
+      </Routes>
+    </Suspense>
   )
 }
 
@@ -159,6 +213,7 @@ export default function App() {
 
   useEffect(() => {
     void seedCurriculumIfNeeded()
+    return initCloudSyncLifecycle()
   }, [])
 
   return (

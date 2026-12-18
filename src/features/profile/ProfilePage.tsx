@@ -1,12 +1,18 @@
 import {
   BookCheck,
+  Cloud,
+  CloudOff,
   Compass,
   Download,
   Flame,
   Globe,
+  LogIn,
+  LogOut,
   Moon,
+  RefreshCw,
   Sun,
   Upload,
+  UserPlus,
   Volume2,
   VolumeX,
   Zap,
@@ -20,6 +26,13 @@ import {
   exportProgressJson,
   importProgressJson,
 } from '../../data/sync/backupService'
+import {
+  signInWithEmail,
+  signOutCloud,
+  signUpWithEmail,
+  syncNow,
+  useCloudSyncState,
+} from '../../data/sync/syncService'
 import { DuoButton } from '../../ui/components/DuoButton'
 import { DuoCard } from '../../ui/components/DuoCard'
 import { ProgressBar } from '../../ui/components/ProgressBar'
@@ -52,6 +65,14 @@ export function ProfilePage({ stats }: ProfilePageProps) {
   const setLanguage = useAppStore((s) => s.setLanguage)
 
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const cloudSync = useCloudSyncState()
+  const [cloudEmail, setCloudEmail] = useState('')
+  const [cloudPassword, setCloudPassword] = useState('')
+  const [cloudNotice, setCloudNotice] = useState<{
+    kind: 'success' | 'error' | 'info'
+    text: string
+  } | null>(null)
+  const [cloudBusy, setCloudBusy] = useState(false)
   const [backupNotice, setBackupNotice] = useState<{
     kind: 'success' | 'error'
     text: string
@@ -70,6 +91,115 @@ export function ProfilePage({ stats }: ProfilePageProps) {
   const handleLanguageChange = (nextLang: 'en' | 'ru') => {
     setLanguage(nextLang)
     void i18n.changeLanguage(nextLang)
+  }
+
+  const formatLastSynced = (iso: string | null) => {
+    if (!iso) return t('profile.cloudSync.neverSynced')
+    const parsed = new Date(iso)
+    if (Number.isNaN(parsed.getTime())) return t('profile.cloudSync.neverSynced')
+    return new Intl.DateTimeFormat(i18n.language === 'ru' ? 'ru-RU' : 'en-US', {
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    }).format(parsed)
+  }
+
+  const handleCloudSignIn = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!cloudEmail.trim() || !cloudPassword) {
+      setCloudNotice({
+        kind: 'error',
+        text: t('profile.cloudSync.missingCredentials'),
+      })
+      return
+    }
+    setCloudBusy(true)
+    setCloudNotice(null)
+    try {
+      const res = await signInWithEmail(cloudEmail, cloudPassword)
+      if (!res.ok) {
+        setCloudNotice({
+          kind: 'error',
+          text: res.error ?? t('profile.cloudSync.statusError'),
+        })
+      } else {
+        setCloudPassword('')
+        setCloudNotice({
+          kind: 'success',
+          text: t('profile.cloudSync.syncSuccess'),
+        })
+      }
+    } finally {
+      setCloudBusy(false)
+    }
+  }
+
+  const handleCloudSignUp = async () => {
+    if (!cloudEmail.trim() || cloudPassword.length < 6) {
+      setCloudNotice({
+        kind: 'error',
+        text: t('profile.cloudSync.passwordMinLength'),
+      })
+      return
+    }
+    setCloudBusy(true)
+    setCloudNotice(null)
+    try {
+      const res = await signUpWithEmail(cloudEmail, cloudPassword)
+      if (!res.ok) {
+        setCloudNotice({
+          kind: 'error',
+          text: res.error ?? t('profile.cloudSync.statusError'),
+        })
+      } else if (res.needsConfirmation) {
+        setCloudPassword('')
+        setCloudNotice({
+          kind: 'info',
+          text: t('profile.cloudSync.confirmEmailNotice'),
+        })
+      } else {
+        setCloudPassword('')
+        setCloudNotice({
+          kind: 'success',
+          text: t('profile.cloudSync.syncSuccess'),
+        })
+      }
+    } finally {
+      setCloudBusy(false)
+    }
+  }
+
+  const handleCloudSyncNow = async () => {
+    setCloudBusy(true)
+    setCloudNotice(null)
+    try {
+      const ok = await syncNow()
+      if (ok) {
+        setCloudNotice({
+          kind: 'success',
+          text: t('profile.cloudSync.syncSuccess'),
+        })
+      } else if (cloudSync.errorMessage) {
+        setCloudNotice({
+          kind: 'error',
+          text: cloudSync.errorMessage,
+        })
+      }
+    } finally {
+      setCloudBusy(false)
+    }
+  }
+
+  const handleCloudSignOut = async () => {
+    setCloudBusy(true)
+    setCloudNotice(null)
+    try {
+      await signOutCloud()
+      setCloudPassword('')
+    } finally {
+      setCloudBusy(false)
+    }
   }
 
   const handleExport = async () => {
@@ -405,6 +535,185 @@ export function ProfilePage({ stats }: ProfilePageProps) {
             <span>{t('profile.sfxOff')}</span>
           </DuoButton>
         </div>
+      </DuoCard>
+
+      {/* Cloud Sync (Supabase) */}
+      <DuoCard className="space-y-3" data-testid="cloud-sync-card">
+        <div className="flex items-start justify-between gap-2.5">
+          <div className="flex min-w-0 items-start gap-2.5">
+            {cloudSync.status === 'unconfigured' || cloudSync.status === 'offline' ? (
+              <CloudOff
+                className="mt-0.5 h-5 w-5 shrink-0 text-[#777777] dark:text-[#AFAFAF]"
+                aria-hidden="true"
+              />
+            ) : (
+              <Cloud
+                className={cn(
+                  'mt-0.5 h-5 w-5 shrink-0',
+                  cloudSync.status === 'error'
+                    ? 'text-duo-red'
+                    : cloudSync.userEmail
+                      ? 'text-duo-green'
+                      : 'text-duo-blue',
+                )}
+                aria-hidden="true"
+              />
+            )}
+            <div className="min-w-0">
+              <h2 className="text-sm font-extrabold text-[#3C3C3C] dark:text-white">
+                {t('profile.cloudSync.title')}
+              </h2>
+              <p className="text-xs font-semibold text-[#777777] dark:text-[#AFAFAF]">
+                {cloudSync.configured
+                  ? t('profile.cloudSync.desc')
+                  : t('profile.cloudSync.unconfiguredDesc')}
+              </p>
+            </div>
+          </div>
+          <span
+            data-testid="cloud-sync-badge"
+            className={cn(
+              'shrink-0 rounded-full px-2.5 py-1 text-[11px] font-extrabold',
+              cloudSync.status === 'unconfigured' &&
+                'bg-border-light text-[#555555] dark:bg-border-dark dark:text-[#CFCFCF]',
+              cloudSync.status === 'signed_out' &&
+                'bg-duo-blue/15 text-duo-blue',
+              cloudSync.status === 'idle' &&
+                'bg-duo-green/15 text-duo-green',
+              cloudSync.status === 'syncing' &&
+                'bg-duo-gold/20 text-[#9A6E00] dark:text-duo-gold',
+              cloudSync.status === 'offline' &&
+                'bg-duo-gold/15 text-[#9A6E00] dark:text-duo-gold',
+              cloudSync.status === 'error' &&
+                'bg-duo-red/15 text-duo-red',
+            )}
+          >
+            {cloudSync.status === 'unconfigured'
+              ? t('profile.cloudSync.statusUnconfigured')
+              : cloudSync.status === 'signed_out'
+                ? t('profile.cloudSync.statusSignedOut')
+                : cloudSync.status === 'syncing'
+                  ? t('profile.cloudSync.statusSyncing')
+                  : cloudSync.status === 'offline'
+                    ? t('profile.cloudSync.statusOffline')
+                    : cloudSync.status === 'error'
+                      ? t('profile.cloudSync.statusError')
+                      : t('profile.cloudSync.statusOnline')}
+          </span>
+        </div>
+
+        {cloudSync.configured && !cloudSync.userEmail && (
+          <form onSubmit={(e) => void handleCloudSignIn(e)} className="space-y-2.5">
+            <div className="space-y-2">
+              <label className="block">
+                <span className="sr-only">{t('profile.cloudSync.emailLabel')}</span>
+                <input
+                  type="email"
+                  autoComplete="email"
+                  value={cloudEmail}
+                  onChange={(e) => setCloudEmail(e.target.value)}
+                  placeholder={t('profile.cloudSync.emailPlaceholder')}
+                  aria-label={t('profile.cloudSync.emailLabel')}
+                  className="min-h-[44px] w-full rounded-xl border-2 border-border-light bg-canvas-light px-3 py-2 text-sm font-bold text-[#3C3C3C] placeholder:text-[#999999] focus:border-duo-blue focus:outline-none dark:border-border-dark dark:bg-canvas-dark dark:text-white"
+                />
+              </label>
+              <label className="block">
+                <span className="sr-only">{t('profile.cloudSync.passwordLabel')}</span>
+                <input
+                  type="password"
+                  autoComplete="current-password"
+                  value={cloudPassword}
+                  onChange={(e) => setCloudPassword(e.target.value)}
+                  placeholder={t('profile.cloudSync.passwordPlaceholder')}
+                  aria-label={t('profile.cloudSync.passwordLabel')}
+                  className="min-h-[44px] w-full rounded-xl border-2 border-border-light bg-canvas-light px-3 py-2 text-sm font-bold text-[#3C3C3C] placeholder:text-[#999999] focus:border-duo-blue focus:outline-none dark:border-border-dark dark:bg-canvas-dark dark:text-white"
+                />
+              </label>
+            </div>
+            <div className="grid grid-cols-2 gap-2.5">
+              <DuoButton
+                type="submit"
+                variant="blue"
+                size="sm"
+                disabled={cloudBusy || cloudSync.status === 'syncing'}
+              >
+                <LogIn className="h-4 w-4" aria-hidden="true" />
+                <span>{t('profile.cloudSync.signIn')}</span>
+              </DuoButton>
+              <DuoButton
+                type="button"
+                variant="neutral"
+                size="sm"
+                disabled={cloudBusy || cloudSync.status === 'syncing'}
+                onClick={() => void handleCloudSignUp()}
+              >
+                <UserPlus className="h-4 w-4" aria-hidden="true" />
+                <span>{t('profile.cloudSync.signUp')}</span>
+              </DuoButton>
+            </div>
+          </form>
+        )}
+
+        {cloudSync.configured && cloudSync.userEmail && (
+          <div className="space-y-2.5">
+            <div className="rounded-xl bg-canvas-light px-3 py-2 text-xs dark:bg-canvas-dark">
+              <p className="truncate font-extrabold text-[#3C3C3C] dark:text-white">
+                {t('profile.cloudSync.signedInAs', { email: cloudSync.userEmail })}
+              </p>
+              <p className="mt-0.5 font-semibold text-[#777777] dark:text-[#AFAFAF]">
+                {t('profile.cloudSync.lastSyncedLabel', {
+                  time: formatLastSynced(cloudSync.lastSyncedAt),
+                })}
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-2.5">
+              <DuoButton
+                type="button"
+                variant="green"
+                size="sm"
+                disabled={cloudBusy || cloudSync.status === 'syncing'}
+                onClick={() => void handleCloudSyncNow()}
+              >
+                <RefreshCw
+                  className={cn(
+                    'h-4 w-4',
+                    cloudSync.status === 'syncing' && 'animate-spin',
+                  )}
+                  aria-hidden="true"
+                />
+                <span>{t('profile.cloudSync.syncNow')}</span>
+              </DuoButton>
+              <DuoButton
+                type="button"
+                variant="neutral"
+                size="sm"
+                disabled={cloudBusy}
+                onClick={() => void handleCloudSignOut()}
+              >
+                <LogOut className="h-4 w-4" aria-hidden="true" />
+                <span>{t('profile.cloudSync.signOut')}</span>
+              </DuoButton>
+            </div>
+          </div>
+        )}
+
+        {(cloudNotice || cloudSync.errorMessage || cloudSync.awaitingEmailConfirm) && (
+          <p
+            role="status"
+            className={cn(
+              'rounded-xl border px-3 py-2 text-xs font-bold',
+              cloudNotice?.kind === 'error' || (!cloudNotice && cloudSync.errorMessage)
+                ? 'border-duo-red/40 bg-duo-red/10 text-duo-red'
+                : cloudNotice?.kind === 'info' || cloudSync.awaitingEmailConfirm
+                  ? 'border-duo-blue/40 bg-duo-blue/10 text-duo-blue'
+                  : 'border-duo-green/40 bg-duo-green/10 text-duo-green',
+            )}
+          >
+            {cloudNotice?.text ??
+              cloudSync.errorMessage ??
+              t('profile.cloudSync.confirmEmailNotice')}
+          </p>
+        )}
       </DuoCard>
 
       {/* Export / Import JSON Progress */}

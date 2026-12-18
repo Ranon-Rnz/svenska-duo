@@ -224,3 +224,30 @@ export interface MetadataRecord {
   value: string
   updatedAt: string
 }
+
+export interface EnEttStats {
+  totalRounds: number
+  bestScore: number
+  bestAccuracy: number
+  totalCorrect: number
+  totalAttempts: number
+  lastPracticedAt: string
+}
+
+export interface V2Stats {
+  totalRounds: number
+  bestScore: number
+  bestAccuracy: number
+  totalCorrect: number
+  totalAttempts: number
+  lastPracticedAt: string
+}
+
+export interface SyncedPreferences {
+  theme: ThemeMode
+  language: AppLanguage
+  hapticsEnabled: boolean
+  sfxEnabled: boolean
+  activeSectionId?: 'sec0' | 'sec1'
+  exploreMode: boolean
+}

@@ -3,8 +3,13 @@ import {
   computeStrengthPercent,
   createInitialUserStats,
 } from '../../core/fsrs'
+import { DAILY_QUEST_XP_KEY_PREFIX } from '../../core/fsrs/questsEngine'
+import { MINIMAL_PAIR_STATS_META_KEY, parseMinimalPairStats } from '../../core/minimalPairs/minimalPairsService'
+import type { MinimalPairStatsMap } from '../../core/minimalPairs/minimalPairsEngine'
 import type {
   CourseUnit,
+  DailyQuestActivity,
+  EnEttStats,
   FSRSCardRecord,
   LessonNodeSpec,
   LessonProgress,
@@ -12,32 +17,28 @@ import type {
   MinimalPair,
   MistakeLogRecord,
   ReviewLogRecord,
+  SyncedPreferences,
   UserStats,
+  V2Stats,
 } from '../../core/types/domain'
 import { MERGED_CURRICULUM_BUNDLE } from '../curriculum/curriculumRegistry'
 import { db } from '../db'
+import { useAppStore } from '../stores/useAppStore'
+import { getSupabaseClient } from './supabaseClient'
+import { mergeSyncSnapshots, type SyncSnapshot } from './syncMerge'
 
-export interface SyncSnapshot {
-  version: number
-  exportedAt: string
-  curriculumId?: string
-  units?: CourseUnit[]
-  lessonNodes?: LessonNodeSpec[]
-  minimalPairs?: MinimalPair[]
-  lexemes: Lexeme[]
-  fsrsCards: FSRSCardRecord[]
-  reviewLogs: ReviewLogRecord[]
-  lessonProgress: LessonProgress[]
-  mistakeLogs?: MistakeLogRecord[]
-  userStats: UserStats | null
-}
+export type { SyncSnapshot } from './syncMerge'
+
+export const EN_ETT_STATS_META_KEY = 'enEttStats'
+export const V2_STATS_META_KEY = 'v2Stats'
 
 export interface SyncAdapter {
   readonly kind: 'local' | 'supabase'
-  exportSnapshot(): Promise<SyncSnapshot>
+  exportSnapshot(options?: { includeCurriculum?: boolean }): Promise<SyncSnapshot>
   importSnapshot(snapshot: SyncSnapshot): Promise<void>
-  pushToRemote?(): Promise<void>
+  pushToRemote?(snapshotOverride?: SyncSnapshot): Promise<void>
   pullFromRemote?(): Promise<SyncSnapshot | null>
+  syncMerged?(): Promise<{ mergedAt: string; hadRemote: boolean }>
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -172,6 +173,80 @@ function normalizeImportedLexeme(raw: Record<string, unknown>): Lexeme | null {
     chunks: Array.isArray(raw.chunks)
       ? (raw.chunks as Lexeme['chunks'])
       : [],
+  }
+}
+
+function normalizeDrillStats<T extends EnEttStats | V2Stats>(
+  raw: unknown,
+): T | undefined {
+  if (!isRecord(raw)) return undefined
+  if (
+    !isFiniteNonNegative(raw.totalRounds) &&
+    !isFiniteNonNegative(raw.bestScore) &&
+    !isFiniteNonNegative(raw.totalAttempts)
+  ) {
+    return undefined
+  }
+  return {
+    totalRounds: isFiniteNonNegative(raw.totalRounds) ? Math.floor(raw.totalRounds) : 0,
+    bestScore: isFiniteNonNegative(raw.bestScore) ? Math.floor(raw.bestScore) : 0,
+    bestAccuracy: isFiniteNonNegative(raw.bestAccuracy)
+      ? Math.min(100, Math.round(raw.bestAccuracy))
+      : 0,
+    totalCorrect: isFiniteNonNegative(raw.totalCorrect)
+      ? Math.floor(raw.totalCorrect)
+      : 0,
+    totalAttempts: isFiniteNonNegative(raw.totalAttempts)
+      ? Math.floor(raw.totalAttempts)
+      : 0,
+    lastPracticedAt: isValidDateString(raw.lastPracticedAt)
+      ? raw.lastPracticedAt
+      : '',
+  } as T
+}
+
+function normalizeDailyQuests(
+  raw: unknown,
+): Record<string, DailyQuestActivity> | undefined {
+  if (!isRecord(raw)) return undefined
+  const out: Record<string, DailyQuestActivity> = {}
+  for (const [dateKey, val] of Object.entries(raw)) {
+    if (!isRecord(val) || !/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) continue
+    out[dateKey] = {
+      dateKey,
+      lessonStepsToday: isFiniteNonNegative(val.lessonStepsToday)
+        ? Math.floor(val.lessonStepsToday)
+        : 0,
+      flashcardsToday: isFiniteNonNegative(val.flashcardsToday)
+        ? Math.floor(val.flashcardsToday)
+        : 0,
+      minimalPairsRoundsToday: isFiniteNonNegative(val.minimalPairsRoundsToday)
+        ? Math.floor(val.minimalPairsRoundsToday)
+        : 0,
+      reviewItemsToday: isFiniteNonNegative(val.reviewItemsToday)
+        ? Math.floor(val.reviewItemsToday)
+        : 0,
+    }
+  }
+  return out
+}
+
+function normalizePreferences(raw: unknown): SyncedPreferences | undefined {
+  if (!isRecord(raw)) return undefined
+  const theme = raw.theme === 'light' || raw.theme === 'dark' ? raw.theme : 'dark'
+  const language = raw.language === 'ru' || raw.language === 'en' ? raw.language : 'en'
+  const activeSectionId =
+    raw.activeSectionId === 'sec0' || raw.activeSectionId === 'sec1'
+      ? raw.activeSectionId
+      : undefined
+  return {
+    theme,
+    language,
+    hapticsEnabled:
+      typeof raw.hapticsEnabled === 'boolean' ? raw.hapticsEnabled : true,
+    sfxEnabled: typeof raw.sfxEnabled === 'boolean' ? raw.sfxEnabled : true,
+    ...(activeSectionId ? { activeSectionId } : {}),
+    exploreMode: typeof raw.exploreMode === 'boolean' ? raw.exploreMode : false,
   }
 }
 
@@ -409,6 +484,14 @@ export function validateSyncSnapshot(input: unknown): SyncSnapshot {
     minimalPairs = input.minimalPairs as MinimalPair[]
   }
 
+  const dailyQuests = normalizeDailyQuests(input.dailyQuests)
+  const minimalPairStats: MinimalPairStatsMap | undefined = isRecord(input.minimalPairStats)
+    ? parseMinimalPairStats(JSON.stringify(input.minimalPairStats))
+    : undefined
+  const enEttStats = normalizeDrillStats<EnEttStats>(input.enEttStats)
+  const v2Stats = normalizeDrillStats<V2Stats>(input.v2Stats)
+  const preferences = normalizePreferences(input.preferences)
+
   return {
     version: input.version,
     exportedAt: input.exportedAt,
@@ -423,13 +506,41 @@ export function validateSyncSnapshot(input: unknown): SyncSnapshot {
     lessonProgress,
     mistakeLogs,
     userStats,
+    ...(dailyQuests !== undefined ? { dailyQuests } : {}),
+    ...(minimalPairStats !== undefined ? { minimalPairStats } : {}),
+    ...(enEttStats !== undefined ? { enEttStats } : {}),
+    ...(v2Stats !== undefined ? { v2Stats } : {}),
+    ...(preferences !== undefined ? { preferences } : {}),
+  }
+}
+
+function parseJsonSafe<T>(rawValue: string | undefined): T | undefined {
+  if (!rawValue) return undefined
+  try {
+    return JSON.parse(rawValue) as T
+  } catch {
+    return undefined
+  }
+}
+
+export function stripCurriculumForCloud(snapshot: SyncSnapshot): SyncSnapshot {
+  return {
+    ...snapshot,
+    units: undefined,
+    lessonNodes: undefined,
+    minimalPairs: undefined,
+    lexemes: [],
   }
 }
 
 export class LocalOnlySyncAdapter implements SyncAdapter {
   readonly kind = 'local' as const
 
-  async exportSnapshot(): Promise<SyncSnapshot> {
+  async exportSnapshot(
+    options: { includeCurriculum?: boolean } = {},
+  ): Promise<SyncSnapshot> {
+    const includeCurriculum = options.includeCurriculum ?? true
+
     const [
       units,
       lessonNodes,
@@ -440,36 +551,75 @@ export class LocalOnlySyncAdapter implements SyncAdapter {
       lessonProgress,
       mistakeLogs,
       userStats,
+      metadataRows,
     ] = await Promise.all([
-      db.units.toArray(),
-      db.lessonNodes.toArray(),
-      db.minimalPairs.toArray(),
-      db.lexemes.toArray(),
+      includeCurriculum ? db.units.toArray() : Promise.resolve(undefined),
+      includeCurriculum ? db.lessonNodes.toArray() : Promise.resolve(undefined),
+      includeCurriculum ? db.minimalPairs.toArray() : Promise.resolve(undefined),
+      includeCurriculum ? db.lexemes.toArray() : Promise.resolve([] as Lexeme[]),
       db.fsrsCards.toArray(),
       db.reviewLogs.toArray(),
       db.lessonProgress.toArray(),
       db.mistakeLogs.toArray(),
       db.userStats.get('local-user'),
+      db.metadata.toArray(),
     ])
+
+    const dailyQuests: Record<string, DailyQuestActivity> = {}
+    let minimalPairStats: MinimalPairStatsMap | undefined
+    let enEttStats: EnEttStats | undefined
+    let v2Stats: V2Stats | undefined
+
+    for (const row of metadataRows) {
+      if (row.key.startsWith(DAILY_QUEST_XP_KEY_PREFIX)) {
+        const dateKey = row.key.slice(DAILY_QUEST_XP_KEY_PREFIX.length)
+        const parsed = parseJsonSafe<DailyQuestActivity>(row.value)
+        if (parsed && /^\d{4}-\d{2}-\d{2}$/.test(dateKey)) {
+          dailyQuests[dateKey] = parsed
+        }
+      } else if (row.key === MINIMAL_PAIR_STATS_META_KEY) {
+        minimalPairStats = parseMinimalPairStats(row.value)
+      } else if (row.key === EN_ETT_STATS_META_KEY) {
+        enEttStats = normalizeDrillStats<EnEttStats>(parseJsonSafe(row.value))
+      } else if (row.key === V2_STATS_META_KEY) {
+        v2Stats = normalizeDrillStats<V2Stats>(parseJsonSafe(row.value))
+      }
+    }
+
+    const appState = useAppStore.getState()
+    const preferences: SyncedPreferences = {
+      theme: appState.theme,
+      language: appState.language,
+      hapticsEnabled: appState.hapticsEnabled,
+      sfxEnabled: appState.sfxEnabled,
+      activeSectionId: appState.activeSectionId,
+      exploreMode: appState.exploreMode,
+    }
 
     return {
       version: 2,
       exportedAt: new Date().toISOString(),
       curriculumId: MERGED_CURRICULUM_BUNDLE.curriculumId,
-      units,
-      lessonNodes,
-      minimalPairs,
+      ...(units ? { units } : {}),
+      ...(lessonNodes ? { lessonNodes } : {}),
+      ...(minimalPairs ? { minimalPairs } : {}),
       lexemes,
       fsrsCards,
       reviewLogs,
       lessonProgress,
       mistakeLogs,
       userStats: userStats ?? null,
+      dailyQuests,
+      ...(minimalPairStats ? { minimalPairStats } : {}),
+      ...(enEttStats ? { enEttStats } : {}),
+      ...(v2Stats ? { v2Stats } : {}),
+      preferences,
     }
   }
 
   async importSnapshot(rawSnapshot: SyncSnapshot): Promise<void> {
     const snapshot = validateSyncSnapshot(rawSnapshot)
+    const nowIso = new Date().toISOString()
 
     await db.transaction(
       'rw',
@@ -483,6 +633,7 @@ export class LocalOnlySyncAdapter implements SyncAdapter {
         db.lessonProgress,
         db.mistakeLogs,
         db.userStats,
+        db.metadata,
       ],
       async () => {
         if (snapshot.units && snapshot.units.length > 0) {
@@ -535,9 +686,147 @@ export class LocalOnlySyncAdapter implements SyncAdapter {
         if (snapshot.userStats) {
           await db.userStats.put(snapshot.userStats)
         }
+
+        const metaUpdates: Array<{ key: string; value: string; updatedAt: string }> = []
+        if (snapshot.dailyQuests) {
+          for (const [dateKey, activity] of Object.entries(snapshot.dailyQuests)) {
+            metaUpdates.push({
+              key: `${DAILY_QUEST_XP_KEY_PREFIX}${dateKey}`,
+              value: JSON.stringify(activity),
+              updatedAt: nowIso,
+            })
+          }
+        }
+        if (snapshot.minimalPairStats) {
+          metaUpdates.push({
+            key: MINIMAL_PAIR_STATS_META_KEY,
+            value: JSON.stringify(snapshot.minimalPairStats),
+            updatedAt: nowIso,
+          })
+        }
+        if (snapshot.enEttStats) {
+          metaUpdates.push({
+            key: EN_ETT_STATS_META_KEY,
+            value: JSON.stringify(snapshot.enEttStats),
+            updatedAt: nowIso,
+          })
+        }
+        if (snapshot.v2Stats) {
+          metaUpdates.push({
+            key: V2_STATS_META_KEY,
+            value: JSON.stringify(snapshot.v2Stats),
+            updatedAt: nowIso,
+          })
+        }
+        if (metaUpdates.length > 0) {
+          await db.metadata.bulkPut(metaUpdates)
+        }
       },
     )
+
+    if (snapshot.preferences) {
+      const store = useAppStore.getState()
+      store.setTheme(snapshot.preferences.theme)
+      store.setLanguage(snapshot.preferences.language)
+      store.setHapticsEnabled(snapshot.preferences.hapticsEnabled)
+      store.setSfxEnabled(snapshot.preferences.sfxEnabled)
+      if (snapshot.preferences.activeSectionId) {
+        store.setActiveSectionId(snapshot.preferences.activeSectionId)
+      }
+      store.setExploreMode(snapshot.preferences.exploreMode)
+    }
   }
 }
 
-export const syncAdapter: SyncAdapter = new LocalOnlySyncAdapter()
+export class SupabaseSyncAdapter implements SyncAdapter {
+  readonly kind = 'supabase' as const
+  private readonly localAdapter = new LocalOnlySyncAdapter()
+
+  async exportSnapshot(
+    options?: { includeCurriculum?: boolean },
+  ): Promise<SyncSnapshot> {
+    return this.localAdapter.exportSnapshot(options)
+  }
+
+  async importSnapshot(snapshot: SyncSnapshot): Promise<void> {
+    return this.localAdapter.importSnapshot(snapshot)
+  }
+
+  async pullFromRemote(): Promise<SyncSnapshot | null> {
+    const client = getSupabaseClient()
+    if (!client) {
+      throw new Error('Supabase cloud sync is not configured.')
+    }
+    const {
+      data: { user },
+      error: authError,
+    } = await client.auth.getUser()
+    if (authError) throw new Error(authError.message)
+    if (!user) throw new Error('Not signed in to Cloud Sync.')
+
+    const { data, error } = await client
+      .from('user_sync_state')
+      .select('snapshot')
+      .eq('user_id', user.id)
+      .maybeSingle()
+
+    if (error) {
+      throw new Error(error.message)
+    }
+    if (!data || !data.snapshot) {
+      return null
+    }
+    return validateSyncSnapshot(data.snapshot)
+  }
+
+  async pushToRemote(snapshotOverride?: SyncSnapshot): Promise<void> {
+    const client = getSupabaseClient()
+    if (!client) {
+      throw new Error('Supabase cloud sync is not configured.')
+    }
+    const {
+      data: { user },
+      error: authError,
+    } = await client.auth.getUser()
+    if (authError) throw new Error(authError.message)
+    if (!user) throw new Error('Not signed in to Cloud Sync.')
+
+    const rawSnapshot =
+      snapshotOverride ??
+      (await this.localAdapter.exportSnapshot({ includeCurriculum: false }))
+    const cloudPayload = stripCurriculumForCloud(rawSnapshot)
+
+    const { error } = await client.from('user_sync_state').upsert(
+      {
+        user_id: user.id,
+        snapshot: cloudPayload,
+        client_exported_at: cloudPayload.exportedAt,
+      },
+      { onConflict: 'user_id' },
+    )
+    if (error) {
+      throw new Error(error.message)
+    }
+  }
+
+  async syncMerged(): Promise<{ mergedAt: string; hadRemote: boolean }> {
+    const [localCompact, remote] = await Promise.all([
+      this.localAdapter.exportSnapshot({ includeCurriculum: false }),
+      this.pullFromRemote(),
+    ])
+
+    if (!remote) {
+      await this.pushToRemote(localCompact)
+      return { mergedAt: new Date().toISOString(), hadRemote: false }
+    }
+
+    const merged = mergeSyncSnapshots(localCompact, remote, new Date())
+    await this.localAdapter.importSnapshot(merged)
+    await this.pushToRemote(merged)
+    return { mergedAt: new Date().toISOString(), hadRemote: true }
+  }
+}
+
+export const localSyncAdapter = new LocalOnlySyncAdapter()
+export const supabaseSyncAdapter = new SupabaseSyncAdapter()
+export const syncAdapter: SyncAdapter = localSyncAdapter

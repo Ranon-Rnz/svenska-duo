@@ -1,4 +1,5 @@
 import {
+  ArrowLeftRight,
   BarChart3,
   Brain,
   CheckCircle2,
@@ -7,11 +8,16 @@ import {
   Layers,
   Sparkles,
   Target,
+  Timer,
 } from 'lucide-react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
+import {
+  EN_ETT_STATS_META_KEY,
+  parseEnEttStats,
+} from '../../core/enEtt/enEttService'
 import {
   buildSevenDayForecast,
   evaluateDailyQuests,
@@ -25,6 +31,7 @@ import {
   MINIMAL_PAIR_STATS_META_KEY,
   parseMinimalPairStats,
 } from '../../core/minimalPairs/minimalPairsService'
+import { parseV2Stats, V2_STATS_META_KEY } from '../../core/v2/v2Service'
 import type { FSRSCardRecord } from '../../core/types/domain'
 import { db } from '../../data/db'
 import { STARTER_MINIMAL_PAIRS } from '../../data/seed/seedData'
@@ -67,6 +74,16 @@ export function ReviewPage({
     [],
     undefined,
   )
+  const enEttMeta = useLiveQuery(
+    () => db.metadata.get(EN_ETT_STATS_META_KEY),
+    [],
+    undefined,
+  )
+  const v2Meta = useLiveQuery(
+    () => db.metadata.get(V2_STATS_META_KEY),
+    [],
+    undefined,
+  )
   const questMeta = useLiveQuery(
     () => db.metadata.get(getDailyQuestMetaKey(todayKey)),
     [todayKey],
@@ -77,6 +94,11 @@ export function ReviewPage({
     () => summarizeMinimalPairStats(parseMinimalPairStats(minimalPairMeta?.value)),
     [minimalPairMeta?.value],
   )
+  const enEttStats = useMemo(
+    () => parseEnEttStats(enEttMeta?.value),
+    [enEttMeta?.value],
+  )
+  const v2Stats = useMemo(() => parseV2Stats(v2Meta?.value), [v2Meta?.value])
 
   const questActivity = useMemo(
     () => parseDailyQuestActivity(questMeta?.value, todayKey),
@@ -277,45 +299,120 @@ export function ReviewPage({
         </div>
       </DuoCard>
 
-      {/* Minimal Pairs Ear Trainer Card */}
-      <DuoCard
-        elevated
-        className="space-y-3 border-duo-purple/50 bg-duo-purple/10 dark:border-duo-purple/40 dark:bg-duo-purple/10"
-      >
-        <div className="flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <h2 className="text-base font-extrabold text-[#3C3C3C] dark:text-white">
-              {t('review.minimalPairsCard.title')}
-            </h2>
-            <p className="mt-0.5 text-xs font-bold text-duo-purple">
-              {minimalPairSummary.accuracyPercent !== null
-                ? t('review.minimalPairsCard.statsTrained', {
-                    total: minimalPairsCount,
-                    accuracy: minimalPairSummary.accuracyPercent,
-                  })
-                : t('review.minimalPairsCard.statsNew', {
-                    total: minimalPairsCount,
-                  })}
-            </p>
-          </div>
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-duo-purple/25 text-duo-purple">
-            <Ear className="h-6 w-6" aria-hidden="true" />
-          </div>
-        </div>
-
-        <DuoButton
-          variant="purple"
-          size="lg"
-          fullWidth
-          onClick={() => navigate('/review/minimal-pairs')}
+      {/* Offline Drills Section: Minimal Pairs + Compact 2-Col En/Ett & V2 Grid */}
+      <div className="space-y-3">
+        <DuoCard
+          elevated
+          className="space-y-3 border-duo-purple/50 bg-duo-purple/10 dark:border-duo-purple/40 dark:bg-duo-purple/10"
         >
-          <Ear className="h-5 w-5" aria-hidden="true" />
-          <span>{t('review.minimalPairsCard.cta')}</span>
-        </DuoButton>
-        <p className="text-center text-xs font-semibold text-[#777777] dark:text-[#AFAFAF]">
-          {t('review.minimalPairsCard.hint')}
-        </p>
-      </DuoCard>
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <h2 className="text-base font-extrabold text-[#3C3C3C] dark:text-white">
+                {t('review.minimalPairsCard.title')}
+              </h2>
+              <p className="mt-0.5 text-xs font-bold text-duo-purple">
+                {minimalPairSummary.accuracyPercent !== null
+                  ? t('review.minimalPairsCard.statsTrained', {
+                      total: minimalPairsCount,
+                      accuracy: minimalPairSummary.accuracyPercent,
+                    })
+                  : t('review.minimalPairsCard.statsNew', {
+                      total: minimalPairsCount,
+                    })}
+              </p>
+            </div>
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-duo-purple/25 text-duo-purple">
+              <Ear className="h-6 w-6" aria-hidden="true" />
+            </div>
+          </div>
+
+          <DuoButton
+            variant="purple"
+            size="lg"
+            fullWidth
+            onClick={() => navigate('/review/minimal-pairs')}
+          >
+            <Ear className="h-5 w-5" aria-hidden="true" />
+            <span>{t('review.minimalPairsCard.cta')}</span>
+          </DuoButton>
+          <p className="text-center text-xs font-semibold text-[#777777] dark:text-[#AFAFAF]">
+            {t('review.minimalPairsCard.hint')}
+          </p>
+        </DuoCard>
+
+        <div className="grid grid-cols-2 gap-3">
+          {/* En / Ett Gender Sprint */}
+          <DuoCard
+            elevated
+            className="flex flex-col justify-between gap-3 border-duo-blue/40 bg-duo-blue/10 p-3.5"
+          >
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between gap-1.5">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-duo-blue/20 text-duo-blue">
+                  <Timer className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <span className="rounded-full bg-duo-blue/15 px-2 py-0.5 text-[10px] font-extrabold text-duo-blue">
+                  60s
+                </span>
+              </div>
+              <h2 className="text-sm font-extrabold leading-tight text-[#3C3C3C] dark:text-white">
+                {t('review.enEttCard.title')}
+              </h2>
+              <p className="text-[11px] font-bold text-duo-blue">
+                {enEttStats.totalRounds > 0
+                  ? t('review.enEttCard.statsTrained', {
+                      best: enEttStats.bestScore,
+                      accuracy: enEttStats.bestAccuracy,
+                    })
+                  : t('review.enEttCard.statsNew')}
+              </p>
+            </div>
+            <DuoButton
+              variant="blue"
+              size="sm"
+              fullWidth
+              onClick={() => navigate('/review/en-ett-sprint')}
+            >
+              <span>{t('review.enEttCard.cta')}</span>
+            </DuoButton>
+          </DuoCard>
+
+          {/* V2 Word-Order Trainer */}
+          <DuoCard
+            elevated
+            className="flex flex-col justify-between gap-3 border-duo-gold/50 bg-duo-gold/10 p-3.5"
+          >
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between gap-1.5">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-duo-gold/25 text-[#9A6E00] dark:text-duo-gold">
+                  <ArrowLeftRight className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <span className="rounded-full bg-duo-gold/20 px-2 py-0.5 text-[10px] font-extrabold text-[#9A6E00] dark:text-duo-gold">
+                  V2
+                </span>
+              </div>
+              <h2 className="text-sm font-extrabold leading-tight text-[#3C3C3C] dark:text-white">
+                {t('review.v2Card.title')}
+              </h2>
+              <p className="text-[11px] font-bold text-[#9A6E00] dark:text-duo-gold">
+                {v2Stats.totalRounds > 0
+                  ? t('review.v2Card.statsTrained', {
+                      accuracy: v2Stats.bestAccuracy,
+                    })
+                  : t('review.v2Card.statsNew')}
+              </p>
+            </div>
+            <DuoButton
+              variant="gold"
+              size="sm"
+              fullWidth
+              onClick={() => navigate('/review/v2-trainer')}
+            >
+              <span>{t('review.v2Card.cta')}</span>
+            </DuoButton>
+          </DuoCard>
+        </div>
+      </div>
 
       {/* 7-Day FSRS Forecast */}
       <DuoCard className="space-y-3">

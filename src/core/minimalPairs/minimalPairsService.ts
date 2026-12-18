@@ -1,4 +1,5 @@
 import { db } from '../../data/db'
+import { notifyProgressMutated } from '../../data/sync/syncSignal'
 import {
   buildEmptyHeatmap,
   computeStreakFromReviewLogs,
@@ -104,7 +105,7 @@ export async function completeMinimalPairRound(params: {
   const todayKey = toLocalDateKey(now)
   const xpEarned = Math.max(0, Math.round(params.xpEarned))
 
-  return db.transaction(
+  const res = await db.transaction(
     'rw',
     [db.metadata, db.userStats, db.reviewLogs, db.fsrsCards],
     async () => {
@@ -157,4 +158,6 @@ export async function completeMinimalPairRound(params: {
       }
     },
   )
+  notifyProgressMutated()
+  return res
 }
