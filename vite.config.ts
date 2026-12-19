@@ -48,11 +48,17 @@ export default defineConfig({
               name: 'curriculum-core',
               test: /src[\\/]data[\\/]curriculum[\\/](section-a0-alphabet|section-a1-starter|visualGrammarCards|curriculumRegistry)/,
               priority: 12,
+              includeDependenciesRecursively: false,
             },
             {
               name: 'curriculum-a1-expansion',
               test: /src[\\/]data[\\/]curriculum[\\/]section-a1-expansion\.json/,
-              priority: 12,
+              priority: 14,
+            },
+            {
+              name: 'curriculum-a2-core',
+              test: /src[\\/]data[\\/]curriculum[\\/]section-a2-core\.json/,
+              priority: 14,
             },
             {
               name: 'curriculum-drills-audio',

@@ -860,5 +860,873 @@
       "rest": "skidor i fjällen"
     },
     "audioFile": "v2-40.mp3"
+  },
+  {
+    "id": "v2-41",
+    "category": "v2_fronting",
+    "neutralSv": "Vi stannar hemma när det regnar.",
+    "frontedStarter": "När det regnar ...",
+    "targetSv": "När det regnar stannar vi hemma.",
+    "targetTokens": [
+      "När",
+      "det",
+      "regnar",
+      "stannar",
+      "vi",
+      "hemma"
+    ],
+    "en": "When it rains, we stay at home.",
+    "slots": {
+      "slot1": "När det regnar",
+      "slot2Verb": "stannar",
+      "slot3Subject": "vi",
+      "rest": "hemma"
+    },
+    "audioFile": "v2-41.mp3"
+  },
+  {
+    "id": "v2-42",
+    "category": "v2_fronting",
+    "neutralSv": "Hon tar bussen eftersom det blåser kallt.",
+    "frontedStarter": "Eftersom det blåser kallt ...",
+    "targetSv": "Eftersom det blåser kallt tar hon bussen.",
+    "targetTokens": [
+      "Eftersom",
+      "det",
+      "blåser",
+      "kallt",
+      "tar",
+      "hon",
+      "bussen"
+    ],
+    "en": "Because it is blowing cold, she takes the bus.",
+    "slots": {
+      "slot1": "Eftersom det blåser kallt",
+      "slot2Verb": "tar",
+      "slot3Subject": "hon",
+      "rest": "bussen"
+    },
+    "audioFile": "v2-42.mp3"
+  },
+  {
+    "id": "v2-43",
+    "category": "v2_fronting",
+    "neutralSv": "Han jobbar vidare trots att han är trött.",
+    "frontedStarter": "Trots att han är trött ...",
+    "targetSv": "Trots att han är trött jobbar han vidare.",
+    "targetTokens": [
+      "Trots",
+      "att",
+      "han",
+      "är",
+      "trött",
+      "jobbar",
+      "han",
+      "vidare"
+    ],
+    "en": "Even though he is tired, he keeps working.",
+    "slots": {
+      "slot1": "Trots att han är trött",
+      "slot2Verb": "jobbar",
+      "slot3Subject": "han",
+      "rest": "vidare"
+    },
+    "audioFile": "v2-43.mp3"
+  },
+  {
+    "id": "v2-44",
+    "category": "v2_fronting",
+    "neutralSv": "Jag ringer dig om mötet blir uppskjutet.",
+    "frontedStarter": "Om mötet blir uppskjutet ...",
+    "targetSv": "Om mötet blir uppskjutet ringer jag dig.",
+    "targetTokens": [
+      "Om",
+      "mötet",
+      "blir",
+      "uppskjutet",
+      "ringer",
+      "jag",
+      "dig"
+    ],
+    "en": "If the meeting is postponed, I will call you.",
+    "slots": {
+      "slot1": "Om mötet blir uppskjutet",
+      "slot2Verb": "ringer",
+      "slot3Subject": "jag",
+      "rest": "dig"
+    },
+    "audioFile": "v2-44.mp3"
+  },
+  {
+    "id": "v2-45",
+    "category": "v2_fronting",
+    "neutralSv": "Vi måste städa innan gästerna kommer.",
+    "frontedStarter": "Innan gästerna kommer ...",
+    "targetSv": "Innan gästerna kommer måste vi städa.",
+    "targetTokens": [
+      "Innan",
+      "gästerna",
+      "kommer",
+      "måste",
+      "vi",
+      "städa"
+    ],
+    "en": "Before the guests arrive, we have to clean.",
+    "slots": {
+      "slot1": "Innan gästerna kommer",
+      "slot2Verb": "måste",
+      "slot3Subject": "vi",
+      "rest": "städa"
+    },
+    "audioFile": "v2-45.mp3"
+  },
+  {
+    "id": "v2-46",
+    "category": "v2_fronting",
+    "neutralSv": "De läser tidningen medan kaffet kokar.",
+    "frontedStarter": "Medan kaffet kokar ...",
+    "targetSv": "Medan kaffet kokar läser de tidningen.",
+    "targetTokens": [
+      "Medan",
+      "kaffet",
+      "kokar",
+      "läser",
+      "de",
+      "tidningen"
+    ],
+    "en": "While the coffee boils, they read the newspaper.",
+    "slots": {
+      "slot1": "Medan kaffet kokar",
+      "slot2Verb": "läser",
+      "slot3Subject": "de",
+      "rest": "tidningen"
+    },
+    "audioFile": "v2-46.mp3"
+  },
+  {
+    "id": "v2-47",
+    "category": "v2_fronting",
+    "neutralSv": "Jag vill egentligen bo på landet.",
+    "frontedStarter": "Egentligen ...",
+    "targetSv": "Egentligen vill jag bo på landet.",
+    "targetTokens": [
+      "Egentligen",
+      "vill",
+      "jag",
+      "bo",
+      "på",
+      "landet"
+    ],
+    "en": "Actually, I want to live in the countryside.",
+    "slots": {
+      "slot1": "Egentligen",
+      "slot2Verb": "vill",
+      "slot3Subject": "jag",
+      "rest": "bo på landet"
+    },
+    "audioFile": "v2-47.mp3"
+  },
+  {
+    "id": "v2-48",
+    "category": "v2_fronting",
+    "neutralSv": "Hon har dessutom läst hela rapporten.",
+    "frontedStarter": "Dessutom ...",
+    "targetSv": "Dessutom har hon läst hela rapporten.",
+    "targetTokens": [
+      "Dessutom",
+      "har",
+      "hon",
+      "läst",
+      "hela",
+      "rapporten"
+    ],
+    "en": "Moreover, she has read the entire report.",
+    "slots": {
+      "slot1": "Dessutom",
+      "slot2Verb": "har",
+      "slot3Subject": "hon",
+      "rest": "läst hela rapporten"
+    },
+    "audioFile": "v2-48.mp3"
+  },
+  {
+    "id": "v2-49",
+    "category": "v2_fronting",
+    "neutralSv": "Priserna sjunker däremot under hösten.",
+    "frontedStarter": "Däremot ...",
+    "targetSv": "Däremot sjunker priserna under hösten.",
+    "targetTokens": [
+      "Däremot",
+      "sjunker",
+      "priserna",
+      "under",
+      "hösten"
+    ],
+    "en": "On the other hand, prices fall during autumn.",
+    "slots": {
+      "slot1": "Däremot",
+      "slot2Verb": "sjunker",
+      "slot3Subject": "priserna",
+      "rest": "under hösten"
+    },
+    "audioFile": "v2-49.mp3"
+  },
+  {
+    "id": "v2-50",
+    "category": "v2_fronting",
+    "neutralSv": "Vi äter i vanliga fall klockan sex.",
+    "frontedStarter": "I vanliga fall ...",
+    "targetSv": "I vanliga fall äter vi klockan sex.",
+    "targetTokens": [
+      "I",
+      "vanliga",
+      "fall",
+      "äter",
+      "vi",
+      "klockan",
+      "sex"
+    ],
+    "en": "Usually, we eat at six o'clock.",
+    "slots": {
+      "slot1": "I vanliga fall",
+      "slot2Verb": "äter",
+      "slot3Subject": "vi",
+      "rest": "klockan sex"
+    },
+    "audioFile": "v2-50.mp3"
+  },
+  {
+    "id": "v2-51",
+    "category": "v2_fronting",
+    "neutralSv": "Han cyklar för det mesta till kontoret.",
+    "frontedStarter": "För det mesta ...",
+    "targetSv": "För det mesta cyklar han till kontoret.",
+    "targetTokens": [
+      "För",
+      "det",
+      "mesta",
+      "cyklar",
+      "han",
+      "till",
+      "kontoret"
+    ],
+    "en": "For the most part, he cycles to the office.",
+    "slots": {
+      "slot1": "För det mesta",
+      "slot2Verb": "cyklar",
+      "slot3Subject": "han",
+      "rest": "till kontoret"
+    },
+    "audioFile": "v2-51.mp3"
+  },
+  {
+    "id": "v2-52",
+    "category": "v2_fronting",
+    "neutralSv": "Vi planerar framöver att spara mer.",
+    "frontedStarter": "Framöver ...",
+    "targetSv": "Framöver planerar vi att spara mer.",
+    "targetTokens": [
+      "Framöver",
+      "planerar",
+      "vi",
+      "att",
+      "spara",
+      "mer"
+    ],
+    "en": "Going forward, we plan to save more.",
+    "slots": {
+      "slot1": "Framöver",
+      "slot2Verb": "planerar",
+      "slot3Subject": "vi",
+      "rest": "att spara mer"
+    },
+    "audioFile": "v2-52.mp3"
+  },
+  {
+    "id": "v2-53",
+    "category": "biff",
+    "neutralSv": "Hon kommer inte idag.",
+    "frontedStarter": "Jag vet att ...",
+    "targetSv": "Jag vet att hon inte kommer idag.",
+    "targetTokens": [
+      "Jag",
+      "vet",
+      "att",
+      "hon",
+      "inte",
+      "kommer",
+      "idag"
+    ],
+    "en": "I know that she is not coming today.",
+    "slots": {
+      "slot1": "Jag vet att",
+      "slot2Verb": "kommer",
+      "slot3Subject": "hon",
+      "rest": "inte idag"
+    },
+    "audioFile": "v2-53.mp3"
+  },
+  {
+    "id": "v2-54",
+    "category": "biff",
+    "neutralSv": "Han dricker aldrig kaffe på kvällen.",
+    "frontedStarter": "Hon säger att ...",
+    "targetSv": "Hon säger att han aldrig dricker kaffe på kvällen.",
+    "targetTokens": [
+      "Hon",
+      "säger",
+      "att",
+      "han",
+      "aldrig",
+      "dricker",
+      "kaffe",
+      "på",
+      "kvällen"
+    ],
+    "en": "She says that he never drinks coffee in the evening.",
+    "slots": {
+      "slot1": "Hon säger att",
+      "slot2Verb": "dricker",
+      "slot3Subject": "han",
+      "rest": "aldrig kaffe på kvällen"
+    },
+    "audioFile": "v2-54.mp3"
+  },
+  {
+    "id": "v2-55",
+    "category": "biff",
+    "neutralSv": "Det regnar alltid i november.",
+    "frontedStarter": "Vi stannar inne eftersom ...",
+    "targetSv": "Vi stannar inne eftersom det alltid regnar i november.",
+    "targetTokens": [
+      "Vi",
+      "stannar",
+      "inne",
+      "eftersom",
+      "det",
+      "alltid",
+      "regnar",
+      "i",
+      "november"
+    ],
+    "en": "We stay inside because it always rains in November.",
+    "slots": {
+      "slot1": "Vi stannar inne eftersom",
+      "slot2Verb": "regnar",
+      "slot3Subject": "det",
+      "rest": "alltid i november"
+    },
+    "audioFile": "v2-55.mp3"
+  },
+  {
+    "id": "v2-56",
+    "category": "biff",
+    "neutralSv": "Vi hinner ofta med bussen.",
+    "frontedStarter": "De tror att ...",
+    "targetSv": "De tror att vi ofta hinner med bussen.",
+    "targetTokens": [
+      "De",
+      "tror",
+      "att",
+      "vi",
+      "ofta",
+      "hinner",
+      "med",
+      "bussen"
+    ],
+    "en": "They think that we often catch the bus.",
+    "slots": {
+      "slot1": "De tror att",
+      "slot2Verb": "hinner",
+      "slot3Subject": "vi",
+      "rest": "ofta med bussen"
+    },
+    "audioFile": "v2-56.mp3"
+  },
+  {
+    "id": "v2-57",
+    "category": "biff",
+    "neutralSv": "Mötet har redan börjat.",
+    "frontedStarter": "Man märker att ...",
+    "targetSv": "Man märker att mötet redan har börjat.",
+    "targetTokens": [
+      "Man",
+      "märker",
+      "att",
+      "mötet",
+      "redan",
+      "har",
+      "börjat"
+    ],
+    "en": "One notices that the meeting has already started.",
+    "slots": {
+      "slot1": "Man märker att",
+      "slot2Verb": "har",
+      "slot3Subject": "mötet",
+      "rest": "redan börjat"
+    },
+    "audioFile": "v2-57.mp3"
+  },
+  {
+    "id": "v2-58",
+    "category": "biff",
+    "neutralSv": "Datorn fungerar inte längre.",
+    "frontedStarter": "Han säger att ...",
+    "targetSv": "Han säger att datorn inte fungerar längre.",
+    "targetTokens": [
+      "Han",
+      "säger",
+      "att",
+      "datorn",
+      "inte",
+      "fungerar",
+      "längre"
+    ],
+    "en": "He says that the computer does not work anymore.",
+    "slots": {
+      "slot1": "Han säger att",
+      "slot2Verb": "fungerar",
+      "slot3Subject": "datorn",
+      "rest": "inte längre"
+    },
+    "audioFile": "v2-58.mp3"
+  },
+  {
+    "id": "v2-59",
+    "category": "biff",
+    "neutralSv": "Hyran ökar inte nästa år.",
+    "frontedStarter": "Jag hoppas att ...",
+    "targetSv": "Jag hoppas att hyran inte ökar nästa år.",
+    "targetTokens": [
+      "Jag",
+      "hoppas",
+      "att",
+      "hyran",
+      "inte",
+      "ökar",
+      "nästa",
+      "år"
+    ],
+    "en": "I hope that the rent does not increase next year.",
+    "slots": {
+      "slot1": "Jag hoppas att",
+      "slot2Verb": "ökar",
+      "slot3Subject": "hyran",
+      "rest": "inte nästa år"
+    },
+    "audioFile": "v2-59.mp3"
+  },
+  {
+    "id": "v2-60",
+    "category": "biff",
+    "neutralSv": "De kommer alltid i tid till jobbet.",
+    "frontedStarter": "Chefen tycker att ...",
+    "targetSv": "Chefen tycker att de alltid kommer i tid till jobbet.",
+    "targetTokens": [
+      "Chefen",
+      "tycker",
+      "att",
+      "de",
+      "alltid",
+      "kommer",
+      "i",
+      "tid",
+      "till",
+      "jobbet"
+    ],
+    "en": "The boss thinks that they always arrive on time for work.",
+    "slots": {
+      "slot1": "Chefen tycker att",
+      "slot2Verb": "kommer",
+      "slot3Subject": "de",
+      "rest": "alltid i tid till jobbet"
+    },
+    "audioFile": "v2-60.mp3"
+  },
+  {
+    "id": "v2-61",
+    "category": "biff",
+    "neutralSv": "Hon är aldrig sen till skolan.",
+    "frontedStarter": "Alla vet att ...",
+    "targetSv": "Alla vet att hon aldrig är sen till skolan.",
+    "targetTokens": [
+      "Alla",
+      "vet",
+      "att",
+      "hon",
+      "aldrig",
+      "är",
+      "sen",
+      "till",
+      "skolan"
+    ],
+    "en": "Everyone knows that she is never late for school.",
+    "slots": {
+      "slot1": "Alla vet att",
+      "slot2Verb": "är",
+      "slot3Subject": "hon",
+      "rest": "aldrig sen till skolan"
+    },
+    "audioFile": "v2-61.mp3"
+  },
+  {
+    "id": "v2-62",
+    "category": "biff",
+    "neutralSv": "Du behöver inte betala allt idag.",
+    "frontedStarter": "Det är bra att ...",
+    "targetSv": "Det är bra att du inte behöver betala allt idag.",
+    "targetTokens": [
+      "Det",
+      "är",
+      "bra",
+      "att",
+      "du",
+      "inte",
+      "behöver",
+      "betala",
+      "allt",
+      "idag"
+    ],
+    "en": "It is good that you do not need to pay everything today.",
+    "slots": {
+      "slot1": "Det är bra att",
+      "slot2Verb": "behöver",
+      "slot3Subject": "du",
+      "rest": "inte betala allt idag"
+    },
+    "audioFile": "v2-62.mp3"
+  },
+  {
+    "id": "v2-63",
+    "category": "indirect_question",
+    "neutralSv": "Var bor grannen nu?",
+    "frontedStarter": "Jag undrar var ...",
+    "targetSv": "Jag undrar var grannen bor nu.",
+    "targetTokens": [
+      "Jag",
+      "undrar",
+      "var",
+      "grannen",
+      "bor",
+      "nu"
+    ],
+    "en": "I wonder where the neighbor lives now.",
+    "slots": {
+      "slot1": "Jag undrar var",
+      "slot2Verb": "bor",
+      "slot3Subject": "grannen",
+      "rest": "nu"
+    },
+    "audioFile": "v2-63.mp3"
+  },
+  {
+    "id": "v2-64",
+    "category": "indirect_question",
+    "neutralSv": "När börjar mötet imorgon?",
+    "frontedStarter": "Jag undrar när ...",
+    "targetSv": "Jag undrar när mötet börjar imorgon.",
+    "targetTokens": [
+      "Jag",
+      "undrar",
+      "när",
+      "mötet",
+      "börjar",
+      "imorgon"
+    ],
+    "en": "I wonder when the meeting starts tomorrow.",
+    "slots": {
+      "slot1": "Jag undrar när",
+      "slot2Verb": "börjar",
+      "slot3Subject": "mötet",
+      "rest": "imorgon"
+    },
+    "audioFile": "v2-64.mp3"
+  },
+  {
+    "id": "v2-65",
+    "category": "indirect_question",
+    "neutralSv": "Kommer hon på festen ikväll?",
+    "frontedStarter": "Jag undrar om ...",
+    "targetSv": "Jag undrar om hon kommer på festen ikväll.",
+    "targetTokens": [
+      "Jag",
+      "undrar",
+      "om",
+      "hon",
+      "kommer",
+      "på",
+      "festen",
+      "ikväll"
+    ],
+    "en": "I wonder if she is coming to the party tonight.",
+    "slots": {
+      "slot1": "Jag undrar om",
+      "slot2Verb": "kommer",
+      "slot3Subject": "hon",
+      "rest": "på festen ikväll"
+    },
+    "audioFile": "v2-65.mp3"
+  },
+  {
+    "id": "v2-66",
+    "category": "indirect_question",
+    "neutralSv": "Varför stannar tåget här?",
+    "frontedStarter": "Jag undrar varför ...",
+    "targetSv": "Jag undrar varför tåget stannar här.",
+    "targetTokens": [
+      "Jag",
+      "undrar",
+      "varför",
+      "tåget",
+      "stannar",
+      "här"
+    ],
+    "en": "I wonder why the train stops here.",
+    "slots": {
+      "slot1": "Jag undrar varför",
+      "slot2Verb": "stannar",
+      "slot3Subject": "tåget",
+      "rest": "här"
+    },
+    "audioFile": "v2-66.mp3"
+  },
+  {
+    "id": "v2-67",
+    "category": "indirect_question",
+    "neutralSv": "Hur mår läkaren idag?",
+    "frontedStarter": "Jag undrar hur ...",
+    "targetSv": "Jag undrar hur läkaren mår idag.",
+    "targetTokens": [
+      "Jag",
+      "undrar",
+      "hur",
+      "läkaren",
+      "mår",
+      "idag"
+    ],
+    "en": "I wonder how the doctor is feeling today.",
+    "slots": {
+      "slot1": "Jag undrar hur",
+      "slot2Verb": "mår",
+      "slot3Subject": "läkaren",
+      "rest": "idag"
+    },
+    "audioFile": "v2-67.mp3"
+  },
+  {
+    "id": "v2-68",
+    "category": "indirect_question",
+    "neutralSv": "Vad kostar soffan egentligen?",
+    "frontedStarter": "Jag undrar vad ...",
+    "targetSv": "Jag undrar vad soffan kostar egentligen.",
+    "targetTokens": [
+      "Jag",
+      "undrar",
+      "vad",
+      "soffan",
+      "kostar",
+      "egentligen"
+    ],
+    "en": "I wonder what the sofa actually costs.",
+    "slots": {
+      "slot1": "Jag undrar vad",
+      "slot2Verb": "kostar",
+      "slot3Subject": "soffan",
+      "rest": "egentligen"
+    },
+    "audioFile": "v2-68.mp3"
+  },
+  {
+    "id": "v2-69",
+    "category": "indirect_question",
+    "neutralSv": "Vem ringer han till nu?",
+    "frontedStarter": "Jag undrar vem ...",
+    "targetSv": "Jag undrar vem han ringer till nu.",
+    "targetTokens": [
+      "Jag",
+      "undrar",
+      "vem",
+      "han",
+      "ringer",
+      "till",
+      "nu"
+    ],
+    "en": "I wonder who he is calling now.",
+    "slots": {
+      "slot1": "Jag undrar vem",
+      "slot2Verb": "ringer",
+      "slot3Subject": "han",
+      "rest": "till nu"
+    },
+    "audioFile": "v2-69.mp3"
+  },
+  {
+    "id": "v2-70",
+    "category": "indirect_question",
+    "neutralSv": "Har du läst artikeln ännu?",
+    "frontedStarter": "Jag undrar om ...",
+    "targetSv": "Jag undrar om du har läst artikeln ännu.",
+    "targetTokens": [
+      "Jag",
+      "undrar",
+      "om",
+      "du",
+      "har",
+      "läst",
+      "artikeln",
+      "ännu"
+    ],
+    "en": "I wonder if you have read the article yet.",
+    "slots": {
+      "slot1": "Jag undrar om",
+      "slot2Verb": "har",
+      "slot3Subject": "du",
+      "rest": "läst artikeln ännu"
+    },
+    "audioFile": "v2-70.mp3"
+  },
+  {
+    "id": "v2-71",
+    "category": "reflexive",
+    "neutralSv": "Jag har inte heller någon tid idag.",
+    "frontedStarter": "Idag ...",
+    "targetSv": "Idag har jag inte heller någon tid.",
+    "targetTokens": [
+      "Idag",
+      "har",
+      "jag",
+      "inte",
+      "heller",
+      "någon",
+      "tid"
+    ],
+    "en": "Today I do not have any time either.",
+    "slots": {
+      "slot1": "Idag",
+      "slot2Verb": "har",
+      "slot3Subject": "jag",
+      "rest": "inte heller någon tid"
+    },
+    "audioFile": "v2-71.mp3"
+  },
+  {
+    "id": "v2-72",
+    "category": "reflexive",
+    "neutralSv": "Vi hittar tyvärr inte heller något apotek här.",
+    "frontedStarter": "Tyvärr ...",
+    "targetSv": "Tyvärr hittar vi inte heller något apotek här.",
+    "targetTokens": [
+      "Tyvärr",
+      "hittar",
+      "vi",
+      "inte",
+      "heller",
+      "något",
+      "apotek",
+      "här"
+    ],
+    "en": "Unfortunately, we cannot find any pharmacy here either.",
+    "slots": {
+      "slot1": "Tyvärr",
+      "slot2Verb": "hittar",
+      "slot3Subject": "vi",
+      "rest": "inte heller något apotek här"
+    },
+    "audioFile": "v2-72.mp3"
+  },
+  {
+    "id": "v2-73",
+    "category": "reflexive",
+    "neutralSv": "Han känner inte heller några grannar på festen.",
+    "frontedStarter": "På festen ...",
+    "targetSv": "På festen känner han inte heller några grannar.",
+    "targetTokens": [
+      "På",
+      "festen",
+      "känner",
+      "han",
+      "inte",
+      "heller",
+      "några",
+      "grannar"
+    ],
+    "en": "At the party he does not know any neighbors either.",
+    "slots": {
+      "slot1": "På festen",
+      "slot2Verb": "känner",
+      "slot3Subject": "han",
+      "rest": "inte heller några grannar"
+    },
+    "audioFile": "v2-73.mp3"
+  },
+  {
+    "id": "v2-74",
+    "category": "reflexive",
+    "neutralSv": "Hon skriver alltid sin rapport på jobbet.",
+    "frontedStarter": "På jobbet ...",
+    "targetSv": "På jobbet skriver hon alltid sin rapport.",
+    "targetTokens": [
+      "På",
+      "jobbet",
+      "skriver",
+      "hon",
+      "alltid",
+      "sin",
+      "rapport"
+    ],
+    "en": "At work she always writes her own report.",
+    "slots": {
+      "slot1": "På jobbet",
+      "slot2Verb": "skriver",
+      "slot3Subject": "hon",
+      "rest": "alltid sin rapport"
+    },
+    "audioFile": "v2-74.mp3"
+  },
+  {
+    "id": "v2-75",
+    "category": "reflexive",
+    "neutralSv": "Han glömmer aldrig sitt lösenord här.",
+    "frontedStarter": "Här ...",
+    "targetSv": "Här glömmer han aldrig sitt lösenord.",
+    "targetTokens": [
+      "Här",
+      "glömmer",
+      "han",
+      "aldrig",
+      "sitt",
+      "lösenord"
+    ],
+    "en": "Here he never forgets his own password.",
+    "slots": {
+      "slot1": "Här",
+      "slot2Verb": "glömmer",
+      "slot3Subject": "han",
+      "rest": "aldrig sitt lösenord"
+    },
+    "audioFile": "v2-75.mp3"
+  },
+  {
+    "id": "v2-76",
+    "category": "reflexive",
+    "neutralSv": "De bjuder in sina vänner ikväll.",
+    "frontedStarter": "Ikväll ...",
+    "targetSv": "Ikväll bjuder de in sina vänner.",
+    "targetTokens": [
+      "Ikväll",
+      "bjuder",
+      "de",
+      "in",
+      "sina",
+      "vänner"
+    ],
+    "en": "Tonight they are inviting their own friends.",
+    "slots": {
+      "slot1": "Ikväll",
+      "slot2Verb": "bjuder",
+      "slot3Subject": "de",
+      "rest": "in sina vänner"
+    },
+    "audioFile": "v2-76.mp3"
   }
 ]

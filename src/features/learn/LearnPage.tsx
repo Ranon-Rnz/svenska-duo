@@ -1,4 +1,17 @@
-import { BookOpen, Check, ChevronDown, Compass, Lock, Play, Star, Trophy, X } from 'lucide-react'
+import {
+  ArrowLeftRight,
+  BookOpen,
+  Check,
+  ChevronDown,
+  Compass,
+  Layers,
+  Lock,
+  Play,
+  Star,
+  Timer,
+  Trophy,
+  X,
+} from 'lucide-react'
 import { motion } from 'framer-motion'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -176,23 +189,25 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
   }
 
   return (
-    <div className="space-y-6 pb-4">
+    <div className="space-y-3 pb-4">
       {/* Compact Course Section Switcher Header */}
-      <DuoCard className="flex items-center justify-between gap-2.5 p-3">
+      <DuoCard className="flex items-center justify-between gap-2 p-2">
         <button
           type="button"
           onClick={() => {
             setSwitcherOpen(true)
           }}
           aria-label={t('learn.sections.changeSection')}
-          className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2.5 rounded-xl text-left select-none"
+          className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2 rounded-xl text-left select-none"
         >
           <span
             className={cn(
-              'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-b-2 text-xs font-extrabold uppercase',
+              'flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border-b-2 text-xs font-extrabold uppercase',
               activeSlot.id === 'sec0'
                 ? 'border-duo-purple-lip bg-duo-purple text-[#1F1726]'
-                : 'border-duo-green-lip bg-duo-green text-white',
+                : activeSlot.id === 'sec2'
+                  ? 'border-duo-blue-lip bg-duo-blue text-white'
+                  : 'border-duo-green-lip bg-duo-green text-white',
             )}
           >
             {activeSlot.cefr}
@@ -211,8 +226,8 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
           />
         </button>
 
-        <div className="flex shrink-0 items-center gap-1 rounded-xl border-2 border-border-light bg-canvas-light p-0.5 dark:border-border-dark dark:bg-canvas-dark">
-          {(['sec0', 'sec1'] as const).map((secId) => {
+        <div className="flex shrink-0 items-center gap-0.5 rounded-xl border-2 border-border-light bg-canvas-light p-0.5 dark:border-border-dark dark:bg-canvas-dark">
+          {(['sec0', 'sec1', 'sec2'] as const).map((secId) => {
             const isSelected = activeSectionId === secId
             return (
               <button
@@ -223,17 +238,21 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
                   setActiveSectionId(secId)
                 }}
                 className={cn(
-                  'min-h-[44px] min-w-[44px] rounded-lg px-2.5 text-xs font-extrabold uppercase select-none transition-colors',
+                  'min-h-[44px] min-w-[44px] rounded-lg px-2 text-xs font-extrabold uppercase select-none transition-colors',
                   isSelected
                     ? secId === 'sec0'
                       ? 'bg-duo-purple text-[#1F1726]'
-                      : 'bg-duo-green text-white'
+                      : secId === 'sec2'
+                        ? 'bg-duo-blue text-white'
+                        : 'bg-duo-green text-white'
                     : 'text-[#777777] hover:text-[#3C3C3C] dark:text-[#AFAFAF] dark:hover:text-white',
                 )}
               >
                 {secId === 'sec0'
                   ? t('learn.sections.sec0Badge')
-                  : t('learn.sections.sec1Badge')}
+                  : secId === 'sec2'
+                    ? t('learn.sections.sec2Badge')
+                    : t('learn.sections.sec1Badge')}
               </button>
             )
           })}
@@ -261,7 +280,7 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
             {/* Sticky Unit Banner */}
             <div
               className={cn(
-                'sticky top-[calc(58px+var(--safe-top))] z-20 rounded-2xl border-b-4 px-4 py-3 shadow-sm',
+                'sticky top-0 z-20 rounded-2xl border-b-4 px-4 py-2.5 shadow-sm',
                 theme.banner,
               )}
             >
@@ -311,10 +330,48 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
                 const isCompleted = node.status === 'completed'
                 const isActive = node.status === 'active'
                 const isChest = node.kind === 'chest'
+                const practiceType = node.practiceType
                 const radius = 40
                 const circumference = 2 * Math.PI * radius
                 const dashOffset =
                   circumference - (node.progressPercent / 100) * circumference
+
+                const practiceRingHex =
+                  practiceType === 'en_ett'
+                    ? '#1CB0F6'
+                    : practiceType === 'v2'
+                      ? '#FFC800'
+                      : practiceType === 'flashcards'
+                        ? '#CE82FF'
+                        : theme.ringHex
+
+                const practiceActiveClasses =
+                  practiceType === 'en_ett'
+                    ? 'border-duo-blue-lip bg-duo-blue text-white'
+                    : practiceType === 'v2'
+                      ? 'border-duo-gold-lip bg-duo-gold text-[#1F2428]'
+                      : practiceType === 'flashcards'
+                        ? 'border-duo-purple-lip bg-duo-purple text-[#1F1726]'
+                        : theme.activeNode
+
+                const practicePreviewClasses =
+                  practiceType === 'en_ett'
+                    ? 'border-2 border-b-[6px] border-dashed border-duo-blue bg-duo-blue/15 text-duo-blue active:translate-y-[2px]'
+                    : practiceType === 'v2'
+                      ? 'border-2 border-b-[6px] border-dashed border-duo-gold bg-duo-gold/15 text-[#9A6E00] dark:text-duo-gold active:translate-y-[2px]'
+                      : 'border-2 border-b-[6px] border-dashed border-duo-purple bg-duo-purple/15 text-duo-purple active:translate-y-[2px]'
+
+                const renderPracticeIcon = () => {
+                  if (practiceType === 'en_ett') {
+                    return <Timer className="h-7 w-7 stroke-[2.3]" aria-hidden="true" />
+                  }
+                  if (practiceType === 'v2') {
+                    return (
+                      <ArrowLeftRight className="h-7 w-7 stroke-[2.3]" aria-hidden="true" />
+                    )
+                  }
+                  return <Layers className="h-7 w-7 stroke-[2.3]" aria-hidden="true" />
+                }
 
                 return (
                   <div
@@ -358,7 +415,7 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
                             cy="46"
                             r={radius}
                             fill="none"
-                            stroke={theme.ringHex}
+                            stroke={practiceRingHex}
                             strokeWidth="6"
                             strokeLinecap="round"
                             strokeDasharray={circumference}
@@ -369,6 +426,7 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
 
                       <button
                         type="button"
+                        data-practice-type={practiceType}
                         disabled={node.status === 'locked' && !exploreMode}
                         onClick={() => handleNodeClick(node)}
                         aria-label={`${node.title} — ${
@@ -382,22 +440,48 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
                         }`}
                         className={cn(
                           'flex items-center justify-center select-none transition-transform duration-100',
-                          isActive
-                            ? 'absolute h-[70px] w-[70px] rounded-full'
-                            : 'h-[72px] w-[72px] rounded-full',
+                          practiceType
+                            ? isActive
+                              ? 'absolute h-[66px] w-[66px] rounded-[20px]'
+                              : 'h-[72px] w-[72px] rounded-[20px]'
+                            : isActive
+                              ? 'absolute h-[70px] w-[70px] rounded-full'
+                              : 'h-[72px] w-[72px] rounded-full',
                           isChest && 'h-[74px] w-[82px] rounded-2xl',
                           isCompleted &&
                             'border-b-[6px] border-duo-gold-lip bg-duo-gold text-[#1F2428] active:translate-y-[3px] active:border-b-2',
                           isActive &&
-                            `${theme.activeNode} border-b-[6px] active:translate-y-[3px] active:border-b-2`,
+                            `${practiceActiveClasses} border-b-[6px] active:translate-y-[3px] active:border-b-2`,
                           node.status === 'locked' &&
                             (exploreMode
-                              ? 'border-2 border-dashed border-duo-purple bg-duo-purple/15 text-duo-purple active:translate-y-[2px]'
+                              ? practiceType
+                                ? practicePreviewClasses
+                                : 'border-2 border-dashed border-duo-purple bg-duo-purple/15 text-duo-purple active:translate-y-[2px]'
                               : 'cursor-not-allowed border-b-[6px] border-[#C9C9C9] bg-[#E5E5E5] text-[#9A9A9A] dark:border-[#243239] dark:bg-[#2B3B43] dark:text-[#667882]'),
                         )}
                       >
                         {isChest ? (
                           <Trophy className="h-8 w-8 stroke-[2.3]" aria-hidden="true" />
+                        ) : practiceType ? (
+                          isCompleted ? (
+                            <div className="relative flex items-center justify-center">
+                              {renderPracticeIcon()}
+                              <Check
+                                className="absolute -right-2.5 -bottom-1.5 h-4 w-4 rounded-full bg-white p-0.5 text-duo-gold-lip stroke-[3]"
+                                aria-hidden="true"
+                              />
+                            </div>
+                          ) : node.status === 'locked' && !exploreMode ? (
+                            <div className="relative flex items-center justify-center">
+                              {renderPracticeIcon()}
+                              <Lock
+                                className="absolute -right-2.5 -bottom-1.5 h-3.5 w-3.5"
+                                aria-hidden="true"
+                              />
+                            </div>
+                          ) : (
+                            renderPracticeIcon()
+                          )
                         ) : isCompleted ? (
                           <div className="relative flex items-center justify-center">
                             <Star className="h-8 w-8 fill-current" aria-hidden="true" />
@@ -509,7 +593,9 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
                         ? 'bg-border-light text-[#777777] dark:bg-border-dark dark:text-[#AFAFAF]'
                         : slot.id === 'sec0'
                           ? 'bg-duo-purple text-[#1F1726]'
-                          : 'bg-duo-green text-white',
+                          : slot.id === 'sec2'
+                            ? 'bg-duo-blue text-white'
+                            : 'bg-duo-green text-white',
                     )}
                   >
                     {slot.cefr}

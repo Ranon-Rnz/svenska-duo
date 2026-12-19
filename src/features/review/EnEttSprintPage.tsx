@@ -13,7 +13,7 @@ import {
 import { AnimatePresence, motion } from 'framer-motion'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { audioService } from '../../core/audio/audioService'
 import { sfxService } from '../../core/audio/sfxService'
 import {
@@ -28,6 +28,7 @@ import {
   loadEnEttStats,
   recordEnEttMistake,
 } from '../../core/enEtt/enEttService'
+import { markPracticeNodeCompleted } from '../../core/fsrs'
 import {
   triggerCorrectHaptic,
   triggerLessonCompleteHaptic,
@@ -66,8 +67,15 @@ function lookupBareAudioOnly(promptWord: string): string | undefined {
 export function EnEttSprintPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
   const hapticsEnabled = useAppStore((s) => s.hapticsEnabled)
   const exploreMode = useAppStore((s) => s.exploreMode)
+
+  const rawReturnTo = searchParams.get('returnTo')
+  const returnTo =
+    rawReturnTo === '/' || rawReturnTo === '/review' ? rawReturnTo : '/review'
+  const nodeId = searchParams.get('nodeId')?.trim() || null
+  const isPreview = searchParams.get('preview') === '1'
 
   const [loading, setLoading] = useState(true)
   const [queue, setQueue] = useState<EnEttCardItem[]>([])
@@ -106,7 +114,7 @@ export function EnEttSprintPage() {
       return true
     }
     audioService.stop()
-    navigate('/review')
+    navigate(returnTo)
     return true
   }, true)
 
@@ -191,27 +199,36 @@ export function EnEttSprintPage() {
     if (!sessionDone || loading || completionSavedRef.current) return
     completionSavedRef.current = true
 
-    const xp = computeEnEttRoundXp(correctCount, attemptsCount)
-    setEarnedXp(xp)
-
     sfxService.playLessonCompleteFanfare()
     if (hapticsEnabled) void triggerLessonCompleteHaptic()
+
+    if (isPreview) {
+      setEarnedXp(0)
+      return
+    }
+
+    const xp = computeEnEttRoundXp(correctCount, attemptsCount)
+    setEarnedXp(xp)
 
     if (attemptsCount === 0) return
 
     setSaving(true)
-    void completeEnEttRound({
-      correctCount,
-      attemptsCount,
-      xpEarned: xp,
-    })
-      .then((res) => {
+    void (async () => {
+      try {
+        const res = await completeEnEttRound({
+          correctCount,
+          attemptsCount,
+          xpEarned: xp,
+        })
         setSavedStats(res.stats)
-      })
-      .finally(() => {
+        if (nodeId) {
+          await markPracticeNodeCompleted(nodeId, 0)
+        }
+      } finally {
         setSaving(false)
-      })
-  }, [attemptsCount, correctCount, hapticsEnabled, loading, sessionDone])
+      }
+    })()
+  }, [attemptsCount, correctCount, hapticsEnabled, isPreview, loading, nodeId, sessionDone])
 
   const currentCard = queue[currentIndex] ?? null
   const bareAudioFile = useMemo(
@@ -253,7 +270,9 @@ export function EnEttSprintPage() {
       setCombo(0)
       sfxService.playWrongThud()
       if (hapticsEnabled) void triggerWrongHaptic()
-      void recordEnEttMistake(currentCard.lexeme.id)
+      if (!isPreview) {
+        void recordEnEttMistake(currentCard.lexeme.id)
+      }
     }
 
     // Play full article + noun MP3 immediately; audioService aborts any prior clip cleanly.
@@ -323,7 +342,7 @@ export function EnEttSprintPage() {
   const handleRequestExit = () => {
     audioService.stop()
     if (sessionDone || queue.length === 0) {
-      navigate('/review')
+      navigate(returnTo)
       return
     }
     setExitConfirmOpen(true)
@@ -638,10 +657,14 @@ export function EnEttSprintPage() {
                   <Award className="h-11 w-11" aria-hidden="true" />
                 </motion.div>
                 <h1 className="text-2xl font-extrabold text-[#3C3C3C] dark:text-white">
-                  {t('review.enEttSprint.summaryTitle')}
+                  {isPreview
+                    ? t('lesson.complete.titlePreview')
+                    : t('review.enEttSprint.summaryTitle')}
                 </h1>
                 <p className="mt-1 text-sm font-semibold text-[#777777] dark:text-[#AFAFAF]">
-                  {t('review.enEttSprint.summarySubtitle')}
+                  {isPreview
+                    ? t('lesson.complete.subtitlePreview')
+                    : t('review.enEttSprint.summarySubtitle')}
                 </p>
               </div>
 
@@ -716,9 +739,11 @@ export function EnEttSprintPage() {
                 size="lg"
                 fullWidth
                 disabled={saving}
-                onClick={() => navigate('/review')}
+                onClick={() => navigate(returnTo)}
               >
-                {t('review.enEttSprint.done')}
+                {returnTo === '/'
+                  ? t('lesson.backToPath')
+                  : t('review.enEttSprint.done')}
               </DuoButton>
             </div>
           </div>
@@ -766,7 +791,7 @@ export function EnEttSprintPage() {
             onClick={() => {
               setExitConfirmOpen(false)
               audioService.stop()
-              navigate('/review')
+              navigate(returnTo)
             }}
           >
             {t('review.enEttSprint.exitQuit')}

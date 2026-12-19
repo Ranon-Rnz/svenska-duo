@@ -193,6 +193,7 @@
               "title": "Unit 1 Review",
               "subtitle": "Mixed Practice",
               "kind": "review",
+              "practiceType": "en_ett",
               "xpReward": 25,
               "offsetX": 48,
               "lexemeIds": [
@@ -407,6 +408,7 @@
               "title": "Unit 2 Review",
               "subtitle": "Food & Gender Drill",
               "kind": "review",
+              "practiceType": "flashcards",
               "xpReward": 25,
               "offsetX": 48,
               "lexemeIds": [
@@ -623,6 +625,7 @@
               "title": "Unit 3 Review",
               "subtitle": "V2 Word Order Check",
               "kind": "review",
+              "practiceType": "v2",
               "xpReward": 25,
               "offsetX": 48,
               "lexemeIds": [
@@ -842,6 +845,7 @@
               "title": "Unit 4 Review",
               "subtitle": "Questions & Time",
               "kind": "review",
+              "practiceType": "en_ett",
               "xpReward": 25,
               "offsetX": 48,
               "lexemeIds": [

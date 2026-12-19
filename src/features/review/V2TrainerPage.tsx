@@ -12,10 +12,11 @@ import {
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { audioService } from '../../core/audio/audioService'
 import { sfxService } from '../../core/audio/sfxService'
 import { resolveSwedishWordAudio } from '../../core/audio/wordAudioMap'
+import { markPracticeNodeCompleted } from '../../core/fsrs'
 import {
   triggerCorrectHaptic,
   triggerLessonCompleteHaptic,
@@ -42,10 +43,43 @@ import { cn } from '../../ui/utils/cn'
 const V2_ROUND_LENGTH = 8
 const TILE_SPRING = { type: 'spring' as const, stiffness: 520, damping: 36 }
 
+const BIFF_ADVERBS = new Set([
+  'inte',
+  'alltid',
+  'aldrig',
+  'ofta',
+  'redan',
+  'gärna',
+  'kanske',
+  'faktiskt',
+  'verkligen',
+  'förmodligen',
+  'egentligen',
+])
+
+function splitBiffRest(rest: string): { adv: string | null; tail: string } {
+  const parts = rest.trim().split(/\s+/).filter(Boolean)
+  if (parts.length === 0) return { adv: null, tail: '' }
+  const firstClean = parts[0]
+    .toLowerCase()
+    .replace(/^[.,!?;:"'()—–-]+|[.,!?;:"'()—–-]+$/g, '')
+  if (BIFF_ADVERBS.has(firstClean)) {
+    return { adv: parts[0], tail: parts.slice(1).join(' ') }
+  }
+  return { adv: null, tail: rest }
+}
+
 export function V2TrainerPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
   const hapticsEnabled = useAppStore((s) => s.hapticsEnabled)
+
+  const rawReturnTo = searchParams.get('returnTo')
+  const returnTo =
+    rawReturnTo === '/' || rawReturnTo === '/review' ? rawReturnTo : '/review'
+  const nodeId = searchParams.get('nodeId')?.trim() || null
+  const isPreview = searchParams.get('preview') === '1'
 
   const [questions, setQuestions] = useState<V2Question[]>([])
   const [currentIndex, setCurrentIndex] = useState(0)
@@ -73,7 +107,7 @@ export function V2TrainerPage() {
       return true
     }
     audioService.stop()
-    navigate('/review')
+    navigate(returnTo)
     return true
   }, true)
 
@@ -89,12 +123,28 @@ export function V2TrainerPage() {
 
   const startNewRound = useCallback(async () => {
     completionSavedRef.current = false
-    const [session, prevStats] = await Promise.all([
+    const [rawSession, prevStats] = await Promise.all([
       Promise.resolve(
         generateV2Session(V2_DRILLS, V2_ROUND_LENGTH, `v2-${Date.now()}`),
       ),
       loadV2Stats(),
     ])
+    const session = [...rawSession]
+    if (
+      !nodeId &&
+      session.length > 0 &&
+      session[0].drill.category &&
+      session[0].drill.category !== 'v2_fronting'
+    ) {
+      const classicIdx = session.findIndex(
+        (q) => !q.drill.category || q.drill.category === 'v2_fronting',
+      )
+      if (classicIdx > 0) {
+        const tmp = session[0]
+        session[0] = session[classicIdx]
+        session[classicIdx] = tmp
+      }
+    }
     setQuestions(session)
     setCurrentIndex(0)
     setSelectedTokenIds([])
@@ -103,7 +153,7 @@ export function V2TrainerPage() {
     setSessionDone(false)
     setEarnedXp(0)
     setSavedStats(prevStats)
-  }, [])
+  }, [nodeId])
 
   useEffect(() => {
     void startNewRound()
@@ -196,25 +246,37 @@ export function V2TrainerPage() {
   useEffect(() => {
     if (!sessionDone || completionSavedRef.current) return
     completionSavedRef.current = true
-    const xp = computeV2RoundXp(correctCount, outcomes.length)
-    setEarnedXp(xp)
 
     sfxService.playLessonCompleteFanfare()
     if (hapticsEnabled) void triggerLessonCompleteHaptic()
 
+    if (isPreview) {
+      setEarnedXp(0)
+      return
+    }
+
+    const xp = computeV2RoundXp(correctCount, outcomes.length)
+    setEarnedXp(xp)
+
+    if (outcomes.length === 0) return
+
     setSaving(true)
-    void completeV2Round({
-      correctCount,
-      attemptsCount: outcomes.length,
-      xpEarned: xp,
-    })
-      .then((res) => {
+    void (async () => {
+      try {
+        const res = await completeV2Round({
+          correctCount,
+          attemptsCount: outcomes.length,
+          xpEarned: xp,
+        })
         setSavedStats(res.stats)
-      })
-      .finally(() => {
+        if (nodeId) {
+          await markPracticeNodeCompleted(nodeId, 0)
+        }
+      } finally {
         setSaving(false)
-      })
-  }, [correctCount, hapticsEnabled, outcomes.length, sessionDone])
+      }
+    })()
+  }, [correctCount, hapticsEnabled, isPreview, nodeId, outcomes.length, sessionDone])
 
   const handleRequestExit = () => {
     audioService.stop()
@@ -223,7 +285,7 @@ export function V2TrainerPage() {
       questions.length === 0 ||
       (currentIndex === 0 && outcomes.length === 0 && selectedTokenIds.length === 0)
     ) {
-      navigate('/review')
+      navigate(returnTo)
       return
     }
     setExitConfirmOpen(true)
@@ -297,7 +359,15 @@ export function V2TrainerPage() {
               >
                 <div className="space-y-1">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-duo-gold/15 px-3 py-1 text-xs font-extrabold text-[#9A6E00] uppercase dark:text-duo-gold">
-                    <span>{t('review.v2Trainer.badge')}</span>
+                    <span>
+                      {currentQuestion.drill.category === 'biff'
+                        ? t('review.v2Trainer.badgeBiff')
+                        : currentQuestion.drill.category === 'indirect_question'
+                          ? t('review.v2Trainer.badgeIndirect')
+                          : currentQuestion.drill.category === 'reflexive'
+                            ? t('review.v2Trainer.badgeReflexive')
+                            : t('review.v2Trainer.badge')}
+                    </span>
                   </span>
                   <h1 className="pt-1 text-xl font-extrabold text-[#3C3C3C] dark:text-white">
                     {t('review.v2Trainer.prompt')}
@@ -492,6 +562,16 @@ export function V2TrainerPage() {
                                 {t('review.v2Trainer.inversionTip')}
                               </p>
                             )}
+                            {gradeResult.isBiffMistake && (
+                              <p className="mt-0.5 text-xs font-bold opacity-90">
+                                {t('review.v2Trainer.biffTip')}
+                              </p>
+                            )}
+                            {gradeResult.isIndirectOrderMistake && (
+                              <p className="mt-0.5 text-xs font-bold opacity-90">
+                                {t('review.v2Trainer.indirectTip')}
+                              </p>
+                            )}
                           </div>
                         </div>
 
@@ -511,56 +591,176 @@ export function V2TrainerPage() {
                         </button>
                       </div>
 
-                      {/* Color-coded V2 Slot Diagram */}
-                      <div
-                        data-testid="v2-slot-diagram"
-                        className="grid grid-cols-4 gap-1.5 text-center"
-                      >
-                        <div className="rounded-lg border border-duo-blue/40 bg-duo-blue/15 px-1.5 py-1.5">
-                          <p className="text-[10px] font-extrabold text-duo-blue uppercase">
-                            {t('review.v2Trainer.slot1Label')}
-                          </p>
-                          <p
-                            lang="sv"
-                            className="truncate text-xs font-extrabold text-[#3C3C3C] dark:text-white"
+                      {/* Color-coded V2 / BIFF / Indirect Slot Diagram */}
+                      {(() => {
+                        const category =
+                          currentQuestion.drill.category ?? 'v2_fronting'
+                        const slots = currentQuestion.drill.slots
+
+                        if (category === 'biff') {
+                          const { adv, tail } = splitBiffRest(slots.rest)
+                          const advVerbText = adv
+                            ? `${adv} ${slots.slot2Verb}`
+                            : slots.slot2Verb
+                          return (
+                            <div
+                              data-testid="v2-slot-diagram"
+                              className="grid grid-cols-4 gap-1.5 text-center"
+                            >
+                              <div className="rounded-lg border border-duo-blue/40 bg-duo-blue/15 px-1.5 py-1.5">
+                                <p className="text-[10px] font-extrabold text-duo-blue uppercase">
+                                  {t('review.v2Trainer.slotStarterLabel')}
+                                </p>
+                                <p
+                                  lang="sv"
+                                  className="truncate text-xs font-extrabold text-[#3C3C3C] dark:text-white"
+                                >
+                                  {slots.slot1}
+                                </p>
+                              </div>
+                              <div className="rounded-lg border border-duo-purple/40 bg-duo-purple/15 px-1.5 py-1.5">
+                                <p className="text-[10px] font-extrabold text-duo-purple uppercase">
+                                  {t('review.v2Trainer.slotSubjectFirstLabel')}
+                                </p>
+                                <p
+                                  lang="sv"
+                                  className="truncate text-xs font-extrabold text-[#3C3C3C] dark:text-white"
+                                >
+                                  {slots.slot3Subject}
+                                </p>
+                              </div>
+                              <div className="rounded-lg border-2 border-duo-gold bg-duo-gold/20 px-1.5 py-1.5">
+                                <p className="text-[10px] font-extrabold text-[#9A6E00] uppercase dark:text-duo-gold">
+                                  {t('review.v2Trainer.slotAdvVerbLabel')}
+                                </p>
+                                <p
+                                  lang="sv"
+                                  className="truncate text-xs font-extrabold text-[#3C3C3C] dark:text-white"
+                                >
+                                  {advVerbText}
+                                </p>
+                              </div>
+                              <div className="rounded-lg border border-border-light bg-white/60 px-1.5 py-1.5 dark:border-border-dark dark:bg-black/20">
+                                <p className="text-[10px] font-extrabold text-[#777777] uppercase dark:text-[#AFAFAF]">
+                                  {t('review.v2Trainer.slot4Label')}
+                                </p>
+                                <p
+                                  lang="sv"
+                                  className="truncate text-xs font-extrabold text-[#3C3C3C] dark:text-white"
+                                >
+                                  {tail || '—'}
+                                </p>
+                              </div>
+                            </div>
+                          )
+                        }
+
+                        if (category === 'indirect_question') {
+                          return (
+                            <div
+                              data-testid="v2-slot-diagram"
+                              className="grid grid-cols-4 gap-1.5 text-center"
+                            >
+                              <div className="rounded-lg border border-duo-blue/40 bg-duo-blue/15 px-1.5 py-1.5">
+                                <p className="text-[10px] font-extrabold text-duo-blue uppercase">
+                                  {t('review.v2Trainer.slotStarterLabel')}
+                                </p>
+                                <p
+                                  lang="sv"
+                                  className="truncate text-xs font-extrabold text-[#3C3C3C] dark:text-white"
+                                >
+                                  {slots.slot1}
+                                </p>
+                              </div>
+                              <div className="rounded-lg border border-duo-purple/40 bg-duo-purple/15 px-1.5 py-1.5">
+                                <p className="text-[10px] font-extrabold text-duo-purple uppercase">
+                                  {t('review.v2Trainer.slotSubjectFirstLabel')}
+                                </p>
+                                <p
+                                  lang="sv"
+                                  className="truncate text-xs font-extrabold text-[#3C3C3C] dark:text-white"
+                                >
+                                  {slots.slot3Subject}
+                                </p>
+                              </div>
+                              <div className="rounded-lg border-2 border-duo-gold bg-duo-gold/20 px-1.5 py-1.5">
+                                <p className="text-[10px] font-extrabold text-[#9A6E00] uppercase dark:text-duo-gold">
+                                  {t('review.v2Trainer.slotVerbAfterSubjectLabel')}
+                                </p>
+                                <p
+                                  lang="sv"
+                                  className="truncate text-xs font-extrabold text-[#3C3C3C] dark:text-white"
+                                >
+                                  {slots.slot2Verb}
+                                </p>
+                              </div>
+                              <div className="rounded-lg border border-border-light bg-white/60 px-1.5 py-1.5 dark:border-border-dark dark:bg-black/20">
+                                <p className="text-[10px] font-extrabold text-[#777777] uppercase dark:text-[#AFAFAF]">
+                                  {t('review.v2Trainer.slot4Label')}
+                                </p>
+                                <p
+                                  lang="sv"
+                                  className="truncate text-xs font-extrabold text-[#3C3C3C] dark:text-white"
+                                >
+                                  {slots.rest}
+                                </p>
+                              </div>
+                            </div>
+                          )
+                        }
+
+                        return (
+                          <div
+                            data-testid="v2-slot-diagram"
+                            className="grid grid-cols-4 gap-1.5 text-center"
                           >
-                            {currentQuestion.drill.slots.slot1}
-                          </p>
-                        </div>
-                        <div className="rounded-lg border-2 border-duo-gold bg-duo-gold/20 px-1.5 py-1.5">
-                          <p className="text-[10px] font-extrabold text-[#9A6E00] uppercase dark:text-duo-gold">
-                            {t('review.v2Trainer.slot2Label')}
-                          </p>
-                          <p
-                            lang="sv"
-                            className="truncate text-xs font-extrabold text-[#3C3C3C] dark:text-white"
-                          >
-                            {currentQuestion.drill.slots.slot2Verb}
-                          </p>
-                        </div>
-                        <div className="rounded-lg border border-duo-purple/40 bg-duo-purple/15 px-1.5 py-1.5">
-                          <p className="text-[10px] font-extrabold text-duo-purple uppercase">
-                            {t('review.v2Trainer.slot3Label')}
-                          </p>
-                          <p
-                            lang="sv"
-                            className="truncate text-xs font-extrabold text-[#3C3C3C] dark:text-white"
-                          >
-                            {currentQuestion.drill.slots.slot3Subject}
-                          </p>
-                        </div>
-                        <div className="rounded-lg border border-border-light bg-white/60 px-1.5 py-1.5 dark:border-border-dark dark:bg-black/20">
-                          <p className="text-[10px] font-extrabold text-[#777777] uppercase dark:text-[#AFAFAF]">
-                            {t('review.v2Trainer.slot4Label')}
-                          </p>
-                          <p
-                            lang="sv"
-                            className="truncate text-xs font-extrabold text-[#3C3C3C] dark:text-white"
-                          >
-                            {currentQuestion.drill.slots.rest}
-                          </p>
-                        </div>
-                      </div>
+                            <div className="rounded-lg border border-duo-blue/40 bg-duo-blue/15 px-1.5 py-1.5">
+                              <p className="text-[10px] font-extrabold text-duo-blue uppercase">
+                                {t('review.v2Trainer.slot1Label')}
+                              </p>
+                              <p
+                                lang="sv"
+                                className="truncate text-xs font-extrabold text-[#3C3C3C] dark:text-white"
+                              >
+                                {slots.slot1}
+                              </p>
+                            </div>
+                            <div className="rounded-lg border-2 border-duo-gold bg-duo-gold/20 px-1.5 py-1.5">
+                              <p className="text-[10px] font-extrabold text-[#9A6E00] uppercase dark:text-duo-gold">
+                                {t('review.v2Trainer.slot2Label')}
+                              </p>
+                              <p
+                                lang="sv"
+                                className="truncate text-xs font-extrabold text-[#3C3C3C] dark:text-white"
+                              >
+                                {slots.slot2Verb}
+                              </p>
+                            </div>
+                            <div className="rounded-lg border border-duo-purple/40 bg-duo-purple/15 px-1.5 py-1.5">
+                              <p className="text-[10px] font-extrabold text-duo-purple uppercase">
+                                {t('review.v2Trainer.slot3Label')}
+                              </p>
+                              <p
+                                lang="sv"
+                                className="truncate text-xs font-extrabold text-[#3C3C3C] dark:text-white"
+                              >
+                                {slots.slot3Subject}
+                              </p>
+                            </div>
+                            <div className="rounded-lg border border-border-light bg-white/60 px-1.5 py-1.5 dark:border-border-dark dark:bg-black/20">
+                              <p className="text-[10px] font-extrabold text-[#777777] uppercase dark:text-[#AFAFAF]">
+                                {t('review.v2Trainer.slot4Label')}
+                              </p>
+                              <p
+                                lang="sv"
+                                className="truncate text-xs font-extrabold text-[#3C3C3C] dark:text-white"
+                              >
+                                {slots.rest}
+                              </p>
+                            </div>
+                          </div>
+                        )
+                      })()}
 
                       <DuoButton
                         variant={gradeResult.correct ? 'green' : 'red'}
@@ -597,10 +797,14 @@ export function V2TrainerPage() {
                   <Award className="h-11 w-11" aria-hidden="true" />
                 </motion.div>
                 <h1 className="text-2xl font-extrabold text-[#3C3C3C] dark:text-white">
-                  {t('review.v2Trainer.summaryTitle')}
+                  {isPreview
+                    ? t('lesson.complete.titlePreview')
+                    : t('review.v2Trainer.summaryTitle')}
                 </h1>
                 <p className="mt-1 text-sm font-semibold text-[#777777] dark:text-[#AFAFAF]">
-                  {t('review.v2Trainer.summarySubtitle')}
+                  {isPreview
+                    ? t('lesson.complete.subtitlePreview')
+                    : t('review.v2Trainer.summarySubtitle')}
                 </p>
               </div>
 
@@ -671,9 +875,11 @@ export function V2TrainerPage() {
                 size="lg"
                 fullWidth
                 disabled={saving}
-                onClick={() => navigate('/review')}
+                onClick={() => navigate(returnTo)}
               >
-                {t('review.v2Trainer.done')}
+                {returnTo === '/'
+                  ? t('lesson.backToPath')
+                  : t('review.v2Trainer.done')}
               </DuoButton>
             </div>
           </div>
@@ -721,7 +927,7 @@ export function V2TrainerPage() {
             onClick={() => {
               setExitConfirmOpen(false)
               audioService.stop()
-              navigate('/review')
+              navigate(returnTo)
             }}
           >
             {t('review.v2Trainer.exitQuit')}

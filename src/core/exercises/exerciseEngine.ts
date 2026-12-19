@@ -1516,7 +1516,14 @@ export function reconcileLessonProgress(
     nodesBySection.set(secId, bucket)
   }
 
-  for (const sectionNodes of nodesBySection.values()) {
+  const sec1Nodes = nodesBySection.get('sec1') ?? []
+  const sec1FinalNode =
+    sec1Nodes.length > 0 ? sec1Nodes[sec1Nodes.length - 1] : undefined
+  const sec1Completed = sec1FinalNode
+    ? progressByNode.get(sec1FinalNode.id)?.status === 'completed'
+    : progressByNode.get('sec1-unit13-node7')?.status === 'completed'
+
+  for (const [secId, sectionNodes] of nodesBySection.entries()) {
     let hasAnyActiveOrCompleted = sectionNodes.some((n) => {
       const row = progressByNode.get(n.id)
       return row?.status === 'active' || row?.status === 'completed'
@@ -1531,10 +1538,11 @@ export function reconcileLessonProgress(
         const r = progressByNode.get(n.id)
         return r?.status === 'active' || r?.status === 'completed'
       })
+      const canActivateFirst = secId === 'sec2' ? sec1Completed : true
 
       if (!existing) {
         const shouldActivate =
-          (i === 0 && !hasAnyActiveOrCompleted) ||
+          (i === 0 && canActivateFirst && !hasAnyActiveOrCompleted) ||
           (prevCompleted && !hasLaterActiveOrCompleted)
         if (shouldActivate) {
           hasAnyActiveOrCompleted = true
@@ -1551,9 +1559,14 @@ export function reconcileLessonProgress(
         upsertByNode.set(node.id, created)
       } else if (
         existing.status === 'locked' &&
-        prevCompleted &&
-        !hasLaterActiveOrCompleted
+        ((i === 0 &&
+          secId === 'sec2' &&
+          sec1Completed &&
+          !hasAnyActiveOrCompleted &&
+          !hasLaterActiveOrCompleted) ||
+          (prevCompleted && !hasLaterActiveOrCompleted))
       ) {
+        hasAnyActiveOrCompleted = true
         const unlocked: LessonProgress = {
           ...existing,
           status: 'active',

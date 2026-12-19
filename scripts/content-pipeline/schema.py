@@ -26,6 +26,7 @@ PartOfSpeech = Literal[
     "other",
 ]
 PathNodeKind = Literal["lesson", "review", "chest"]
+PracticeNodeType = Literal["en_ett", "v2", "flashcards"]
 UnitAccentColor = Literal["green", "blue", "purple", "gold"]
 
 
@@ -83,6 +84,7 @@ class LessonNodeSpec(BaseModel):
     title: str = Field(min_length=1)
     subtitle: str = Field(min_length=1)
     kind: PathNodeKind
+    practiceType: PracticeNodeType | None = None
     xpReward: int = Field(ge=5)
     offsetX: int
     lexemeIds: list[str] = Field(min_length=1)

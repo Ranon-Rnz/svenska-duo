@@ -388,4 +388,246 @@ export const VISUAL_GRAMMAR_CARDS_BY_UNIT: Record<string, VisualGrammarCard[]> =
       ],
     },
   ],
+  'sec2-unit1': [
+    {
+      id: 'vg-a2-u1-heller',
+      badgeKey: 'learn.visualGrammar.a2u1Heller.badge',
+      titleKey: 'learn.visualGrammar.a2u1Heller.title',
+      captionKey: 'learn.visualGrammar.a2u1Heller.caption',
+      rows: [
+        {
+          leftBadgeKey: 'learn.visualGrammar.a2u1Heller.leftBadge',
+          leftText: 'Jag gillar kaffe. — Jag också!',
+          rightBadgeKey: 'learn.visualGrammar.a2u1Heller.rightBadge',
+          rightText: 'Jag gillar inte te. — Inte jag heller!',
+        },
+      ],
+    },
+  ],
+  'sec2-unit2': [
+    {
+      id: 'vg-a2-u2-biff',
+      badgeKey: 'learn.visualGrammar.a2u2Biff.badge',
+      titleKey: 'learn.visualGrammar.a2u2Biff.title',
+      captionKey: 'learn.visualGrammar.a2u2Biff.caption',
+      slots: [
+        {
+          label: '1. att / om / när',
+          sublabelKey: 'learn.visualGrammar.a2u2Biff.s1Sub',
+          tone: 'purple',
+        },
+        {
+          label: '2. hon / det',
+          sublabelKey: 'learn.visualGrammar.a2u2Biff.s2Sub',
+          tone: 'blue',
+        },
+        {
+          label: '3. inte + kommer',
+          sublabelKey: 'learn.visualGrammar.a2u2Biff.s3Sub',
+          tone: 'gold',
+        },
+      ],
+    },
+    {
+      id: 'vg-a2-u2-tro-tycka',
+      badgeKey: 'learn.visualGrammar.a2u2TroTycka.badge',
+      titleKey: 'learn.visualGrammar.a2u2TroTycka.title',
+      captionKey: 'learn.visualGrammar.a2u2TroTycka.caption',
+      slots: [
+        {
+          label: 'tro',
+          sublabelKey: 'learn.visualGrammar.a2u2TroTycka.s1Sub',
+          tone: 'blue',
+        },
+        {
+          label: 'tycka',
+          sublabelKey: 'learn.visualGrammar.a2u2TroTycka.s2Sub',
+          tone: 'green',
+        },
+        {
+          label: 'tänka',
+          sublabelKey: 'learn.visualGrammar.a2u2TroTycka.s3Sub',
+          tone: 'purple',
+        },
+      ],
+    },
+  ],
+  'sec2-unit3': [
+    {
+      id: 'vg-a2-u3-triplets',
+      badgeKey: 'learn.visualGrammar.a2u3Triplets.badge',
+      titleKey: 'learn.visualGrammar.a2u3Triplets.title',
+      captionKey: 'learn.visualGrammar.a2u3Triplets.caption',
+      slots: [
+        {
+          label: 'här · inne · ute',
+          sublabelKey: 'learn.visualGrammar.a2u3Triplets.s1Sub',
+          tone: 'green',
+        },
+        {
+          label: 'hit · in · ut',
+          sublabelKey: 'learn.visualGrammar.a2u3Triplets.s2Sub',
+          tone: 'blue',
+        },
+        {
+          label: 'härifrån · inifrån',
+          sublabelKey: 'learn.visualGrammar.a2u3Triplets.s3Sub',
+          tone: 'purple',
+        },
+      ],
+    },
+    {
+      id: 'vg-a2-u3-bisats-v2',
+      badgeKey: 'learn.visualGrammar.a2u3BisatsV2.badge',
+      titleKey: 'learn.visualGrammar.a2u3BisatsV2.title',
+      captionKey: 'learn.visualGrammar.a2u3BisatsV2.caption',
+      slots: [
+        {
+          label: '1. När jag får tid',
+          sublabelKey: 'learn.visualGrammar.a2u3BisatsV2.s1Sub',
+          tone: 'gold',
+        },
+        {
+          label: '2. söker',
+          sublabelKey: 'learn.visualGrammar.a2u3BisatsV2.s2Sub',
+          tone: 'green',
+        },
+        {
+          label: '3. jag jobbet',
+          sublabelKey: 'learn.visualGrammar.a2u3BisatsV2.s3Sub',
+          tone: 'blue',
+        },
+      ],
+    },
+  ],
+  'sec2-unit4': [
+    {
+      id: 'vg-a2-u4-indirect',
+      badgeKey: 'learn.visualGrammar.a2u4Indirect.badge',
+      titleKey: 'learn.visualGrammar.a2u4Indirect.title',
+      captionKey: 'learn.visualGrammar.a2u4Indirect.caption',
+      rows: [
+        {
+          leftBadgeKey: 'learn.visualGrammar.a2u4Indirect.leftBadge',
+          leftText: 'Var bor hon? / Kommer han?',
+          rightBadgeKey: 'learn.visualGrammar.a2u4Indirect.rightBadge',
+          rightText: 'Jag undrar var hon bor / om han kommer.',
+        },
+      ],
+    },
+  ],
+  'sec2-unit5': [
+    {
+      id: 'vg-a2-u5-sin',
+      badgeKey: 'learn.visualGrammar.a2u5Sin.badge',
+      titleKey: 'learn.visualGrammar.a2u5Sin.title',
+      captionKey: 'learn.visualGrammar.a2u5Sin.caption',
+      rows: [
+        {
+          leftBadgeKey: 'learn.visualGrammar.a2u5Sin.leftBadge',
+          leftText: 'Hon tar sin väska (egen)',
+          rightBadgeKey: 'learn.visualGrammar.a2u5Sin.rightBadge',
+          rightText: 'Hon tar hennes väska (någon annans)',
+        },
+      ],
+    },
+  ],
+  'sec2-unit6': [
+    {
+      id: 'vg-a2-u6-future',
+      badgeKey: 'learn.visualGrammar.a2u6Future.badge',
+      titleKey: 'learn.visualGrammar.a2u6Future.title',
+      captionKey: 'learn.visualGrammar.a2u6Future.caption',
+      slots: [
+        {
+          label: 'ska + inf',
+          sublabelKey: 'learn.visualGrammar.a2u6Future.s1Sub',
+          tone: 'green',
+        },
+        {
+          label: 'kommer att + inf',
+          sublabelKey: 'learn.visualGrammar.a2u6Future.s2Sub',
+          tone: 'blue',
+        },
+        {
+          label: 'presens + imorgon',
+          sublabelKey: 'learn.visualGrammar.a2u6Future.s3Sub',
+          tone: 'gold',
+        },
+      ],
+    },
+  ],
+  'sec2-unit7': [
+    {
+      id: 'vg-a2-u7-posture',
+      badgeKey: 'learn.visualGrammar.a2u7Posture.badge',
+      titleKey: 'learn.visualGrammar.a2u7Posture.title',
+      captionKey: 'learn.visualGrammar.a2u7Posture.caption',
+      rows: [
+        {
+          leftBadgeKey: 'learn.visualGrammar.a2u7Posture.leftBadge',
+          leftText: 'står · ligger · sitter · hänger',
+          rightBadgeKey: 'learn.visualGrammar.a2u7Posture.rightBadge',
+          rightText: 'ställer · lägger · sätter · hänger',
+        },
+      ],
+    },
+  ],
+  'sec2-unit8': [
+    {
+      id: 'vg-a2-u8-double-def',
+      badgeKey: 'learn.visualGrammar.a2u8DoubleDef.badge',
+      titleKey: 'learn.visualGrammar.a2u8DoubleDef.title',
+      captionKey: 'learn.visualGrammar.a2u8DoubleDef.caption',
+      rows: [
+        {
+          leftBadgeKey: 'learn.visualGrammar.a2u8DoubleDef.leftBadge',
+          leftText: 'den röda bilen · det stora huset',
+          rightBadgeKey: 'learn.visualGrammar.a2u8DoubleDef.rightBadge',
+          rightText: 'min röda bil · mitt stora hus',
+        },
+      ],
+    },
+  ],
+  'sec2-unit9': [
+    {
+      id: 'vg-a2-u9-kortsvar',
+      badgeKey: 'learn.visualGrammar.a2u9Kortsvar.badge',
+      titleKey: 'learn.visualGrammar.a2u9Kortsvar.title',
+      captionKey: 'learn.visualGrammar.a2u9Kortsvar.caption',
+      rows: [
+        {
+          leftBadgeKey: 'learn.visualGrammar.a2u9Kortsvar.leftBadge',
+          leftText: 'Ja, det gör jag · Nej, det har jag inte',
+          rightBadgeKey: 'learn.visualGrammar.a2u9Kortsvar.rightBadge',
+          rightText: 'Jo, det kan jag! (mot negativ fråga)',
+        },
+      ],
+    },
+  ],
+  'sec2-unit10': [
+    {
+      id: 'vg-a2-u10-synth',
+      badgeKey: 'learn.visualGrammar.a2u10Synth.badge',
+      titleKey: 'learn.visualGrammar.a2u10Synth.title',
+      captionKey: 'learn.visualGrammar.a2u10Synth.caption',
+      slots: [
+        {
+          label: 'Fundament + V2',
+          sublabelKey: 'learn.visualGrammar.a2u10Synth.s1Sub',
+          tone: 'blue',
+        },
+        {
+          label: 'BIFF + Bisats',
+          sublabelKey: 'learn.visualGrammar.a2u10Synth.s2Sub',
+          tone: 'gold',
+        },
+        {
+          label: 'sin/sitt + Kortsvar',
+          sublabelKey: 'learn.visualGrammar.a2u10Synth.s3Sub',
+          tone: 'purple',
+        },
+      ],
+    },
+  ],
 }

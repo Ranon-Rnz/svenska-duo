@@ -222,6 +222,7 @@
               "title": "Unit 5 Review",
               "subtitle": "Identity, Connectors & Bag",
               "kind": "review",
+              "practiceType": "flashcards",
               "xpReward": 25,
               "offsetX": -20,
               "lexemeIds": [
@@ -499,6 +500,7 @@
               "title": "Unit 6 Review",
               "subtitle": "Time, Questions & Health",
               "kind": "review",
+              "practiceType": "v2",
               "xpReward": 25,
               "offsetX": -20,
               "lexemeIds": [
@@ -778,6 +780,7 @@
               "title": "Unit 7 Review",
               "subtitle": "Fika, Packaging & Modals",
               "kind": "review",
+              "practiceType": "en_ett",
               "xpReward": 25,
               "offsetX": -20,
               "lexemeIds": [
@@ -1055,6 +1058,7 @@
               "title": "Unit 8 Review",
               "subtitle": "Habits & Opinions",
               "kind": "review",
+              "practiceType": "v2",
               "xpReward": 25,
               "offsetX": -20,
               "lexemeIds": [
@@ -1332,6 +1336,7 @@
               "title": "Unit 9 Review",
               "subtitle": "Family & Past Stories",
               "kind": "review",
+              "practiceType": "flashcards",
               "xpReward": 25,
               "offsetX": -20,
               "lexemeIds": [
@@ -1609,6 +1614,7 @@
               "title": "Unit 10 Review",
               "subtitle": "Home & Shopping",
               "kind": "review",
+              "practiceType": "v2",
               "xpReward": 25,
               "offsetX": -20,
               "lexemeIds": [
@@ -1886,6 +1892,7 @@
               "title": "Unit 11 Review",
               "subtitle": "Travel & Weather Mix",
               "kind": "review",
+              "practiceType": "en_ett",
               "xpReward": 25,
               "offsetX": -20,
               "lexemeIds": [
@@ -2163,6 +2170,7 @@
               "title": "Unit 12 Review",
               "subtitle": "Transit & Prepositions",
               "kind": "review",
+              "practiceType": "v2",
               "xpReward": 25,
               "offsetX": -20,
               "lexemeIds": [
@@ -2440,6 +2448,7 @@
               "title": "Unit 13 Review",
               "subtitle": "Sweden & Capstone Mix",
               "kind": "review",
+              "practiceType": "flashcards",
               "xpReward": 25,
               "offsetX": -20,
               "lexemeIds": [

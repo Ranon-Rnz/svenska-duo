@@ -75,6 +75,8 @@ export interface GuidebookTip {
 
 export type PathNodeKind = 'lesson' | 'review' | 'chest'
 
+export type PracticeNodeType = 'en_ett' | 'v2' | 'flashcards'
+
 export type PathNodeStatus = 'completed' | 'active' | 'locked'
 
 export interface LessonNodeSpec {
@@ -84,6 +86,7 @@ export interface LessonNodeSpec {
   title: string
   subtitle: string
   kind: PathNodeKind
+  practiceType?: PracticeNodeType
   xpReward: number
   offsetX: number
   lexemeIds: string[]
@@ -252,6 +255,6 @@ export interface SyncedPreferences {
   language: AppLanguage
   hapticsEnabled: boolean
   sfxEnabled: boolean
-  activeSectionId?: 'sec0' | 'sec1'
+  activeSectionId?: 'sec0' | 'sec1' | 'sec2'
   exploreMode: boolean
 }

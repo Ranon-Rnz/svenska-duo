@@ -25,7 +25,7 @@ import {
 } from '../curriculum/curriculumRegistry'
 import { db } from '../db'
 
-export const CURRICULUM_VERSION = '2026-phase4_2a-v1'
+export const CURRICULUM_VERSION = '2026-phase4_2b-v1'
 
 export const STARTER_BUNDLE = MERGED_CURRICULUM_BUNDLE
 

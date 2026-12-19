@@ -2,7 +2,7 @@ import { Capacitor } from '@capacitor/core'
 import { StatusBar, Style } from '@capacitor/status-bar'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { MotionConfig } from 'framer-motion'
-import { lazy, Suspense, useEffect } from 'react'
+import { lazy, Suspense, useEffect, useMemo } from 'react'
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { sfxService } from './core/audio/sfxService'
 import { db } from './data/db'
@@ -18,7 +18,7 @@ import { initCloudSyncLifecycle } from './data/sync/syncService'
 import { LearnPage } from './features/learn/LearnPage'
 import i18n from './i18n'
 import { useAndroidBackButton } from './ui/hooks/useAndroidBackButton'
-import { MobileShell } from './ui/layout/MobileShell'
+import { MobileShell, type MobileShellTab } from './ui/layout/MobileShell'
 
 const LessonRunnerPage = lazy(() =>
   import('./features/lesson/LessonRunnerPage').then((m) => ({
@@ -144,6 +144,63 @@ function AppRoutes() {
 
   const activeStats = stats ?? DEFAULT_USER_STATS
 
+  const shellTabs = useMemo<MobileShellTab[]>(
+    () => [
+      {
+        path: '/',
+        label: 'Learn',
+        element: (
+          <LearnPage
+            units={units}
+            nodes={lessonNodes}
+            progress={lessonProgress}
+            lexemes={lexemes}
+          />
+        ),
+      },
+      {
+        path: '/review',
+        label: 'Review',
+        element: (
+          <Suspense fallback={<RouteFallback />}>
+            <ReviewPage
+              cards={cards}
+              totalLexemesCount={lexemes.length}
+              dailyXp={activeStats.dailyXp}
+              dailyGoalXp={activeStats.dailyGoalXp}
+            />
+          </Suspense>
+        ),
+      },
+      {
+        path: '/words',
+        label: 'Words',
+        element: (
+          <Suspense fallback={<RouteFallback />}>
+            <WordsPage lexemes={lexemes} cards={cards} />
+          </Suspense>
+        ),
+      },
+      {
+        path: '/profile',
+        label: 'Profile',
+        element: (
+          <Suspense fallback={<RouteFallback />}>
+            <ProfilePage stats={activeStats} />
+          </Suspense>
+        ),
+      },
+    ],
+    [
+      activeStats,
+      cards,
+      lessonNodes,
+      lessonProgress,
+      lexemes,
+      units,
+    ],
+  )
+
   return (
     <Suspense fallback={<RouteFallback />}>
       <Routes>
@@ -156,53 +213,56 @@ function AppRoutes() {
         <Route path="/review/minimal-pairs" element={<MinimalPairsPage />} />
         <Route path="/review/en-ett-sprint" element={<EnEttSprintPage />} />
         <Route path="/review/v2-trainer" element={<V2TrainerPage />} />
+        <Route path="/learn" element={<Navigate to="/" replace />} />
         <Route
-          path="*"
+          path="/"
           element={
             <MobileShell
               cefr={activeStats.currentCefr}
               streakDays={activeStats.streakDays}
               dailyXp={activeStats.dailyXp}
               dailyGoalXp={activeStats.dailyGoalXp}
-            >
-              <Suspense fallback={<RouteFallback />}>
-                <Routes>
-                  <Route
-                    path="/"
-                    element={
-                      <LearnPage
-                        units={units}
-                        nodes={lessonNodes}
-                        progress={lessonProgress}
-                        lexemes={lexemes}
-                      />
-                    }
-                  />
-                  <Route
-                    path="/review"
-                    element={
-                      <ReviewPage
-                        cards={cards}
-                        totalLexemesCount={lexemes.length}
-                        dailyXp={activeStats.dailyXp}
-                        dailyGoalXp={activeStats.dailyGoalXp}
-                      />
-                    }
-                  />
-                  <Route
-                    path="/words"
-                    element={<WordsPage lexemes={lexemes} cards={cards} />}
-                  />
-                  <Route
-                    path="/profile"
-                    element={<ProfilePage stats={activeStats} />}
-                  />
-                  <Route path="*" element={<Navigate to="/" replace />} />
-                </Routes>
-              </Suspense>
-            </MobileShell>
+              tabs={shellTabs}
+            />
           }
         />
+        <Route
+          path="/review"
+          element={
+            <MobileShell
+              cefr={activeStats.currentCefr}
+              streakDays={activeStats.streakDays}
+              dailyXp={activeStats.dailyXp}
+              dailyGoalXp={activeStats.dailyGoalXp}
+              tabs={shellTabs}
+            />
+          }
+        />
+        <Route
+          path="/words"
+          element={
+            <MobileShell
+              cefr={activeStats.currentCefr}
+              streakDays={activeStats.streakDays}
+              dailyXp={activeStats.dailyXp}
+              dailyGoalXp={activeStats.dailyGoalXp}
+              tabs={shellTabs}
+            />
+          }
+        />
+        <Route
+          path="/profile"
+          element={
+            <MobileShell
+              cefr={activeStats.currentCefr}
+              streakDays={activeStats.streakDays}
+              dailyXp={activeStats.dailyXp}
+              dailyGoalXp={activeStats.dailyGoalXp}
+              tabs={shellTabs}
+            />
+          }
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Suspense>
   )

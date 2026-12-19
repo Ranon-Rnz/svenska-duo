@@ -3,6 +3,7 @@ import {
   BarChart3,
   Brain,
   CheckCircle2,
+  ChevronDown,
   Dumbbell,
   Ear,
   Layers,
@@ -11,7 +12,7 @@ import {
   Timer,
 } from 'lucide-react'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import {
@@ -63,6 +64,7 @@ export function ReviewPage({
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const todayKey = toLocalDateKey()
+  const [statsOpen, setStatsOpen] = useState(false)
 
   const minimalPairsCount = useLiveQuery(
     () => db.minimalPairs.count(),
@@ -235,6 +237,169 @@ export function ReviewPage({
         </div>
       </DuoCard>
 
+      {/* Compact 2x2 Trainer Grid */}
+      <div className="grid grid-cols-2 gap-3">
+        {/* Flashcards (FSRS / Anki) */}
+        <DuoCard
+          elevated
+          className="flex flex-col justify-between gap-3 border-duo-green/40 bg-duo-green/10 p-3.5"
+        >
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between gap-1.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-duo-green/20 text-duo-green">
+                <Layers className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <span className="rounded-full bg-duo-green/15 px-2 py-0.5 text-[10px] font-extrabold text-duo-green">
+                FSRS
+              </span>
+            </div>
+            <h2 className="text-sm font-extrabold leading-tight text-[#3C3C3C] dark:text-white">
+              {t('review.flashcardsCard.title')}
+            </h2>
+            <p className="text-[11px] font-bold text-duo-green">
+              {stats.dueCount > 0
+                ? t('review.flashcardsCard.statsDue', { count: stats.dueCount })
+                : t('review.flashcardsCard.statsNew', { count: totalLexemesCount })}
+            </p>
+          </div>
+          <DuoButton
+            variant="green"
+            size="sm"
+            fullWidth
+            onClick={() =>
+              navigate(
+                stats.dueCount > 0
+                  ? '/review/flashcards'
+                  : '/review/flashcards?mode=ahead',
+              )
+            }
+            className="min-w-0 px-2 text-xs"
+          >
+            <span className="truncate leading-tight">
+              {t('review.flashcardsCard.cta')}
+            </span>
+          </DuoButton>
+        </DuoCard>
+
+        {/* Minimal Pairs Ear Trainer */}
+        <DuoCard
+          elevated
+          className="flex flex-col justify-between gap-3 border-duo-purple/50 bg-duo-purple/10 p-3.5"
+        >
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between gap-1.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-duo-purple/25 text-duo-purple">
+                <Ear className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <span className="rounded-full bg-duo-purple/15 px-2 py-0.5 text-[10px] font-extrabold tabular-nums text-duo-purple">
+                {minimalPairsCount}
+              </span>
+            </div>
+            <h2 className="text-sm font-extrabold leading-tight text-[#3C3C3C] dark:text-white">
+              {t('review.minimalPairsCard.title')}
+            </h2>
+            <p className="text-[11px] font-bold text-duo-purple">
+              {minimalPairSummary.accuracyPercent !== null
+                ? t('review.minimalPairsCard.statsTrained', {
+                    total: minimalPairsCount,
+                    accuracy: minimalPairSummary.accuracyPercent,
+                  })
+                : t('review.minimalPairsCard.statsNew', {
+                    total: minimalPairsCount,
+                  })}
+            </p>
+          </div>
+          <DuoButton
+            variant="purple"
+            size="sm"
+            fullWidth
+            onClick={() => navigate('/review/minimal-pairs')}
+            className="min-w-0 px-2 text-xs"
+          >
+            <span className="truncate leading-tight">
+              {t('review.minimalPairsCard.cta')}
+            </span>
+          </DuoButton>
+        </DuoCard>
+
+        {/* En / Ett Gender Sprint */}
+        <DuoCard
+          elevated
+          className="flex flex-col justify-between gap-3 border-duo-blue/40 bg-duo-blue/10 p-3.5"
+        >
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between gap-1.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-duo-blue/20 text-duo-blue">
+                <Timer className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <span className="rounded-full bg-duo-blue/15 px-2 py-0.5 text-[10px] font-extrabold text-duo-blue">
+                60s
+              </span>
+            </div>
+            <h2 className="text-sm font-extrabold leading-tight text-[#3C3C3C] dark:text-white">
+              {t('review.enEttCard.title')}
+            </h2>
+            <p className="text-[11px] font-bold text-duo-blue">
+              {enEttStats.totalRounds > 0
+                ? t('review.enEttCard.statsTrained', {
+                    best: enEttStats.bestScore,
+                    accuracy: enEttStats.bestAccuracy,
+                  })
+                : t('review.enEttCard.statsNew')}
+            </p>
+          </div>
+          <DuoButton
+            variant="blue"
+            size="sm"
+            fullWidth
+            onClick={() => navigate('/review/en-ett-sprint')}
+            className="min-w-0 px-2 text-xs"
+          >
+            <span className="truncate leading-tight">
+              {t('review.enEttCard.cta')}
+            </span>
+          </DuoButton>
+        </DuoCard>
+
+        {/* V2 Word-Order Trainer */}
+        <DuoCard
+          elevated
+          className="flex flex-col justify-between gap-3 border-duo-gold/50 bg-duo-gold/10 p-3.5"
+        >
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between gap-1.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-duo-gold/25 text-[#9A6E00] dark:text-duo-gold">
+                <ArrowLeftRight className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <span className="rounded-full bg-duo-gold/20 px-2 py-0.5 text-[10px] font-extrabold text-[#9A6E00] dark:text-duo-gold">
+                V2 / BIFF
+              </span>
+            </div>
+            <h2 className="text-sm font-extrabold leading-tight text-[#3C3C3C] dark:text-white">
+              {t('review.v2Card.title')}
+            </h2>
+            <p className="text-[11px] font-bold text-[#9A6E00] dark:text-duo-gold">
+              {v2Stats.totalRounds > 0
+                ? t('review.v2Card.statsTrained', {
+                    accuracy: v2Stats.bestAccuracy,
+                  })
+                : t('review.v2Card.statsNew')}
+            </p>
+          </div>
+          <DuoButton
+            variant="gold"
+            size="sm"
+            fullWidth
+            onClick={() => navigate('/review/v2-trainer')}
+            className="min-w-0 px-2 text-xs"
+          >
+            <span className="truncate leading-tight">
+              {t('review.v2Card.cta')}
+            </span>
+          </DuoButton>
+        </DuoCard>
+      </div>
+
       {/* Daily Solo Quests */}
       <DuoCard className="space-y-3">
         <div className="flex items-center justify-between gap-2">
@@ -299,241 +464,171 @@ export function ReviewPage({
         </div>
       </DuoCard>
 
-      {/* Offline Drills Section: Minimal Pairs + Compact 2-Col En/Ett & V2 Grid */}
-      <div className="space-y-3">
-        <DuoCard
-          elevated
-          className="space-y-3 border-duo-purple/50 bg-duo-purple/10 dark:border-duo-purple/40 dark:bg-duo-purple/10"
+      {/* Default-Collapsed Memory Statistics Accordion */}
+      <DuoCard className="p-0">
+        <button
+          type="button"
+          aria-expanded={statsOpen}
+          onClick={() => setStatsOpen((open) => !open)}
+          className="flex min-h-[52px] w-full items-center justify-between gap-3 px-4 py-3 text-left select-none"
         >
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-duo-blue/15 text-duo-blue">
+              <BarChart3 className="h-5 w-5" aria-hidden="true" />
+            </div>
             <div className="min-w-0">
-              <h2 className="text-base font-extrabold text-[#3C3C3C] dark:text-white">
-                {t('review.minimalPairsCard.title')}
-              </h2>
-              <p className="mt-0.5 text-xs font-bold text-duo-purple">
-                {minimalPairSummary.accuracyPercent !== null
-                  ? t('review.minimalPairsCard.statsTrained', {
-                      total: minimalPairsCount,
-                      accuracy: minimalPairSummary.accuracyPercent,
-                    })
-                  : t('review.minimalPairsCard.statsNew', {
-                      total: minimalPairsCount,
-                    })}
+              <p className="text-sm font-extrabold text-[#3C3C3C] dark:text-white">
+                {t('review.statsAccordion.title')}
               </p>
-            </div>
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-duo-purple/25 text-duo-purple">
-              <Ear className="h-6 w-6" aria-hidden="true" />
+              <p className="truncate text-xs font-semibold text-[#777777] dark:text-[#AFAFAF]">
+                {t('review.statsAccordion.summary', {
+                  mastered: stats.masteredCount,
+                  due7d: totalForecastCount,
+                })}
+              </p>
             </div>
           </div>
+          <ChevronDown
+            className={cn(
+              'h-5 w-5 shrink-0 text-[#777777] transition-transform dark:text-[#AFAFAF]',
+              statsOpen && 'rotate-180',
+            )}
+            aria-hidden="true"
+          />
+        </button>
 
-          <DuoButton
-            variant="purple"
-            size="lg"
-            fullWidth
-            onClick={() => navigate('/review/minimal-pairs')}
-          >
-            <Ear className="h-5 w-5" aria-hidden="true" />
-            <span>{t('review.minimalPairsCard.cta')}</span>
-          </DuoButton>
-          <p className="text-center text-xs font-semibold text-[#777777] dark:text-[#AFAFAF]">
-            {t('review.minimalPairsCard.hint')}
-          </p>
-        </DuoCard>
-
-        <div className="grid grid-cols-2 gap-3">
-          {/* En / Ett Gender Sprint */}
-          <DuoCard
-            elevated
-            className="flex flex-col justify-between gap-3 border-duo-blue/40 bg-duo-blue/10 p-3.5"
-          >
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between gap-1.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-duo-blue/20 text-duo-blue">
-                  <Timer className="h-5 w-5" aria-hidden="true" />
+        {statsOpen && (
+          <div className="space-y-4 border-t border-border-light px-4 py-4 dark:border-border-dark">
+            {/* 7-Day FSRS Forecast */}
+            <div className="space-y-2.5">
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <h2 className="text-sm font-extrabold text-[#3C3C3C] dark:text-white">
+                    {t('review.forecast.title')}
+                  </h2>
+                  <p className="mt-0.5 text-xs font-semibold text-[#777777] dark:text-[#AFAFAF]">
+                    {t('review.statsAccordion.forecastHint')}
+                  </p>
                 </div>
-                <span className="rounded-full bg-duo-blue/15 px-2 py-0.5 text-[10px] font-extrabold text-duo-blue">
-                  60s
+                <span className="shrink-0 rounded-lg bg-duo-blue/15 px-2 py-0.5 text-[11px] font-extrabold tabular-nums text-duo-blue">
+                  {t('review.forecast.totalUpcoming', { count: totalForecastCount })}
                 </span>
               </div>
-              <h2 className="text-sm font-extrabold leading-tight text-[#3C3C3C] dark:text-white">
-                {t('review.enEttCard.title')}
-              </h2>
-              <p className="text-[11px] font-bold text-duo-blue">
-                {enEttStats.totalRounds > 0
-                  ? t('review.enEttCard.statsTrained', {
-                      best: enEttStats.bestScore,
-                      accuracy: enEttStats.bestAccuracy,
-                    })
-                  : t('review.enEttCard.statsNew')}
-              </p>
-            </div>
-            <DuoButton
-              variant="blue"
-              size="sm"
-              fullWidth
-              onClick={() => navigate('/review/en-ett-sprint')}
-            >
-              <span>{t('review.enEttCard.cta')}</span>
-            </DuoButton>
-          </DuoCard>
 
-          {/* V2 Word-Order Trainer */}
-          <DuoCard
-            elevated
-            className="flex flex-col justify-between gap-3 border-duo-gold/50 bg-duo-gold/10 p-3.5"
-          >
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between gap-1.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-duo-gold/25 text-[#9A6E00] dark:text-duo-gold">
-                  <ArrowLeftRight className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <span className="rounded-full bg-duo-gold/20 px-2 py-0.5 text-[10px] font-extrabold text-[#9A6E00] dark:text-duo-gold">
-                  V2
-                </span>
-              </div>
-              <h2 className="text-sm font-extrabold leading-tight text-[#3C3C3C] dark:text-white">
-                {t('review.v2Card.title')}
-              </h2>
-              <p className="text-[11px] font-bold text-[#9A6E00] dark:text-duo-gold">
-                {v2Stats.totalRounds > 0
-                  ? t('review.v2Card.statsTrained', {
-                      accuracy: v2Stats.bestAccuracy,
-                    })
-                  : t('review.v2Card.statsNew')}
-              </p>
-            </div>
-            <DuoButton
-              variant="gold"
-              size="sm"
-              fullWidth
-              onClick={() => navigate('/review/v2-trainer')}
-            >
-              <span>{t('review.v2Card.cta')}</span>
-            </DuoButton>
-          </DuoCard>
-        </div>
-      </div>
-
-      {/* 7-Day FSRS Forecast */}
-      <DuoCard className="space-y-3">
-        <div className="flex items-start justify-between gap-2">
-          <div>
-            <div className="flex items-center gap-1.5">
-              <BarChart3 className="h-4 w-4 text-duo-blue" aria-hidden="true" />
-              <h2 className="text-sm font-extrabold text-[#3C3C3C] dark:text-white">
-                {t('review.forecast.title')}
-              </h2>
-            </div>
-            <p className="mt-0.5 text-xs font-semibold text-[#777777] dark:text-[#AFAFAF]">
-              {t('review.forecast.subtitle')}
-            </p>
-          </div>
-          <span className="shrink-0 rounded-lg bg-duo-blue/15 px-2 py-0.5 text-[11px] font-extrabold tabular-nums text-duo-blue">
-            {t('review.forecast.totalUpcoming', { count: totalForecastCount })}
-          </span>
-        </div>
-
-        <div
-          className="grid grid-cols-7 items-end gap-1.5 pt-2"
-          role="img"
-          aria-label={t('review.forecast.title')}
-        >
-          {forecast.map((day) => {
-            const barHeightPct =
-              day.dueCount === 0
-                ? 8
-                : Math.max(16, Math.round((day.dueCount / maxForecastCount) * 100))
-            const parsedDate = new Date(`${day.dateKey}T12:00:00`)
-            const dayLabel =
-              day.offsetDays === 0
-                ? t('review.forecast.todayLabel')
-                : weekdayFormatter.format(parsedDate)
-            return (
               <div
-                key={day.dateKey}
-                className="flex flex-col items-center gap-1"
+                className="grid grid-cols-7 items-end gap-1.5 pt-1"
+                role="img"
+                aria-label={t('review.forecast.title')}
               >
-                <span className="text-[10px] font-extrabold tabular-nums text-[#777777] dark:text-[#AFAFAF]">
-                  {day.dueCount}
-                </span>
-                <div className="flex h-20 w-full items-end rounded-lg bg-canvas-light p-1 dark:bg-canvas-dark">
-                  <div
-                    className={cn(
-                      'w-full rounded-md transition-all duration-300',
-                      day.dueCount === 0
-                        ? 'bg-border-light dark:bg-border-dark'
-                        : day.offsetDays === 0
-                          ? 'bg-duo-green'
-                          : 'bg-duo-blue',
-                    )}
-                    style={{ height: `${barHeightPct}%` }}
-                  />
-                </div>
-                <span className="text-[10px] font-extrabold uppercase text-[#777777] dark:text-[#AFAFAF]">
-                  {dayLabel}
-                </span>
+                {forecast.map((day) => {
+                  const barHeightPct =
+                    day.dueCount === 0
+                      ? 8
+                      : Math.max(16, Math.round((day.dueCount / maxForecastCount) * 100))
+                  const parsedDate = new Date(`${day.dateKey}T12:00:00`)
+                  const dayLabel =
+                    day.offsetDays === 0
+                      ? t('review.forecast.todayLabel')
+                      : weekdayFormatter.format(parsedDate)
+                  return (
+                    <div
+                      key={day.dateKey}
+                      className="flex flex-col items-center gap-1"
+                    >
+                      <span className="text-[10px] font-extrabold tabular-nums text-[#777777] dark:text-[#AFAFAF]">
+                        {day.dueCount}
+                      </span>
+                      <div className="flex h-20 w-full items-end rounded-lg bg-canvas-light p-1 dark:bg-canvas-dark">
+                        <div
+                          className={cn(
+                            'w-full rounded-md transition-all duration-300',
+                            day.dueCount === 0
+                              ? 'bg-border-light dark:bg-border-dark'
+                              : day.offsetDays === 0
+                                ? 'bg-duo-green'
+                                : 'bg-duo-blue',
+                          )}
+                          style={{ height: `${barHeightPct}%` }}
+                        />
+                      </div>
+                      <span className="text-[10px] font-extrabold uppercase text-[#777777] dark:text-[#AFAFAF]">
+                        {dayLabel}
+                      </span>
+                    </div>
+                  )
+                })}
               </div>
-            )
-          })}
-        </div>
-      </DuoCard>
-
-      {/* 4-Button FSRS Scale Preview */}
-      <DuoCard className="space-y-2.5">
-        <h2 className="text-xs font-extrabold tracking-wide text-[#777777] uppercase dark:text-[#AFAFAF]">
-          {t('review.ratingsTitle')}
-        </h2>
-        <div className="grid grid-cols-4 gap-2">
-          {RATING_PILLS.map((pill) => (
-            <div
-              key={pill.key}
-              className={`flex min-h-[44px] items-center justify-center rounded-xl border-b-4 px-2 text-xs font-extrabold uppercase ${pill.color}`}
-            >
-              {t(pill.key)}
             </div>
-          ))}
-        </div>
-      </DuoCard>
 
-      {/* Compact Memory Stats Row */}
-      <DuoCard className="space-y-2.5">
-        <h2 className="text-xs font-extrabold tracking-wide text-[#777777] uppercase dark:text-[#AFAFAF]">
-          {t('review.statsTitle')}
-        </h2>
-        <div className="grid grid-cols-4 gap-2 text-center">
-          <div className="rounded-xl bg-canvas-light p-2.5 dark:bg-canvas-dark">
-            <p className="text-lg font-extrabold tabular-nums text-duo-blue">
-              {stats.newCount}
-            </p>
-            <p className="text-[11px] font-bold text-[#777777] dark:text-[#AFAFAF]">
-              {t('review.statNew')}
-            </p>
+            {/* Memory Distribution */}
+            <div className="space-y-2 border-t border-border-light pt-3 dark:border-border-dark">
+              <div>
+                <h2 className="text-xs font-extrabold tracking-wide text-[#777777] uppercase dark:text-[#AFAFAF]">
+                  {t('review.statsTitle')}
+                </h2>
+                <p className="mt-0.5 text-xs font-semibold text-[#777777] dark:text-[#AFAFAF]">
+                  {t('review.statsAccordion.distributionHint')}
+                </p>
+              </div>
+              <div className="grid grid-cols-4 gap-2 text-center">
+                <div className="rounded-xl bg-canvas-light p-2.5 dark:bg-canvas-dark">
+                  <p className="text-lg font-extrabold tabular-nums text-duo-blue">
+                    {stats.newCount}
+                  </p>
+                  <p className="text-[11px] font-bold text-[#777777] dark:text-[#AFAFAF]">
+                    {t('review.statNew')}
+                  </p>
+                </div>
+                <div className="rounded-xl bg-canvas-light p-2.5 dark:bg-canvas-dark">
+                  <p className="text-lg font-extrabold tabular-nums text-duo-gold">
+                    {stats.learningCount}
+                  </p>
+                  <p className="text-[11px] font-bold text-[#777777] dark:text-[#AFAFAF]">
+                    {t('review.statLearning')}
+                  </p>
+                </div>
+                <div className="rounded-xl bg-canvas-light p-2.5 dark:bg-canvas-dark">
+                  <p className="text-lg font-extrabold tabular-nums text-duo-red">
+                    {stats.weakCount}
+                  </p>
+                  <p className="text-[11px] font-bold text-[#777777] dark:text-[#AFAFAF]">
+                    {t('review.statWeak')}
+                  </p>
+                </div>
+                <div className="rounded-xl bg-canvas-light p-2.5 dark:bg-canvas-dark">
+                  <p className="text-lg font-extrabold tabular-nums text-duo-green">
+                    {stats.masteredCount}
+                  </p>
+                  <p className="text-[11px] font-bold text-[#777777] dark:text-[#AFAFAF]">
+                    {t('review.statMastered')}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* 4-Button FSRS Scale Preview */}
+            <div className="space-y-2 border-t border-border-light pt-3 dark:border-border-dark">
+              <div>
+                <h2 className="text-xs font-extrabold tracking-wide text-[#777777] uppercase dark:text-[#AFAFAF]">
+                  {t('review.ratingsTitle')}
+                </h2>
+                <p className="mt-0.5 text-xs font-semibold text-[#777777] dark:text-[#AFAFAF]">
+                  {t('review.statsAccordion.ratingsHint')}
+                </p>
+              </div>
+              <div className="grid grid-cols-4 gap-2">
+                {RATING_PILLS.map((pill) => (
+                  <div
+                    key={pill.key}
+                    className={`flex min-h-[44px] items-center justify-center rounded-xl border-b-4 px-2 text-xs font-extrabold uppercase ${pill.color}`}
+                  >
+                    {t(pill.key)}
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-          <div className="rounded-xl bg-canvas-light p-2.5 dark:bg-canvas-dark">
-            <p className="text-lg font-extrabold tabular-nums text-duo-gold">
-              {stats.learningCount}
-            </p>
-            <p className="text-[11px] font-bold text-[#777777] dark:text-[#AFAFAF]">
-              {t('review.statLearning')}
-            </p>
-          </div>
-          <div className="rounded-xl bg-canvas-light p-2.5 dark:bg-canvas-dark">
-            <p className="text-lg font-extrabold tabular-nums text-duo-red">
-              {stats.weakCount}
-            </p>
-            <p className="text-[11px] font-bold text-[#777777] dark:text-[#AFAFAF]">
-              {t('review.statWeak')}
-            </p>
-          </div>
-          <div className="rounded-xl bg-canvas-light p-2.5 dark:bg-canvas-dark">
-            <p className="text-lg font-extrabold tabular-nums text-duo-green">
-              {stats.masteredCount}
-            </p>
-            <p className="text-[11px] font-bold text-[#777777] dark:text-[#AFAFAF]">
-              {t('review.statMastered')}
-            </p>
-          </div>
-        </div>
+        )}
       </DuoCard>
     </div>
   )

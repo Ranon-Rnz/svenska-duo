@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { AppLanguage, ThemeMode } from '../../core/types/domain'
 
-export type ActiveSectionId = 'sec0' | 'sec1'
+export type ActiveSectionId = 'sec0' | 'sec1' | 'sec2'
 
 interface AppPreferencesState {
   theme: ThemeMode

@@ -243,7 +243,9 @@ function normalizePreferences(raw: unknown): SyncedPreferences | undefined {
   const theme = raw.theme === 'light' || raw.theme === 'dark' ? raw.theme : 'dark'
   const language = raw.language === 'ru' || raw.language === 'en' ? raw.language : 'en'
   const activeSectionId =
-    raw.activeSectionId === 'sec0' || raw.activeSectionId === 'sec1'
+    raw.activeSectionId === 'sec0' ||
+    raw.activeSectionId === 'sec1' ||
+    raw.activeSectionId === 'sec2'
       ? raw.activeSectionId
       : undefined
   return {

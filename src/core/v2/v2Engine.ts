@@ -1,3 +1,5 @@
+export type V2DrillCategory = 'v2_fronting' | 'biff' | 'indirect_question' | 'reflexive'
+
 export interface V2DrillSlots {
   slot1: string
   slot2Verb: string
@@ -7,6 +9,7 @@ export interface V2DrillSlots {
 
 export interface V2DrillItem {
   id: string
+  category?: V2DrillCategory
   neutralSv: string
   frontedStarter: string
   targetSv: string
@@ -30,6 +33,8 @@ export interface V2Question {
 export interface V2GradeResult {
   correct: boolean
   isV2InversionMistake: boolean
+  isBiffMistake?: boolean
+  isIndirectOrderMistake?: boolean
   expectedSentence: string
   submittedSentence: string
 }
@@ -118,6 +123,20 @@ export function generateV2Session(
   }))
 }
 
+const BIFF_ADVERBS = new Set([
+  'inte',
+  'alltid',
+  'aldrig',
+  'ofta',
+  'redan',
+  'gärna',
+  'kanske',
+  'faktiskt',
+  'verkligen',
+  'förmodligen',
+  'egentligen',
+])
+
 export function gradeV2Assembly(
   drill: V2DrillItem,
   selectedTokens: readonly string[],
@@ -131,7 +150,11 @@ export function gradeV2Assembly(
     expectedNormalized.length === submittedNormalized.length &&
     expectedNormalized.every((tok, idx) => tok === submittedNormalized[idx])
 
+  const category: V2DrillCategory = drill.category ?? 'v2_fronting'
   let isV2InversionMistake = false
+  let isBiffMistake: boolean | undefined
+  let isIndirectOrderMistake: boolean | undefined
+
   if (!correct && submittedNormalized.length >= 3) {
     const slot1Tokens = drill.slots.slot1
       .split(/\s+/)
@@ -144,17 +167,38 @@ export function gradeV2Assembly(
       slot1Tokens.length > 0 &&
       slot1Tokens.every((tok, i) => submittedNormalized[i] === tok)
 
-    if (startsWithSlot1) {
-      const afterSlot1 = submittedNormalized.slice(slot1Tokens.length)
-      if (afterSlot1[0] === subjNorm && afterSlot1.includes(verbNorm)) {
+    const clauseTokens = startsWithSlot1
+      ? submittedNormalized.slice(slot1Tokens.length)
+      : submittedNormalized
+    const expectedClause = startsWithSlot1
+      ? expectedNormalized.slice(slot1Tokens.length)
+      : expectedNormalized
+
+    if (category === 'v2_fronting') {
+      if (
+        startsWithSlot1 &&
+        clauseTokens[0] === subjNorm &&
+        clauseTokens.includes(verbNorm)
+      ) {
         isV2InversionMistake = true
       }
+    } else if (category === 'biff') {
+      const verbIdx = clauseTokens.indexOf(verbNorm)
+      const biffAdv = expectedClause.find((tok) => BIFF_ADVERBS.has(tok))
+      const advIdx = biffAdv ? clauseTokens.indexOf(biffAdv) : -1
+      isBiffMistake = verbIdx >= 0 && advIdx >= 0 && verbIdx < advIdx
+    } else if (category === 'indirect_question') {
+      const verbIdx = clauseTokens.indexOf(verbNorm)
+      const subjIdx = clauseTokens.indexOf(subjNorm)
+      isIndirectOrderMistake = verbIdx >= 0 && subjIdx >= 0 && verbIdx < subjIdx
     }
   }
 
   return {
     correct,
     isV2InversionMistake,
+    ...(isBiffMistake !== undefined ? { isBiffMistake } : {}),
+    ...(isIndirectOrderMistake !== undefined ? { isIndirectOrderMistake } : {}),
     expectedSentence: drill.targetSv,
     submittedSentence: selectedTokens.join(' '),
   }

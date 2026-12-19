@@ -636,9 +636,12 @@ export function ProfilePage({ stats }: ProfilePageProps) {
                 variant="blue"
                 size="sm"
                 disabled={cloudBusy || cloudSync.status === 'syncing'}
+                className="min-w-0 px-2.5 text-xs"
               >
-                <LogIn className="h-4 w-4" aria-hidden="true" />
-                <span>{t('profile.cloudSync.signIn')}</span>
+                <LogIn className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span className="truncate leading-tight">
+                  {t('profile.cloudSync.signIn')}
+                </span>
               </DuoButton>
               <DuoButton
                 type="button"
@@ -646,9 +649,12 @@ export function ProfilePage({ stats }: ProfilePageProps) {
                 size="sm"
                 disabled={cloudBusy || cloudSync.status === 'syncing'}
                 onClick={() => void handleCloudSignUp()}
+                className="min-w-0 px-2.5 text-xs"
               >
-                <UserPlus className="h-4 w-4" aria-hidden="true" />
-                <span>{t('profile.cloudSync.signUp')}</span>
+                <UserPlus className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span className="truncate leading-tight">
+                  {t('profile.cloudSync.signUp')}
+                </span>
               </DuoButton>
             </div>
           </form>
@@ -673,15 +679,18 @@ export function ProfilePage({ stats }: ProfilePageProps) {
                 size="sm"
                 disabled={cloudBusy || cloudSync.status === 'syncing'}
                 onClick={() => void handleCloudSyncNow()}
+                className="min-w-0 px-2.5 text-xs"
               >
                 <RefreshCw
                   className={cn(
-                    'h-4 w-4',
+                    'h-4 w-4 shrink-0',
                     cloudSync.status === 'syncing' && 'animate-spin',
                   )}
                   aria-hidden="true"
                 />
-                <span>{t('profile.cloudSync.syncNow')}</span>
+                <span className="truncate leading-tight">
+                  {t('profile.cloudSync.syncNow')}
+                </span>
               </DuoButton>
               <DuoButton
                 type="button"
@@ -689,9 +698,12 @@ export function ProfilePage({ stats }: ProfilePageProps) {
                 size="sm"
                 disabled={cloudBusy}
                 onClick={() => void handleCloudSignOut()}
+                className="min-w-0 px-2.5 text-xs"
               >
-                <LogOut className="h-4 w-4" aria-hidden="true" />
-                <span>{t('profile.cloudSync.signOut')}</span>
+                <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span className="truncate leading-tight">
+                  {t('profile.cloudSync.signOut')}
+                </span>
               </DuoButton>
             </div>
           </div>
@@ -740,18 +752,24 @@ export function ProfilePage({ stats }: ProfilePageProps) {
             size="sm"
             disabled={busy}
             onClick={() => void handleExport()}
+            className="min-w-0 px-2.5 text-xs"
           >
-            <Download className="h-4 w-4" aria-hidden="true" />
-            <span>{t('profile.exportJson')}</span>
+            <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="truncate leading-tight">
+              {t('profile.exportJson')}
+            </span>
           </DuoButton>
           <DuoButton
             variant="neutral"
             size="sm"
             disabled={busy}
             onClick={() => fileInputRef.current?.click()}
+            className="min-w-0 px-2.5 text-xs"
           >
-            <Upload className="h-4 w-4" aria-hidden="true" />
-            <span>{t('profile.importJson')}</span>
+            <Upload className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="truncate leading-tight">
+              {t('profile.importJson')}
+            </span>
           </DuoButton>
         </div>
         {backupNotice && (

@@ -20,6 +20,7 @@ import {
   getDueQueue,
   getPracticeAheadQueue,
   getWeakWords,
+  markPracticeNodeCompleted,
   previewRatings,
   submitReview,
   type QueuedFlashcardItem,
@@ -83,6 +84,11 @@ export function FlashcardsPage() {
   const rawMode = searchParams.get('mode')
   const mode: FlashcardMode =
     rawMode === 'weak' ? 'weak' : rawMode === 'ahead' ? 'ahead' : 'due'
+  const rawReturnTo = searchParams.get('returnTo')
+  const returnTo =
+    rawReturnTo === '/' || rawReturnTo === '/review' ? rawReturnTo : '/review'
+  const nodeId = searchParams.get('nodeId')?.trim() || null
+  const isPreview = searchParams.get('preview') === '1'
 
   const [loading, setLoading] = useState(true)
   const [queue, setQueue] = useState<QueuedFlashcardItem[]>([])
@@ -92,6 +98,7 @@ export function FlashcardsPage() {
   const [autoPlay, setAutoPlay] = useState(true)
   const [previews, setPreviews] = useState<RatingPreview[]>([])
   const [submitting, setSubmitting] = useState(false)
+  const [saving, setSaving] = useState(false)
   const [activeAudioKey, setActiveAudioKey] = useState<string | null>(null)
 
   const [sessionDone, setSessionDone] = useState(false)
@@ -104,6 +111,7 @@ export function FlashcardsPage() {
   const [exitConfirmOpen, setExitConfirmOpen] = useState(false)
   const exitDialogRef = useRef<HTMLDialogElement>(null)
   const pressedOutsideRef = useRef(false)
+  const practiceNodeSavedRef = useRef(false)
 
   useBackButtonHandler(() => {
     if (exitConfirmOpen) {
@@ -116,7 +124,7 @@ export function FlashcardsPage() {
       return true
     }
     audioService.stop()
-    navigate('/review')
+    navigate(returnTo)
     return true
   }, true)
 
@@ -132,6 +140,7 @@ export function FlashcardsPage() {
 
   const loadQueue = useCallback(async () => {
     setLoading(true)
+    practiceNodeSavedRef.current = false
     await seedCurriculumIfNeeded()
     let loaded: QueuedFlashcardItem[]
     if (mode === 'weak') {
@@ -226,6 +235,26 @@ export function FlashcardsPage() {
     audioService.stop()
 
     try {
+      if (isPreview) {
+        setReviewedCount((n) => n + 1)
+        setXpEarned(0)
+        if (rating === 'again') {
+          setMissedItems((prev) => [...prev, currentItem])
+        } else {
+          setCorrectCount((c) => c + 1)
+        }
+        if (currentIndex + 1 >= queue.length) {
+          sfxService.playLessonCompleteFanfare()
+          if (hapticsEnabled) void triggerLessonCompleteHaptic()
+          setSessionDone(true)
+        } else {
+          setCurrentIndex((idx) => idx + 1)
+          setFlipped(false)
+          setShowGenderHint(false)
+        }
+        return
+      }
+
       const result = await submitReview(currentItem.lexeme.id, rating, new Date())
       setReviewedCount((n) => n + 1)
       setXpEarned((xp) => xp + result.xpEarned)
@@ -254,13 +283,30 @@ export function FlashcardsPage() {
     }
   }
 
+  useEffect(() => {
+    if (
+      !sessionDone ||
+      isPreview ||
+      !nodeId ||
+      reviewedCount <= 0 ||
+      practiceNodeSavedRef.current
+    ) {
+      return
+    }
+    practiceNodeSavedRef.current = true
+    setSaving(true)
+    void markPracticeNodeCompleted(nodeId, 0).finally(() => {
+      setSaving(false)
+    })
+  }, [isPreview, nodeId, reviewedCount, sessionDone])
+
   const handleExit = () => {
     audioService.stop()
     if (reviewedCount > 0 && !sessionDone) {
       setSessionDone(true)
       return
     }
-    navigate('/review')
+    navigate(returnTo)
   }
 
   const handlePracticeMissed = () => {
@@ -404,9 +450,11 @@ export function FlashcardsPage() {
               variant="blue"
               size="lg"
               fullWidth
-              onClick={() => navigate('/review')}
+              onClick={() => navigate(returnTo)}
             >
-              {t('review.flashcards.backToReview')}
+              {returnTo === '/'
+                ? t('lesson.backToPath')
+                : t('review.flashcards.backToReview')}
             </DuoButton>
           </div>
         )}
@@ -425,10 +473,14 @@ export function FlashcardsPage() {
                   <CheckCircle2 className="h-10 w-10" aria-hidden="true" />
                 </motion.div>
                 <h1 className="text-2xl font-extrabold text-[#3C3C3C] dark:text-white">
-                  {t('review.flashcards.summaryTitle')}
+                  {isPreview
+                    ? t('lesson.complete.titlePreview')
+                    : t('review.flashcards.summaryTitle')}
                 </h1>
                 <p className="mt-1 text-sm font-semibold text-[#777777] dark:text-[#AFAFAF]">
-                  {t('review.flashcards.summarySubtitle')}
+                  {isPreview
+                    ? t('lesson.complete.subtitlePreview')
+                    : t('review.flashcards.summarySubtitle')}
                 </p>
               </div>
 
@@ -493,6 +545,7 @@ export function FlashcardsPage() {
                   variant="gold"
                   size="lg"
                   fullWidth
+                  disabled={saving}
                   onClick={handlePracticeMissed}
                 >
                   <RotateCcw className="h-5 w-5" aria-hidden="true" />
@@ -507,9 +560,12 @@ export function FlashcardsPage() {
                 variant="green"
                 size="lg"
                 fullWidth
-                onClick={() => navigate('/review')}
+                disabled={saving}
+                onClick={() => navigate(returnTo)}
               >
-                {t('review.flashcards.done')}
+                {returnTo === '/'
+                  ? t('lesson.backToPath')
+                  : t('review.flashcards.done')}
               </DuoButton>
             </div>
           </div>

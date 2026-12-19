@@ -7,9 +7,11 @@ import {
   type ExerciseMode,
 } from '../exercises/exerciseEngine'
 import type {
+  CourseUnit,
   FSRSCardRecord,
   FsrsRatingKey,
   HeatmapDay,
+  LessonNodeSpec,
   LessonProgress,
   Lexeme,
   ReviewLogRecord,
@@ -511,7 +513,10 @@ export async function getUnlockedReviewPool(nodeId: string): Promise<Lexeme[]> {
     const n = orderedNodes[i]
     if (n.id === nodeId) continue
     const nodeSectionId = unitById.get(n.unitId)?.sectionId ?? 'sec1'
-    if (nodeSectionId !== currentSectionId) continue
+    const sectionAllowed =
+      nodeSectionId === currentSectionId ||
+      (currentSectionId === 'sec2' && nodeSectionId === 'sec1')
+    if (!sectionAllowed) continue
     const prog = progressByNode.get(n.id)
     const isEarlier = currentIdx >= 0 && i < currentIdx
     const isCompleted = prog?.status === 'completed'
@@ -561,6 +566,7 @@ export interface CompleteLessonSessionInput {
   xpEarned: number
   totalSteps: number
   preview?: boolean
+  skipQuestAndStats?: boolean
   now?: Date
 }
 
@@ -617,32 +623,50 @@ export async function completeLessonSession(
       db.metadata,
     ],
     async () => {
-      const [allCards, allLogs, currentStats, units, nodes] = await Promise.all([
-        db.fsrsCards.toArray(),
-        db.reviewLogs.toArray(),
-        db.userStats.get('local-user'),
-        db.units.toArray(),
-        db.lessonNodes.toArray(),
-      ])
+      let nextStats: UserStats
+      let units: CourseUnit[]
+      let nodes: LessonNodeSpec[]
 
-      const baseStats = currentStats ?? createInitialUserStats(now)
-      const isSameDay = baseStats.lastActiveDate === todayKey
-      const nextDailyXp = isSameDay ? baseStats.dailyXp + xpEarned : xpEarned
-      const nextTotalXp = baseStats.totalXp + xpEarned
-      const streakFromLogs = computeStreakFromReviewLogs(allLogs, now)
+      if (params.skipQuestAndStats) {
+        const [currentStats, unitsData, nodesData] = await Promise.all([
+          db.userStats.get('local-user'),
+          db.units.toArray(),
+          db.lessonNodes.toArray(),
+        ])
+        units = unitsData
+        nodes = nodesData
+        nextStats = currentStats ?? createInitialUserStats(now)
+      } else {
+        const [allCards, allLogs, currentStats, unitsData, nodesData] =
+          await Promise.all([
+            db.fsrsCards.toArray(),
+            db.reviewLogs.toArray(),
+            db.userStats.get('local-user'),
+            db.units.toArray(),
+            db.lessonNodes.toArray(),
+          ])
+        units = unitsData
+        nodes = nodesData
 
-      const nextStats: UserStats = {
-        ...baseStats,
-        streakDays: Math.max(1, streakFromLogs),
-        dailyXp: nextDailyXp,
-        totalXp: nextTotalXp,
-        wordsLearned: allCards.filter((c) => c.reps > 0).length,
-        wordsMastered: allCards.filter((c) => c.bucket === 'mastered').length,
-        lastActiveDate: todayKey,
-        heatmap: mergeHeatmapWithXp(baseStats.heatmap, todayKey, xpEarned, now),
+        const baseStats = currentStats ?? createInitialUserStats(now)
+        const isSameDay = baseStats.lastActiveDate === todayKey
+        const nextDailyXp = isSameDay ? baseStats.dailyXp + xpEarned : xpEarned
+        const nextTotalXp = baseStats.totalXp + xpEarned
+        const streakFromLogs = computeStreakFromReviewLogs(allLogs, now)
+
+        nextStats = {
+          ...baseStats,
+          streakDays: Math.max(1, streakFromLogs),
+          dailyXp: nextDailyXp,
+          totalXp: nextTotalXp,
+          wordsLearned: allCards.filter((c) => c.reps > 0).length,
+          wordsMastered: allCards.filter((c) => c.bucket === 'mastered').length,
+          lastActiveDate: todayKey,
+          heatmap: mergeHeatmapWithXp(baseStats.heatmap, todayKey, xpEarned, now),
+        }
+        await db.userStats.put(nextStats)
+        await recordDailyQuestIncrementInTx(todayKey, { lessonStepsToday: 1 }, nowIso)
       }
-      await db.userStats.put(nextStats)
-      await recordDailyQuestIncrementInTx(todayKey, { lessonStepsToday: 1 }, nowIso)
 
       let unlockedNodeId: string | null = null
       let resultStepsCompleted: number | undefined
@@ -680,7 +704,11 @@ export async function completeLessonSession(
             const sectionOrdered = orderedNodes.filter(
               (n) => n.unitId.split('-')[0] === currentSectionPrefix,
             )
-            const nextNode = findNextNodeToUnlock(sectionOrdered, currentNode.id)
+            let nextNode = findNextNodeToUnlock(sectionOrdered, currentNode.id)
+            if (!nextNode && currentSectionPrefix === 'sec1') {
+              nextNode =
+                orderedNodes.find((n) => n.unitId.startsWith('sec2-')) ?? null
+            }
             if (nextNode) {
               const existingNext = await db.lessonProgress.get(nextNode.id)
               if (!existingNext || existingNext.status === 'locked') {
@@ -710,4 +738,20 @@ export async function completeLessonSession(
   )
   notifyProgressMutated()
   return res
+}
+
+export async function markPracticeNodeCompleted(
+  nodeId: string,
+  xpEarned: number = 0,
+  now: Date = new Date(),
+): Promise<CompleteLessonSessionOutput> {
+  return completeLessonSession({
+    mode: 'unit_review',
+    nodeId,
+    xpEarned,
+    totalSteps: 1,
+    preview: false,
+    skipQuestAndStats: xpEarned === 0,
+    now,
+  })
 }

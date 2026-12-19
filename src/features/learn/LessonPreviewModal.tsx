@@ -1,4 +1,16 @@
-import { Compass, Headphones, Keyboard, Play, Puzzle, Sparkles, Volume2, X } from 'lucide-react'
+import {
+  ArrowLeftRight,
+  Compass,
+  Headphones,
+  Keyboard,
+  Layers,
+  Play,
+  Puzzle,
+  Sparkles,
+  Timer,
+  Volume2,
+  X,
+} from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
@@ -93,20 +105,83 @@ export function LessonPreviewModal({
             : Math.min(totalSteps, node.stepsCompleted ?? 0)
         const currentStep = Math.min(totalSteps, stepsDone + 1)
         const isLockedPreview = exploreMode && node.status === 'locked'
+        const practiceType = node.practiceType
+
+        const badgeLabel = isLockedPreview
+          ? t('learn.lessonPreview.badgePreview')
+          : practiceType === 'en_ett'
+            ? t('learn.lessonPreview.badgeEnEtt')
+            : practiceType === 'v2'
+              ? t('learn.lessonPreview.badgeV2')
+              : practiceType === 'flashcards'
+                ? t('learn.lessonPreview.badgeFlashcards')
+                : node.kind === 'chest'
+                  ? t('learn.lessonPreview.badgeChest')
+                  : node.kind === 'review'
+                    ? t('learn.lessonPreview.badgeReview')
+                    : t('learn.lessonPreview.badge')
+
+        const badgeClass = isLockedPreview
+          ? 'bg-duo-purple/15 text-duo-purple'
+          : practiceType === 'en_ett'
+            ? 'bg-duo-blue/15 text-duo-blue'
+            : practiceType === 'v2'
+              ? 'bg-duo-gold/20 text-[#9A6E00] dark:text-duo-gold'
+              : practiceType === 'flashcards'
+                ? 'bg-duo-purple/15 text-duo-purple'
+                : 'bg-duo-green/15 text-duo-green'
+
+        const descriptionText = isLockedPreview
+          ? t('learn.lessonPreview.previewDescription')
+          : practiceType === 'en_ett'
+            ? t('learn.lessonPreview.descEnEtt')
+            : practiceType === 'v2'
+              ? t('learn.lessonPreview.descV2')
+              : practiceType === 'flashcards'
+                ? t('learn.lessonPreview.descFlashcards')
+                : t('learn.lessonPreview.description')
+
         const ctaLabel = isLockedPreview
           ? t('learn.lessonPreview.startPreview')
           : node.status === 'completed'
             ? t('learn.lessonPreview.practiceAgain')
-            : node.kind === 'chest'
-              ? t('learn.lessonPreview.startChallenge')
-              : node.kind === 'review'
-                ? t('learn.lessonPreview.startReview')
-                : stepsDone > 0 && totalSteps > 1
-                  ? t('learn.lessonPreview.continueStep', {
-                      step: currentStep,
-                      total: totalSteps,
-                    })
-                  : t('learn.lessonPreview.startLesson')
+            : practiceType === 'en_ett'
+              ? t('learn.lessonPreview.startEnEtt')
+              : practiceType === 'v2'
+                ? t('learn.lessonPreview.startV2')
+                : practiceType === 'flashcards'
+                  ? t('learn.lessonPreview.startFlashcards')
+                  : node.kind === 'chest'
+                    ? t('learn.lessonPreview.startChallenge')
+                    : node.kind === 'review'
+                      ? t('learn.lessonPreview.startReview')
+                      : stepsDone > 0 && totalSteps > 1
+                        ? t('learn.lessonPreview.continueStep', {
+                            step: currentStep,
+                            total: totalSteps,
+                          })
+                        : t('learn.lessonPreview.startLesson')
+
+        const ctaVariant = isLockedPreview
+          ? 'purple'
+          : practiceType === 'en_ett'
+            ? 'blue'
+            : practiceType === 'v2'
+              ? 'gold'
+              : practiceType === 'flashcards'
+                ? 'purple'
+                : 'green'
+
+        const targetRoute =
+          practiceType === 'en_ett'
+            ? `/review/en-ett-sprint?returnTo=/&nodeId=${node.id}${isLockedPreview ? '&preview=1' : ''}`
+            : practiceType === 'v2'
+              ? `/review/v2-trainer?returnTo=/&nodeId=${node.id}${isLockedPreview ? '&preview=1' : ''}`
+              : practiceType === 'flashcards'
+                ? `/review/flashcards?returnTo=/&nodeId=${node.id}&mode=due${isLockedPreview ? '&preview=1' : ''}`
+                : isLockedPreview
+                  ? `/lesson/${node.id}?preview=1`
+                  : `/lesson/${node.id}`
 
         return (
         <div>
@@ -115,23 +190,21 @@ export function LessonPreviewModal({
               <span
                 className={cn(
                   'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-extrabold tracking-wide uppercase',
-                  isLockedPreview
-                    ? 'bg-duo-purple/15 text-duo-purple'
-                    : 'bg-duo-green/15 text-duo-green',
+                  badgeClass,
                 )}
               >
                 {isLockedPreview ? (
                   <Compass className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : practiceType === 'en_ett' ? (
+                  <Timer className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : practiceType === 'v2' ? (
+                  <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : practiceType === 'flashcards' ? (
+                  <Layers className="h-3.5 w-3.5" aria-hidden="true" />
                 ) : (
                   <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 )}
-                {isLockedPreview
-                  ? t('learn.lessonPreview.badgePreview')
-                  : node.kind === 'chest'
-                    ? t('learn.lessonPreview.badgeChest')
-                    : node.kind === 'review'
-                      ? t('learn.lessonPreview.badgeReview')
-                      : t('learn.lessonPreview.badge')}
+                {badgeLabel}
               </span>
               <h1
                 id="lesson-preview-title"
@@ -198,9 +271,7 @@ export function LessonPreviewModal({
           )}
 
           <p className="mb-4 text-sm leading-relaxed text-[#4B4B4B] dark:text-[#D9E2E6]">
-            {isLockedPreview
-              ? t('learn.lessonPreview.previewDescription')
-              : t('learn.lessonPreview.description')}
+            {descriptionText}
           </p>
 
           {lexemes.length > 0 && (
@@ -241,37 +312,34 @@ export function LessonPreviewModal({
             </DuoCard>
           )}
 
-          <DuoCard className="mb-5 space-y-2.5">
-            <div className="text-xs font-extrabold tracking-wide text-[#777777] uppercase dark:text-[#AFAFAF]">
-              {t('learn.lessonPreview.exerciseMix')}
-            </div>
-            <div className="flex items-center gap-2.5 text-sm font-bold">
-              <Puzzle className="h-4 w-4 shrink-0 text-duo-green" aria-hidden="true" />
-              <span>{t('learn.lessonPreview.mixWordBank')}</span>
-            </div>
-            <div className="flex items-center gap-2.5 text-sm font-bold">
-              <Headphones className="h-4 w-4 shrink-0 text-duo-blue" aria-hidden="true" />
-              <span>{t('learn.lessonPreview.mixListening')}</span>
-            </div>
-            <div className="flex items-center gap-2.5 text-sm font-bold">
-              <Keyboard className="h-4 w-4 shrink-0 text-duo-purple" aria-hidden="true" />
-              <span>{t('learn.lessonPreview.mixForced')}</span>
-            </div>
-          </DuoCard>
+          {!practiceType && (
+            <DuoCard className="mb-5 space-y-2.5">
+              <div className="text-xs font-extrabold tracking-wide text-[#777777] uppercase dark:text-[#AFAFAF]">
+                {t('learn.lessonPreview.exerciseMix')}
+              </div>
+              <div className="flex items-center gap-2.5 text-sm font-bold">
+                <Puzzle className="h-4 w-4 shrink-0 text-duo-green" aria-hidden="true" />
+                <span>{t('learn.lessonPreview.mixWordBank')}</span>
+              </div>
+              <div className="flex items-center gap-2.5 text-sm font-bold">
+                <Headphones className="h-4 w-4 shrink-0 text-duo-blue" aria-hidden="true" />
+                <span>{t('learn.lessonPreview.mixListening')}</span>
+              </div>
+              <div className="flex items-center gap-2.5 text-sm font-bold">
+                <Keyboard className="h-4 w-4 shrink-0 text-duo-purple" aria-hidden="true" />
+                <span>{t('learn.lessonPreview.mixForced')}</span>
+              </div>
+            </DuoCard>
+          )}
 
           <DuoButton
-            variant={isLockedPreview ? 'purple' : 'green'}
+            variant={ctaVariant}
             size="lg"
             fullWidth
             onClick={() => {
-              const targetId = node.id
               audioService.stop()
               onClose()
-              navigate(
-                isLockedPreview
-                  ? `/lesson/${targetId}?preview=1`
-                  : `/lesson/${targetId}`,
-              )
+              navigate(targetRoute)
             }}
           >
             <Play className="h-5 w-5 fill-current" aria-hidden="true" />

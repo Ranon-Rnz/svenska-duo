@@ -65,7 +65,37 @@ function emitState(patch: Partial<CloudSyncState>): void {
   }
 }
 
+const PREVIEW_CLOUD_EMAIL_KEY = '__svenskaduo_preview_cloud_email'
+let cachedPreviewEmail: string | null = null
+let cachedPreviewState: CloudSyncState | null = null
+
 export function getCloudSyncState(): CloudSyncState {
+  if (!state.userEmail) {
+    try {
+      const previewEmail =
+        typeof window !== 'undefined' && window.sessionStorage
+          ? window.sessionStorage.getItem(PREVIEW_CLOUD_EMAIL_KEY)?.trim() ||
+            null
+          : null
+      if (previewEmail) {
+        if (cachedPreviewState && cachedPreviewEmail === previewEmail) {
+          return cachedPreviewState
+        }
+        cachedPreviewEmail = previewEmail
+        cachedPreviewState = {
+          configured: true,
+          status: 'idle',
+          userEmail: previewEmail,
+          lastSyncedAt: null,
+          errorMessage: null,
+          awaitingEmailConfirm: false,
+        }
+        return cachedPreviewState
+      }
+    } catch {
+      // Ignore storage access errors in restricted environments.
+    }
+  }
   return state
 }
 

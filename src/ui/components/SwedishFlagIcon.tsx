@@ -1,4 +1,10 @@
-export function SwedishFlagIcon({ className = 'h-6 w-8' }: { className?: string }) {
+export function SwedishFlagIcon({
+  className = 'h-6 w-8',
+  bordered = false,
+}: {
+  className?: string
+  bordered?: boolean
+}) {
   return (
     <svg
       viewBox="0 0 32 22"
@@ -8,17 +14,19 @@ export function SwedishFlagIcon({ className = 'h-6 w-8' }: { className?: string 
       aria-hidden="true"
     >
       <rect x="0.5" y="0.5" width="31" height="21" rx="4.5" fill="#006AA7" />
-      <rect x="9" y="1" width="4.2" height="20" fill="#FECC02" />
-      <rect x="1" y="8.9" width="30" height="4.2" fill="#FECC02" />
-      <rect
-        x="0.5"
-        y="0.5"
-        width="31"
-        height="21"
-        rx="4.5"
-        stroke="currentColor"
-        strokeOpacity="0.2"
-      />
+      <rect x="9" y="0.5" width="4.4" height="21" fill="#FECC02" />
+      <rect x="0.5" y="8.8" width="31" height="4.4" fill="#FECC02" />
+      {bordered && (
+        <rect
+          x="0.5"
+          y="0.5"
+          width="31"
+          height="21"
+          rx="4.5"
+          stroke="currentColor"
+          strokeOpacity="0.2"
+        />
+      )}
     </svg>
   )
 }

@@ -32,6 +32,7 @@ export {
   getPracticeAheadQueue,
   getUnlockedReviewPool,
   getWeakWords,
+  markPracticeNodeCompleted,
   recordExerciseResult,
   submitReview,
   toLocalDateKey,

@@ -32,8 +32,9 @@
       "sec1Badge": "A1",
       "sec1Title": "Section 1: A1 Foundation",
       "sec1Subtitle": "436 A1 words, V2 order, tenses & everyday Swedish",
+      "sec2Badge": "A2",
       "sec2Title": "Section 2: A2 Elementary",
-      "sec2Subtitle": "Past tense, subordinate clauses & travel",
+      "sec2Subtitle": "360 A2 words, BIFF, indirect speech & everyday fluency",
       "sec3Title": "Section 3: B1 Intermediate",
       "sec3Subtitle": "Fluent stories, idioms & nuance"
     },
@@ -42,8 +43,14 @@
       "badgeReview": "Unit Review",
       "badgeChest": "Unit Trophy Challenge",
       "badgePreview": "Preview Mode",
+      "badgeEnEtt": "En / Ett Gender Sprint",
+      "badgeV2": "V2 / BIFF Word Order",
+      "badgeFlashcards": "FSRS Flashcard Review",
       "description": "Practice these core Swedish words with recognition, listening, word-bank tiles, matching pairs, and Swedish typing.",
       "previewDescription": "Preview this locked lesson freely — explore the words and exercises without changing your real progress or FSRS schedule.",
+      "descEnEtt": "Test your noun-gender instincts in a fast 60-second En / Ett sprint before moving onward.",
+      "descV2": "Rebuild Swedish sentences to master V2 inversion, BIFF subordinate clauses, and indirect questions.",
+      "descFlashcards": "Consolidate due unit vocabulary using FSRS-7 active recall and slow neural audio.",
       "xpLabel": "+{{xp}} XP reward",
       "targetWords": "Words in this lesson",
       "playWord": "Play audio for {{word}}",
@@ -61,6 +68,9 @@
       "startPreview": "Start Preview",
       "startReview": "Start Review",
       "startChallenge": "Start Unit Challenge",
+      "startEnEtt": "Launch En / Ett Sprint",
+      "startV2": "Launch V2 Trainer",
+      "startFlashcards": "Launch FSRS Flashcards",
       "practiceAgain": "Practice Again",
       "close": "Close"
     },
@@ -228,6 +238,96 @@
         "caption": "Master Imperative, Present, Past, and Supine to unlock A2:",
         "leftBadge": "GROUP 1 (-ar/-ade/-at)",
         "rightBadge": "GROUP 2 (-er/-de/-t)"
+      },
+      "a2u1Heller": {
+        "badge": "Agreement",
+        "title": "Use 'också' for Yes, 'inte heller' for No",
+        "caption": "Never reply with 'Jag inte också!' — negate with heller:",
+        "leftBadge": "AFFIRMATIVE",
+        "rightBadge": "NEGATIVE (either)"
+      },
+      "a2u2Biff": {
+        "badge": "BIFF Rule",
+        "title": "In Subordinate Clauses, 'inte' Moves BEFORE the Verb",
+        "caption": "BIFF = Bisats (sub-clause) → Inte Före Finita verbet:",
+        "s1Sub": "Conjunction",
+        "s2Sub": "Subject",
+        "s3Sub": "Adverb + Verb"
+      },
+      "a2u2TroTycka": {
+        "badge": "Opinions vs Beliefs",
+        "title": "tro (guess/believe) vs tycka (opinion) vs tänka (ponder)",
+        "caption": "Choose the right 'think' verb for facts vs personal taste:",
+        "s1Sub": "uncertain fact",
+        "s2Sub": "personal taste",
+        "s3Sub": "pondering / plans"
+      },
+      "a2u3Triplets": {
+        "badge": "Location Triplets",
+        "title": "Static Place vs Destination vs Origin",
+        "caption": "Swedish distinguishes being there, going there, and coming from there:",
+        "s1Sub": "where? (static)",
+        "s2Sub": "where to? (motion)",
+        "s3Sub": "from where? (origin)"
+      },
+      "a2u3BisatsV2": {
+        "badge": "Clause + V2",
+        "title": "A Whole Fronted Clause Counts as Slot #1",
+        "caption": "When a subordinate clause starts the sentence, the main verb comes immediately next:",
+        "s1Sub": "1. Sub-clause (Slot 1)",
+        "s2Sub": "2. Main Verb (#2)",
+        "s3Sub": "3. Main Subject"
+      },
+      "a2u4Indirect": {
+        "badge": "Indirect Questions",
+        "title": "No V2 Inversion Inside Indirect Questions",
+        "caption": "After 'Jag undrar var / om...', keep normal Subject + Verb order:",
+        "leftBadge": "DIRECT (V2)",
+        "rightBadge": "INDIRECT (SUBJ + VERB)"
+      },
+      "a2u5Sin": {
+        "badge": "Reflexive Possessive",
+        "title": "'sin / sitt / sina' Points Back to the Subject",
+        "caption": "Use sin/sitt/sina for the subject's own item; hans/hennes/deras for someone else's:",
+        "leftBadge": "OWN (sin/sitt/sina)",
+        "rightBadge": "OTHER'S (hans/hennes)"
+      },
+      "a2u6Future": {
+        "badge": "Future Forms",
+        "title": "Plan (ska) vs Prediction (kommer att) vs Scheduled (Present)",
+        "caption": "Pick the future form that matches intention vs expectation:",
+        "s1Sub": "decision / plan",
+        "s2Sub": "prediction / weather",
+        "s3Sub": "fixed schedule"
+      },
+      "a2u7Posture": {
+        "badge": "Posture Verbs",
+        "title": "Where It Is (står/ligger) vs Putting It There (ställer/lägger)",
+        "caption": "Swedish specifies orientation (upright vs flat vs seated) instead of generic 'is/put':",
+        "leftBadge": "LOCATION (state)",
+        "rightBadge": "PLACEMENT (action)"
+      },
+      "a2u8DoubleDef": {
+        "badge": "Double Definiteness",
+        "title": "'den/det/de + adjective -a + noun -en/-et'",
+        "caption": "Specific definite phrases take BOTH a front article and an end suffix (unless possessive):",
+        "leftBadge": "DOUBLE DEFINITE",
+        "rightBadge": "POSSESSIVE (no -en)"
+      },
+      "a2u9Kortsvar": {
+        "badge": "Short Answers",
+        "title": "Echo the Auxiliary/Verb + 'det', and Use 'Jo' Against Negatives",
+        "caption": "Natural Swedish short answers echo är/har/kan or use 'gör' for other verbs:",
+        "leftBadge": "YES / NO ECHO",
+        "rightBadge": "JO (contradicting)"
+      },
+      "a2u10Synth": {
+        "badge": "A2 Synthesis",
+        "title": "Your Full A2 Grammar Toolkit Ready for B1",
+        "caption": "Combine fronted clauses, BIFF order, and reflexive pronouns fluently:",
+        "s1Sub": "Main clause rule",
+        "s2Sub": "Subordinate clause",
+        "s3Sub": "Pronouns & echoes"
       }
     }
   },
@@ -357,7 +457,7 @@
     "enEttCard": {
       "title": "En / Ett Sprint",
       "cta": "60s Blitz",
-      "statsNew": "218 nouns ready",
+      "statsNew": "369 nouns ready",
       "statsTrained": "Best {{best}} · {{accuracy}}%"
     },
     "enEttSprint": {
@@ -386,10 +486,24 @@
       "exitKeepGoing": "Keep Playing",
       "exitQuit": "Quit"
     },
+    "flashcardsCard": {
+      "title": "FSRS Flashcards",
+      "cta": "Start Cards",
+      "statsDue_one": "{{count}} due now",
+      "statsDue_other": "{{count}} due now",
+      "statsNew": "{{count}} words ready"
+    },
+    "statsAccordion": {
+      "title": "Memory Statistics",
+      "summary": "{{mastered}} mastered · {{due7d}} due in 7d",
+      "forecastHint": "Daily review load projected from your current FSRS memory stability.",
+      "distributionHint": "How your vocabulary is split across New, Learning, Weak, and Mastered stages.",
+      "ratingsHint": "Rate honestly in Flashcards — FSRS schedules the next interval for each button."
+    },
     "v2Card": {
       "title": "V2 Word Order",
       "cta": "Start V2",
-      "statsNew": "40 V2 drills ready",
+      "statsNew": "76 V2/BIFF drills ready",
       "statsTrained": "Best {{accuracy}}% acc."
     },
     "v2Trainer": {
@@ -397,15 +511,24 @@
       "exit": "Exit V2 trainer",
       "progressLabel": "V2 trainer progress",
       "badge": "V2 Rule · Verb Slot #2",
+      "badgeBiff": "BIFF Rule · Subordinate Clause",
+      "badgeIndirect": "Indirect Question · No Inversion",
+      "badgeReflexive": "A2 Grammar · sin/sitt & heller",
       "prompt": "Rebuild with the new starter",
       "neutralLabel": "Neutral SVO",
       "startWith": "Start with:",
       "inversionTip": "Remember V2: put the conjugated verb in Slot #2 before the subject!",
+      "biffTip": "BIFF rule: in subordinate clauses, inte/alltid/aldrig go BEFORE the verb!",
+      "indirectTip": "Indirect questions keep normal Subject + Verb order — do not invert!",
       "replaySentence": "Play inverted sentence",
       "slot1Label": "1. Fronted",
       "slot2Label": "2. VERB",
       "slot3Label": "3. Subject",
       "slot4Label": "4. Rest",
+      "slotStarterLabel": "1. Starter",
+      "slotSubjectFirstLabel": "2. Subject",
+      "slotAdvVerbLabel": "3. Adv + Verb",
+      "slotVerbAfterSubjectLabel": "3. Verb",
       "summaryTitle": "V2 Mastery Complete!",
       "summarySubtitle": "Swedish V2 inversion progress and XP saved offline.",
       "summaryXp": "XP Earned",
@@ -422,7 +545,7 @@
   },
   "words": {
     "title": "Word Bank",
-    "subtitle": "{{count}} Swedish A0–A1 core words",
+    "subtitle": "{{count}} Swedish A0–A2 core words",
     "searchPlaceholder": "Search Swedish, English, or phrases...",
     "filterAll": "All",
     "filterLearning": "Learning",

@@ -97,6 +97,7 @@ def collect_all_repo_audio_jobs() -> list[AudioJob]:
         "section-a0-alphabet.json",
         "section-a1-starter.json",
         "section-a1-expansion.json",
+        "section-a2-core.json",
     ]
     for name in bundle_names:
         path = CURRICULUM_DIR / name
