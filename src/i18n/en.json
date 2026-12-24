@@ -546,7 +546,7 @@
   "words": {
     "title": "Word Bank",
     "subtitle": "{{count}} Swedish A0–A2 core words",
-    "searchPlaceholder": "Search Swedish, English, or phrases...",
+    "searchPlaceholder": "Search words, translations, or phrases...",
     "filterAll": "All",
     "filterLearning": "Learning",
     "filterWeak": "Weak",
@@ -683,11 +683,13 @@
     },
     "mc": {
       "promptSvToEn": "Select the English meaning",
+      "promptSvToRu": "Select the Russian meaning",
       "promptEnToSv": "Select the Swedish translation",
       "playPromptAudio": "Play Swedish word"
     },
     "tiles": {
       "promptSvToEn": "Translate this sentence to English",
+      "promptSvToRu": "Translate this sentence to Russian",
       "promptEnToSv": "Build this sentence in Swedish",
       "answerTrayLabel": "Tap words below to build your answer",
       "clearTray": "Clear",

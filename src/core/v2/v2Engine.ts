@@ -15,6 +15,7 @@ export interface V2DrillItem {
   targetSv: string
   targetTokens: string[]
   en: string
+  ru?: string
   slots: V2DrillSlots
   audioFile: string
 }

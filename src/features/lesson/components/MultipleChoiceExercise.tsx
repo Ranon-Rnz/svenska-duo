@@ -28,6 +28,10 @@ export function MultipleChoiceExercise({
 }: MultipleChoiceExerciseProps) {
   const { t } = useTranslation()
   const hapticsEnabled = useAppStore((s) => s.hapticsEnabled)
+  const translationPrompt =
+    exercise.translationLang === 'ru'
+      ? t('lesson.mc.promptSvToRu')
+      : t('lesson.mc.promptSvToEn')
 
   useEffect(() => {
     if (exercise.direction === 'sv_to_en' && exercise.audioFile) {
@@ -69,7 +73,7 @@ export function MultipleChoiceExercise({
       <div className="space-y-1">
         <h1 className="text-xl font-extrabold text-[#3C3C3C] dark:text-white">
           {exercise.direction === 'sv_to_en'
-            ? t('lesson.mc.promptSvToEn')
+            ? translationPrompt
             : t('lesson.mc.promptEnToSv')}
         </h1>
       </div>
@@ -77,7 +81,7 @@ export function MultipleChoiceExercise({
       <DuoCard elevated className="flex items-center justify-between gap-3 p-4">
         <div className="min-w-0">
           <p
-            lang={exercise.direction === 'sv_to_en' ? 'sv' : 'en'}
+            lang={exercise.direction === 'sv_to_en' ? 'sv' : exercise.translationLang}
             className="text-2xl font-extrabold text-[#3C3C3C] dark:text-white"
           >
             {exercise.promptText}
@@ -109,7 +113,7 @@ export function MultipleChoiceExercise({
         role="radiogroup"
         aria-label={
           exercise.direction === 'sv_to_en'
-            ? t('lesson.mc.promptSvToEn')
+            ? translationPrompt
             : t('lesson.mc.promptEnToSv')
         }
         className="space-y-2.5"
@@ -169,7 +173,7 @@ export function MultipleChoiceExercise({
                 {idx + 1}
               </span>
               <span
-                lang={exercise.direction === 'en_to_sv' ? 'sv' : 'en'}
+                lang={exercise.direction === 'en_to_sv' ? 'sv' : exercise.translationLang}
                 className="flex-1 text-base font-extrabold"
               >
                 {option.text}

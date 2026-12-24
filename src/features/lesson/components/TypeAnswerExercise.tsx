@@ -86,7 +86,7 @@ export function TypeAnswerExercise({
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 space-y-1">
             <p className="text-lg font-extrabold text-[#3C3C3C] dark:text-white">
-              {exercise.promptEn}
+              {exercise.promptTranslation}
             </p>
             {exercise.variant === 'cloze_sv' && (
               <p

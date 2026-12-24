@@ -39,6 +39,7 @@ import { DuoButton } from '../../ui/components/DuoButton'
 import { DuoCard } from '../../ui/components/DuoCard'
 import { ProgressBar } from '../../ui/components/ProgressBar'
 import { useBackButtonHandler } from '../../ui/hooks/useAndroidBackButton'
+import { useContentTranslation } from '../../ui/hooks/useContentTranslation'
 import { cn } from '../../ui/utils/cn'
 
 type FlashcardMode = 'due' | 'weak' | 'ahead'
@@ -77,6 +78,7 @@ function formatInflections(lexeme: Lexeme): string | null {
 
 export function FlashcardsPage() {
   const { t } = useTranslation()
+  const translate = useContentTranslation()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const hapticsEnabled = useAppStore((s) => s.hapticsEnabled)
@@ -696,7 +698,7 @@ export function FlashcardsPage() {
                       <div className="space-y-4 border-t-2 border-border-light pt-4 dark:border-border-dark">
                         <div className="text-center">
                           <p className="text-2xl font-extrabold text-duo-green">
-                            {currentItem.lexeme.en}
+                            {translate(currentItem.lexeme).text}
                           </p>
                           {inflectionsLine && (
                             <p className="mt-1 text-xs font-bold text-[#777777] dark:text-[#AFAFAF]">
@@ -729,7 +731,7 @@ export function FlashcardsPage() {
                                   {chunk.sv}
                                 </p>
                                 <p className="text-xs font-semibold text-[#777777] dark:text-[#AFAFAF]">
-                                  {chunk.en}
+                                  {translate(chunk).text}
                                 </p>
                               </div>
                               <div className="flex shrink-0 items-center gap-1.5">

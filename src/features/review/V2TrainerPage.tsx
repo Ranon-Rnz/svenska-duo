@@ -38,6 +38,7 @@ import { DuoButton } from '../../ui/components/DuoButton'
 import { DuoCard } from '../../ui/components/DuoCard'
 import { ProgressBar } from '../../ui/components/ProgressBar'
 import { useBackButtonHandler } from '../../ui/hooks/useAndroidBackButton'
+import { useContentTranslation } from '../../ui/hooks/useContentTranslation'
 import { cn } from '../../ui/utils/cn'
 
 const V2_ROUND_LENGTH = 8
@@ -71,6 +72,7 @@ function splitBiffRest(rest: string): { adv: string | null; tail: string } {
 
 export function V2TrainerPage() {
   const { t } = useTranslation()
+  const translate = useContentTranslation()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const hapticsEnabled = useAppStore((s) => s.hapticsEnabled)
@@ -378,7 +380,7 @@ export function V2TrainerPage() {
                 <DuoCard elevated className="space-y-2.5 p-4">
                   <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#777777] dark:text-[#AFAFAF]">
                     <span>{t('review.v2Trainer.neutralLabel')}</span>
-                    <span className="text-right">{currentQuestion.drill.en}</span>
+                    <span className="text-right">{translate(currentQuestion.drill).text}</span>
                   </div>
                   <p
                     lang="sv"

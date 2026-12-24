@@ -10,6 +10,7 @@ import type {
 } from '../../core/types/domain'
 import { DuoCard } from '../../ui/components/DuoCard'
 import { MasteryBar } from '../../ui/components/MasteryBar'
+import { useContentTranslation } from '../../ui/hooks/useContentTranslation'
 import { cn } from '../../ui/utils/cn'
 
 export interface WordsPageProps {
@@ -49,6 +50,7 @@ function buildInflectionEntries(
 
 export function WordsPage({ lexemes, cards }: WordsPageProps) {
   const { t } = useTranslation()
+  const translate = useContentTranslation()
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<FilterOption>('all')
   const [playingKey, setPlayingKey] = useState<string | null>(null)
@@ -75,7 +77,8 @@ export function WordsPage({ lexemes, cards }: WordsPageProps) {
 
       if (
         item.sv.toLowerCase().includes(normalized) ||
-        item.en.toLowerCase().includes(normalized)
+        item.en.toLowerCase().includes(normalized) ||
+        item.ru?.toLowerCase().includes(normalized)
       ) {
         return true
       }
@@ -92,7 +95,8 @@ export function WordsPage({ lexemes, cards }: WordsPageProps) {
       return item.chunks.some(
         (chunk) =>
           chunk.sv.toLowerCase().includes(normalized) ||
-          chunk.en.toLowerCase().includes(normalized),
+          chunk.en.toLowerCase().includes(normalized) ||
+          chunk.ru?.toLowerCase().includes(normalized),
       )
     })
   }, [lexemes, cardByLexemeId, filter, query])
@@ -239,7 +243,7 @@ export function WordsPage({ lexemes, cards }: WordsPageProps) {
                           )}
                         </div>
                         <p className="truncate text-sm font-semibold text-[#777777] dark:text-[#AFAFAF]">
-                          {item.en}
+                          {translate(item).text}
                         </p>
                       </div>
 
@@ -351,7 +355,7 @@ export function WordsPage({ lexemes, cards }: WordsPageProps) {
                                   {chunk.sv}
                                 </p>
                                 <p className="text-xs font-semibold text-[#777777] dark:text-[#AFAFAF]">
-                                  {chunk.en}
+                                  {translate(chunk).text}
                                 </p>
                               </div>
                               <button

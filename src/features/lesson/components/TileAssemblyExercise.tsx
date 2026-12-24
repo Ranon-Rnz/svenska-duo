@@ -35,6 +35,10 @@ export function TileAssemblyExercise({
 }: TileAssemblyExerciseProps) {
   const { t } = useTranslation()
   const hapticsEnabled = useAppStore((s) => s.hapticsEnabled)
+  const translationPrompt =
+    exercise.translationLang === 'ru'
+      ? t('lesson.tiles.promptSvToRu')
+      : t('lesson.tiles.promptSvToEn')
 
   useEffect(() => {
     if (exercise.direction === 'sv_to_en' && exercise.audioFile) {
@@ -76,13 +80,13 @@ export function TileAssemblyExercise({
     <div className="space-y-4">
       <h1 className="text-xl font-extrabold text-[#3C3C3C] dark:text-white">
         {exercise.direction === 'sv_to_en'
-          ? t('lesson.tiles.promptSvToEn')
+          ? translationPrompt
           : t('lesson.tiles.promptEnToSv')}
       </h1>
 
       <DuoCard elevated className="flex items-center justify-between gap-3 p-4">
         <p
-          lang={exercise.direction === 'sv_to_en' ? 'sv' : 'en'}
+          lang={exercise.direction === 'sv_to_en' ? 'sv' : exercise.translationLang}
           className="text-lg font-extrabold leading-snug text-[#3C3C3C] dark:text-white"
         >
           {exercise.sourceSentence}
@@ -151,7 +155,7 @@ export function TileAssemblyExercise({
                 disabled={locked}
                 onClick={() => handleTapToken(tok)}
                 aria-label={t('lesson.tiles.removeToken', { token: tok.text })}
-                lang={exercise.direction === 'en_to_sv' ? 'sv' : 'en'}
+                lang={exercise.direction === 'en_to_sv' ? 'sv' : exercise.translationLang}
                 className="min-h-[44px] min-w-[44px] rounded-xl border-2 border-b-4 border-duo-blue bg-canvas-light px-3.5 py-2 text-sm font-extrabold text-[#3C3C3C] select-none active:translate-y-[2px] dark:bg-canvas-dark dark:text-white"
               >
                 {tok.text}
@@ -184,7 +188,7 @@ export function TileAssemblyExercise({
                 disabled={locked}
                 onClick={() => handleTapToken(tok)}
                 aria-label={t('lesson.tiles.addToken', { token: tok.text })}
-                lang={exercise.direction === 'en_to_sv' ? 'sv' : 'en'}
+                lang={exercise.direction === 'en_to_sv' ? 'sv' : exercise.translationLang}
                 className="min-h-[44px] min-w-[44px] rounded-xl border-2 border-b-4 border-border-light bg-card-light px-3.5 py-2 text-sm font-extrabold text-[#3C3C3C] select-none active:translate-y-[2px] dark:border-border-dark dark:bg-card-dark dark:text-white"
               >
                 {tok.text}

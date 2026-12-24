@@ -48,6 +48,7 @@ import { useAppStore } from '../../data/stores/useAppStore'
 import { DuoButton } from '../../ui/components/DuoButton'
 import { DuoCard } from '../../ui/components/DuoCard'
 import { useBackButtonHandler } from '../../ui/hooks/useAndroidBackButton'
+import { useContentTranslation } from '../../ui/hooks/useContentTranslation'
 import { cn } from '../../ui/utils/cn'
 import { IntroExerciseCard } from './components/IntroExerciseCard'
 import { ListeningExercise } from './components/ListeningExercise'
@@ -72,6 +73,7 @@ interface FeedbackState {
 
 export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
   const { t } = useTranslation()
+  const translate = useContentTranslation()
   const navigate = useNavigate()
   const { nodeId } = useParams<{ nodeId: string }>()
   const [searchParams] = useSearchParams()
@@ -169,6 +171,7 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
           cardMap,
           seed: `weak-drill-${Date.now()}`,
           targetCount: 10,
+          language: useAppStore.getState().language,
         })
         setExerciseMode('weak_drill')
         setNodeSpec(null)
@@ -225,6 +228,7 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
         seed: `${node.id}-s${stepNumber}-${Date.now()}`,
         targetCount: resolvedMode === 'lesson' ? 11 : 10,
         lessonStep: stepNumber,
+        language: useAppStore.getState().language,
       })
 
       setExerciseMode(resolvedMode)
@@ -1174,7 +1178,7 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
                             {lex.sv}
                           </p>
                           <p className="truncate text-xs font-semibold text-[#777777] dark:text-[#AFAFAF]">
-                            {lex.en}
+                            {translate(lex).text}
                           </p>
                         </div>
                         <button

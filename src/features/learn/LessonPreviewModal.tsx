@@ -20,6 +20,7 @@ import type { LessonNode, Lexeme } from '../../core/types/domain'
 import { DuoButton } from '../../ui/components/DuoButton'
 import { DuoCard } from '../../ui/components/DuoCard'
 import { useBackButtonHandler } from '../../ui/hooks/useAndroidBackButton'
+import { useContentTranslation } from '../../ui/hooks/useContentTranslation'
 import { cn } from '../../ui/utils/cn'
 
 export interface LessonPreviewModalProps {
@@ -36,6 +37,7 @@ export function LessonPreviewModal({
   onClose,
 }: LessonPreviewModalProps) {
   const { t } = useTranslation()
+  const translate = useContentTranslation()
   const navigate = useNavigate()
   const dialogRef = useRef<HTMLDialogElement>(null)
   const pressedOutsideRef = useRef(false)
@@ -290,7 +292,7 @@ export function LessonPreviewModal({
                         {lex.sv}
                       </p>
                       <p className="truncate text-xs font-semibold text-[#777777] dark:text-[#AFAFAF]">
-                        {lex.en}
+                        {translate(lex).text}
                       </p>
                     </div>
                     <button

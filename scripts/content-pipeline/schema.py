@@ -46,7 +46,7 @@ class PhraseChunk(BaseModel):
     id: str = Field(min_length=1)
     sv: str = Field(min_length=1)
     en: str = Field(min_length=1)
-    ru: str | None = None
+    ru: str | None = Field(default=None, min_length=1)
     audioFile: str = Field(pattern=r"^[a-z0-9][a-z0-9\-]*\.mp3$")
 
 
@@ -54,6 +54,7 @@ class Lexeme(BaseModel):
     id: str = Field(min_length=1)
     sv: str = Field(min_length=1)
     en: str = Field(min_length=1)
+    ru: str | None = Field(default=None, min_length=1)
     partOfSpeech: PartOfSpeech
     gender: WordGender | None = None
     cefr: CefrLevel
@@ -116,13 +117,16 @@ class MinimalPair(BaseModel):
     unitId: str = Field(min_length=1)
     contrastType: str = Field(min_length=1)
     tip: str = Field(min_length=1)
+    tipRu: str | None = Field(default=None, min_length=1)
     wordA: str = Field(min_length=1)
     ipaA: str = Field(min_length=1)
     enA: str = Field(min_length=1)
+    ruA: str | None = Field(default=None, min_length=1)
     audioA: str = Field(pattern=r"^[a-z0-9][a-z0-9\-]*\.mp3$")
     wordB: str = Field(min_length=1)
     ipaB: str = Field(min_length=1)
     enB: str = Field(min_length=1)
+    ruB: str | None = Field(default=None, min_length=1)
     audioB: str = Field(pattern=r"^[a-z0-9][a-z0-9\-]*\.mp3$")
 
 

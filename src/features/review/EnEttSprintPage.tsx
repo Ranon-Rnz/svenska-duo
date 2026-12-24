@@ -41,6 +41,7 @@ import { useAppStore } from '../../data/stores/useAppStore'
 import { DuoButton } from '../../ui/components/DuoButton'
 import { DuoCard } from '../../ui/components/DuoCard'
 import { useBackButtonHandler } from '../../ui/hooks/useAndroidBackButton'
+import { useContentTranslation } from '../../ui/hooks/useContentTranslation'
 import { cn } from '../../ui/utils/cn'
 
 const SPRINT_DURATION_SECONDS = 60
@@ -54,7 +55,6 @@ interface CardFeedback {
   expected: NounGender
   fullIndefiniteForm: string
   definiteForm: string | null
-  en: string
 }
 
 const BARE_WORD_AUDIO_MAP = extraWordAudioMap as Record<string, string>
@@ -66,6 +66,7 @@ function lookupBareAudioOnly(promptWord: string): string | undefined {
 
 export function EnEttSprintPage() {
   const { t } = useTranslation()
+  const translate = useContentTranslation()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const hapticsEnabled = useAppStore((s) => s.hapticsEnabled)
@@ -288,7 +289,6 @@ export function EnEttSprintPage() {
       expected: currentCard.gender,
       fullIndefiniteForm: currentCard.fullIndefiniteForm,
       definiteForm: currentCard.definiteForm,
-      en: currentCard.lexeme.en,
     })
   }
 
@@ -532,7 +532,7 @@ export function EnEttSprintPage() {
                   </h1>
 
                   <p className="text-base font-bold text-[#777777] dark:text-[#AFAFAF]">
-                    {currentCard.lexeme.en}
+                    {translate(currentCard.lexeme).text}
                   </p>
 
                   {bareAudioFile && !feedback && (

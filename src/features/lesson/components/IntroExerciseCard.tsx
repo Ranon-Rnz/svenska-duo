@@ -5,6 +5,7 @@ import { audioService } from '../../../core/audio/audioService'
 import type { IntroExercise } from '../../../core/exercises/exerciseEngine'
 import { DuoButton } from '../../../ui/components/DuoButton'
 import { DuoCard } from '../../../ui/components/DuoCard'
+import { useContentTranslation } from '../../../ui/hooks/useContentTranslation'
 import { cn } from '../../../ui/utils/cn'
 
 export interface IntroExerciseCardProps {
@@ -13,6 +14,7 @@ export interface IntroExerciseCardProps {
 
 export function IntroExerciseCard({ exercise }: IntroExerciseCardProps) {
   const { t } = useTranslation()
+  const translate = useContentTranslation()
   const [activeAudio, setActiveAudio] = useState<'word-normal' | 'word-slow' | 'chunk' | null>(
     null,
   )
@@ -43,6 +45,8 @@ export function IntroExerciseCard({ exercise }: IntroExerciseCardProps) {
   }
 
   const { lexeme, chunk, inflectionsSummary } = exercise
+  const lexemeTranslation = translate(lexeme)
+  const chunkTranslation = translate(chunk)
 
   return (
     <div className="space-y-4">
@@ -79,7 +83,12 @@ export function IntroExerciseCard({ exercise }: IntroExerciseCardProps) {
           <p className="mt-1 text-sm font-bold text-[#777777] dark:text-[#AFAFAF]">
             {lexeme.ipa}
           </p>
-          <p className="mt-3 text-xl font-extrabold text-duo-green">{lexeme.en}</p>
+          <p
+            lang={lexemeTranslation.lang}
+            className="mt-3 text-xl font-extrabold text-duo-green"
+          >
+            {lexemeTranslation.text}
+          </p>
           {inflectionsSummary && (
             <p
               lang="sv"
@@ -123,8 +132,11 @@ export function IntroExerciseCard({ exercise }: IntroExerciseCardProps) {
             <p lang="sv" className="text-base font-extrabold text-[#3C3C3C] dark:text-white">
               {chunk.sv}
             </p>
-            <p className="text-sm font-semibold text-[#777777] dark:text-[#AFAFAF]">
-              {chunk.en}
+            <p
+              lang={chunkTranslation.lang}
+              className="text-sm font-semibold text-[#777777] dark:text-[#AFAFAF]"
+            >
+              {chunkTranslation.text}
             </p>
           </div>
           <button

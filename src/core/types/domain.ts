@@ -50,6 +50,7 @@ export interface Lexeme {
   id: string
   sv: string
   en: string
+  ru?: string
   partOfSpeech: PartOfSpeech
   gender: WordGender
   cefr: CefrLevel
@@ -125,13 +126,16 @@ export interface MinimalPair {
   unitId: string
   contrastType: string
   tip: string
+  tipRu?: string
   wordA: string
   ipaA: string
   enA: string
+  ruA?: string
   audioA: string
   wordB: string
   ipaB: string
   enB: string
+  ruB?: string
   audioB: string
 }
 

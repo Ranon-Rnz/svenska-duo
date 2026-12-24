@@ -552,7 +552,7 @@
   "words": {
     "title": "Словарь",
     "subtitle": "{{count}} шведских слов A0–A2",
-    "searchPlaceholder": "Поиск по-шведски, по-английски или по фразам...",
+    "searchPlaceholder": "Поиск по словам, переводам и фразам...",
     "filterAll": "Все",
     "filterLearning": "Изучаю",
     "filterWeak": "Слабые",
@@ -689,11 +689,13 @@
     },
     "mc": {
       "promptSvToEn": "Выберите английский перевод",
+      "promptSvToRu": "Выберите перевод",
       "promptEnToSv": "Выберите шведский перевод",
       "playPromptAudio": "Озвучить шведское слово"
     },
     "tiles": {
       "promptSvToEn": "Переведите предложение на английский",
+      "promptSvToRu": "Переведите предложение на русский",
       "promptEnToSv": "Соберите предложение на шведском",
       "answerTrayLabel": "Нажимайте на слова ниже, чтобы собрать ответ",
       "clearTray": "Очистить",

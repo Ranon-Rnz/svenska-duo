@@ -1,4 +1,6 @@
+import { getTranslation, resolveTranslation } from '../i18n/translation.ts'
 import type {
+  AppLanguage,
   FSRSCardRecord,
   LessonNodeSpec,
   LessonProgress,
@@ -36,7 +38,7 @@ export interface MatchPairEntry {
   pairId: string
   lexemeId: string
   sv: string
-  en: string
+  translation: string
   audioFile: string
 }
 
@@ -75,6 +77,8 @@ export interface IntroExercise extends BaseExerciseItem {
 export interface MultipleChoiceExercise extends BaseExerciseItem {
   kind: 'multiple_choice'
   direction: ExerciseDirection
+  /** Language of the non-Swedish side. */
+  translationLang: AppLanguage
   promptSubtext?: string
   options: ExerciseChoiceOption[]
   correctOptionId: string
@@ -84,6 +88,8 @@ export interface MultipleChoiceExercise extends BaseExerciseItem {
 export interface TileAssemblyExercise extends BaseExerciseItem {
   kind: 'tile_assembly'
   direction: ExerciseDirection
+  /** Language of the non-Swedish side. */
+  translationLang: AppLanguage
   sourceSentence: string
   targetSentence: string
   correctTokens: string[]
@@ -111,7 +117,7 @@ export interface MatchPairsExercise extends BaseExerciseItem {
 export interface TypeAnswerExercise extends BaseExerciseItem {
   kind: 'type_answer'
   variant: 'translate_en_to_sv' | 'cloze_sv'
-  promptEn: string
+  promptTranslation: string
   clozeBefore?: string
   clozeAfter?: string
   acceptedAnswers: string[]
@@ -136,6 +142,8 @@ export interface GenerateLessonSessionInput {
   seed?: string | number
   targetCount?: number
   lessonStep?: LessonStepNumber
+  /** Interface language; translations fall back to English when Russian is missing. */
+  language?: AppLanguage
 }
 
 export type TypedAnswerMatchQuality = 'exact' | 'accent_tip' | 'typo' | 'wrong'
@@ -458,25 +466,31 @@ function buildLookupBySv(allLexemes: readonly Lexeme[]): Map<string, Lexeme> {
   return map
 }
 
-function pickEnglishDistractors(
+function pickTranslationDistractors(
   target: Lexeme,
   allLexemes: readonly Lexeme[],
   svLookup: Map<string, Lexeme>,
   rng: () => number,
+  language: AppLanguage,
 ): string[] {
   const chosen: string[] = []
-  const seen = new Set<string>([target.en.trim().toLowerCase()])
+  const correct = resolveTranslation(target, language)
+  const seen = new Set<string>([correct.text.trim().toLowerCase()])
+  // Options must share one language, otherwise the odd one out gives the answer away.
+  const addOption = (lex: Lexeme): void => {
+    const option = resolveTranslation(lex, language)
+    const norm = option.text.trim().toLowerCase()
+    if (option.lang !== correct.lang || seen.has(norm)) return
+    seen.add(norm)
+    chosen.push(option.text)
+  }
 
-  // First try mapping Swedish distractors to their English equivalents
+  // First try mapping Swedish distractors to their translated equivalents
   for (const svDist of target.distractors) {
     if (chosen.length >= 3) break
     const matched = svLookup.get(svDist.trim().toLowerCase())
     if (matched) {
-      const normEn = matched.en.trim().toLowerCase()
-      if (!seen.has(normEn)) {
-        seen.add(normEn)
-        chosen.push(matched.en)
-      }
+      addOption(matched)
     }
   }
 
@@ -496,11 +510,7 @@ function pickEnglishDistractors(
 
   for (const candidate of pool) {
     if (chosen.length >= 3) break
-    const normEn = candidate.en.trim().toLowerCase()
-    if (!seen.has(normEn)) {
-      seen.add(normEn)
-      chosen.push(candidate.en)
-    }
+    addOption(candidate)
   }
 
   return chosen.slice(0, 3)
@@ -553,6 +563,7 @@ function buildIntroExercise(
   id: string,
   lexeme: Lexeme,
   rng: () => number,
+  language: AppLanguage,
 ): IntroExercise {
   const chunk =
     lexeme.chunks.length > 0
@@ -569,7 +580,7 @@ function buildIntroExercise(
     kind: 'intro',
     lexemeId: lexeme.id,
     promptText: lexeme.sv,
-    targetText: lexeme.en,
+    targetText: getTranslation(lexeme, language),
     audioTextSv: lexeme.sv,
     audioFile: lexeme.audioFile,
     lexeme,
@@ -585,11 +596,24 @@ function buildMultipleChoiceExercise(
   allLexemes: readonly Lexeme[],
   svLookup: Map<string, Lexeme>,
   rng: () => number,
+  language: AppLanguage,
 ): MultipleChoiceExercise {
+  let translation = resolveTranslation(lexeme, language)
   if (direction === 'sv_to_en') {
-    const distractors = pickEnglishDistractors(lexeme, allLexemes, svLookup, rng)
+    let distractors = pickTranslationDistractors(
+      lexeme,
+      allLexemes,
+      svLookup,
+      rng,
+      translation.lang,
+    )
+    if (distractors.length < 3 && translation.lang !== 'en') {
+      // Not enough Russian options yet: show the whole question in English.
+      translation = resolveTranslation(lexeme, 'en')
+      distractors = pickTranslationDistractors(lexeme, allLexemes, svLookup, rng, 'en')
+    }
     const rawOptions: ExerciseChoiceOption[] = [
-      { id: `${id}-opt-correct`, text: lexeme.en },
+      { id: `${id}-opt-correct`, text: translation.text },
       ...distractors.map((text, idx) => ({
         id: `${id}-opt-d${idx}`,
         text,
@@ -599,10 +623,11 @@ function buildMultipleChoiceExercise(
       id,
       kind: 'multiple_choice',
       direction,
+      translationLang: translation.lang,
       lexemeId: lexeme.id,
       promptText: lexeme.sv,
       promptSubtext: lexeme.ipa,
-      targetText: lexeme.en,
+      targetText: translation.text,
       audioTextSv: lexeme.sv,
       audioFile: lexeme.audioFile,
       options: shuffleWithPrng(rawOptions, rng),
@@ -630,8 +655,9 @@ function buildMultipleChoiceExercise(
     id,
     kind: 'multiple_choice',
     direction,
+    translationLang: translation.lang,
     lexemeId: lexeme.id,
-    promptText: lexeme.en,
+    promptText: translation.text,
     targetText: lexeme.sv,
     audioTextSv: lexeme.sv,
     audioFile: lexeme.audioFile,
@@ -643,7 +669,7 @@ function buildMultipleChoiceExercise(
 
 function pickDistractorTokens(
   correctTokens: readonly string[],
-  language: 'sv' | 'en',
+  language: 'sv' | AppLanguage,
   targetLexemeId: string,
   allLexemes: readonly Lexeme[],
   rng: () => number,
@@ -660,7 +686,9 @@ function pickDistractorTokens(
   for (const lex of shuffledLexemes) {
     if (candidates.length >= desiredCount * 3) break
     for (const chunk of lex.chunks) {
-      const tokens = tokenizeSentence(language === 'sv' ? chunk.sv : chunk.en)
+      const translated = language === 'sv' ? null : resolveTranslation(chunk, language)
+      if (translated && translated.lang !== language) continue
+      const tokens = tokenizeSentence(translated ? translated.text : chunk.sv)
       for (const tok of tokens) {
         const norm = normalizeTileToken(tok)
         if (!norm || usedNorm.has(norm)) continue
@@ -673,12 +701,15 @@ function pickDistractorTokens(
   return shuffleWithPrng(candidates, rng).slice(0, desiredCount)
 }
 
+const MAX_RUSSIAN_TARGET_TOKENS = 4
+
 function buildTileAssemblyExercise(
   id: string,
   lexeme: Lexeme,
-  direction: ExerciseDirection,
+  requestedDirection: ExerciseDirection,
   allLexemes: readonly Lexeme[],
   rng: () => number,
+  language: AppLanguage,
 ): TileAssemblyExercise {
   const chunk =
     lexeme.chunks.length > 0
@@ -690,9 +721,19 @@ function buildTileAssemblyExercise(
           audioFile: lexeme.audioFile,
         }
 
-  const sourceSentence = direction === 'sv_to_en' ? chunk.sv : chunk.en
-  const targetSentence = direction === 'sv_to_en' ? chunk.en : chunk.sv
-  const targetLanguage = direction === 'sv_to_en' ? 'en' : 'sv'
+  const translation = resolveTranslation(chunk, language)
+  // Russian word order is free while grading is strict, so only short Russian phrases are
+  // assembled from tiles; longer ones flip to the Swedish side.
+  const direction: ExerciseDirection =
+    requestedDirection === 'sv_to_en' &&
+    translation.lang === 'ru' &&
+    tokenizeSentence(translation.text).length > MAX_RUSSIAN_TARGET_TOKENS
+      ? 'en_to_sv'
+      : requestedDirection
+
+  const sourceSentence = direction === 'sv_to_en' ? chunk.sv : translation.text
+  const targetSentence = direction === 'sv_to_en' ? translation.text : chunk.sv
+  const targetLanguage = direction === 'sv_to_en' ? translation.lang : 'sv'
 
   const correctTokens = tokenizeSentence(targetSentence)
   const distractors = pickDistractorTokens(
@@ -716,6 +757,7 @@ function buildTileAssemblyExercise(
     id,
     kind: 'tile_assembly',
     direction,
+    translationLang: translation.lang,
     lexemeId: lexeme.id,
     promptText: sourceSentence,
     targetText: correctTokens.join(' '),
@@ -808,6 +850,7 @@ function buildMatchPairsExercise(
   id: string,
   lexemes: readonly Lexeme[],
   rng: () => number,
+  language: AppLanguage,
 ): MatchPairsExercise {
   const unique: Lexeme[] = []
   const seenSv = new Set<string>()
@@ -815,7 +858,7 @@ function buildMatchPairsExercise(
 
   for (const lex of lexemes) {
     const svNorm = lex.sv.trim().toLowerCase()
-    const enNorm = lex.en.trim().toLowerCase()
+    const enNorm = getTranslation(lex, language).trim().toLowerCase()
     if (seenSv.has(svNorm) || seenEn.has(enNorm)) continue
     seenSv.add(svNorm)
     seenEn.add(enNorm)
@@ -827,7 +870,7 @@ function buildMatchPairsExercise(
     pairId: `${id}-pair-${idx}`,
     lexemeId: lex.id,
     sv: lex.sv,
-    en: lex.en,
+    translation: getTranslation(lex, language),
     audioFile: lex.audioFile,
   }))
 
@@ -847,7 +890,7 @@ function buildMatchPairsExercise(
       id: `${id}-r-${idx}`,
       pairId: p.pairId,
       lexemeId: p.lexemeId,
-      text: p.en,
+      text: p.translation,
     })),
     rng,
   )
@@ -856,8 +899,8 @@ function buildMatchPairsExercise(
     id,
     kind: 'match_pairs',
     lexemeId: pairs[0]?.lexemeId ?? '',
-    promptText: 'Match the Swedish and English pairs',
-    targetText: pairs.map((p) => `${p.sv} = ${p.en}`).join(', '),
+    promptText: pairs.map((p) => p.sv).join(', '),
+    targetText: pairs.map((p) => `${p.sv} = ${p.translation}`).join(', '),
     pairs,
     leftItems,
     rightItems,
@@ -909,52 +952,49 @@ function buildTypeAnswerExercise(
   id: string,
   lexeme: Lexeme,
   preferCloze: boolean,
+  language: AppLanguage,
 ): TypeAnswerExercise {
   if (preferCloze) {
     const cloze = extractClozeMatch(lexeme)
     if (cloze) {
-      const bareStem = lexeme.sv.replace(/^(en|ett|att)\s+/i, '').trim()
-      const accepted = [cloze.blankWord]
-      if (
-        bareStem &&
-        normalizeTypedAnswer(bareStem) !== normalizeTypedAnswer(cloze.blankWord) &&
-        normalizeTypedAnswer(cloze.blankWord).startsWith(normalizeTypedAnswer(bareStem))
-      ) {
-        // Keep exact matched word primary; do not accept mismatched inflection if different
-      }
+      const phraseTranslation = getTranslation(cloze.chunk, language)
       return {
         id,
         kind: 'type_answer',
         variant: 'cloze_sv',
         lexemeId: lexeme.id,
-        promptText: cloze.chunk.en,
+        promptText: phraseTranslation,
         targetText: cloze.blankWord,
         audioTextSv: cloze.chunk.sv,
         audioFile: cloze.chunk.audioFile,
-        promptEn: cloze.chunk.en,
+        promptTranslation: phraseTranslation,
         clozeBefore: cloze.before,
         clozeAfter: cloze.after,
-        acceptedAnswers: accepted,
+        acceptedAnswers: [cloze.blankWord],
         primaryAnswer: cloze.blankWord,
-        literalNote: `${lexeme.sv} — ${lexeme.en}`,
+        literalNote: `${lexeme.sv} — ${getTranslation(lexeme, language)}`,
       }
     }
   }
 
   const acceptedAnswers = buildAcceptedAnswers(lexeme)
+  const translation = getTranslation(lexeme, language)
+  const example = lexeme.chunks[0]
   return {
     id,
     kind: 'type_answer',
     variant: 'translate_en_to_sv',
     lexemeId: lexeme.id,
-    promptText: lexeme.en,
+    promptText: translation,
     targetText: lexeme.sv,
     audioTextSv: lexeme.sv,
     audioFile: lexeme.audioFile,
-    promptEn: lexeme.en,
+    promptTranslation: translation,
     acceptedAnswers,
     primaryAnswer: lexeme.sv,
-    literalNote: lexeme.chunks[0] ? `${lexeme.chunks[0].sv} (${lexeme.chunks[0].en})` : undefined,
+    literalNote: example
+      ? `${example.sv} (${getTranslation(example, language)})`
+      : undefined,
   }
 }
 
@@ -1001,6 +1041,7 @@ export function generateLessonSession(
     seed = 'svenska-duo-default',
     targetCount,
     lessonStep = 1,
+    language = 'en',
   } = input
 
   if (targetLexemes.length === 0) {
@@ -1042,7 +1083,7 @@ export function generateLessonSession(
     for (let i = 0; i < maxIntros; i += 1) {
       const lex = unseen[i]
       introLexemes.push(lex)
-      session.push(buildIntroExercise(nextId('intro'), lex, rng))
+      session.push(buildIntroExercise(nextId('intro'), lex, rng, language))
     }
   }
 
@@ -1088,7 +1129,7 @@ export function generateLessonSession(
   for (let i = 0; i < typeCount; i += 1) {
     // Prefer introduced or target lexemes for typing
     const lex = phaseDPool[i % phaseDPool.length]
-    phaseD.push(buildTypeAnswerExercise(nextId('type'), lex, i % 2 === 1))
+    phaseD.push(buildTypeAnswerExercise(nextId('type'), lex, i % 2 === 1, language))
   }
 
   // Build Phase B (recognition & listening) + Phase C (tile_assembly)
@@ -1108,7 +1149,7 @@ export function generateLessonSession(
     for (let i = 0; i < nonTypeSlots; i += 1) {
       if (hasMatchPairs && !matchPlaced && i === 2) {
         const pairCandidates = shuffleWithPrng(activePool, rng)
-        phaseBAndC.push(buildMatchPairsExercise(nextId('match'), pairCandidates, rng))
+        phaseBAndC.push(buildMatchPairsExercise(nextId('match'), pairCandidates, rng, language))
         matchPlaced = true
         continue
       }
@@ -1122,6 +1163,7 @@ export function generateLessonSession(
             i % 2 === 0 ? 'sv_to_en' : 'en_to_sv',
             allLexemes,
             rng,
+            language,
           ),
         )
       } else if (kind === 'listening') {
@@ -1136,7 +1178,7 @@ export function generateLessonSession(
           ),
         )
       } else if (kind === 'type_answer') {
-        phaseBAndC.push(buildTypeAnswerExercise(nextId('type'), lex, true))
+        phaseBAndC.push(buildTypeAnswerExercise(nextId('type'), lex, true, language))
       } else {
         phaseBAndC.push(
           buildMultipleChoiceExercise(
@@ -1146,6 +1188,7 @@ export function generateLessonSession(
             allLexemes,
             svLookup,
             rng,
+            language,
           ),
         )
       }
@@ -1191,7 +1234,7 @@ export function generateLessonSession(
       const kind = orderedKinds[i]
       if (kind === 'match_pairs') {
         const pairPool = shuffleWithPrng(activePool, rng)
-        phaseBAndC.push(buildMatchPairsExercise(nextId('match'), pairPool, rng))
+        phaseBAndC.push(buildMatchPairsExercise(nextId('match'), pairPool, rng, language))
         continue
       }
 
@@ -1216,6 +1259,7 @@ export function generateLessonSession(
             allLexemes,
             svLookup,
             rng,
+            language,
           ),
         )
       } else if (kind === 'listening') {
@@ -1246,7 +1290,14 @@ export function generateLessonSession(
               : 'sv_to_en'
         tileCount += 1
         phaseBAndC.push(
-          buildTileAssemblyExercise(nextId('tile'), lex, dir, allLexemes, rng),
+          buildTileAssemblyExercise(
+            nextId('tile'),
+            lex,
+            dir,
+            allLexemes,
+            rng,
+            language,
+          ),
         )
       }
     }

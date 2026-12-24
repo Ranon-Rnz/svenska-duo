@@ -162,6 +162,7 @@ function normalizeImportedLexeme(raw: Record<string, unknown>): Lexeme | null {
     id: raw.id,
     sv,
     en,
+    ...(typeof raw.ru === 'string' && raw.ru.trim() ? { ru: raw.ru } : {}),
     partOfSpeech: pos,
     gender,
     cefr,

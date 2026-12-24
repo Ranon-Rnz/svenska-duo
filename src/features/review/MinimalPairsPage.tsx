@@ -36,6 +36,7 @@ import { DuoButton } from '../../ui/components/DuoButton'
 import { DuoCard } from '../../ui/components/DuoCard'
 import { ProgressBar } from '../../ui/components/ProgressBar'
 import { useBackButtonHandler } from '../../ui/hooks/useAndroidBackButton'
+import { useContentTranslation } from '../../ui/hooks/useContentTranslation'
 import { cn } from '../../ui/utils/cn'
 
 interface RoundFeedback {
@@ -45,6 +46,7 @@ interface RoundFeedback {
 
 export function MinimalPairsPage() {
   const { t } = useTranslation()
+  const translate = useContentTranslation()
   const navigate = useNavigate()
   const hapticsEnabled = useAppStore((s) => s.hapticsEnabled)
 
@@ -376,10 +378,17 @@ export function MinimalPairsPage() {
                         side === 'A'
                           ? currentQuestion.pair.ipaA
                           : currentQuestion.pair.ipaB
-                      const en =
+                      const meaning = translate(
                         side === 'A'
-                          ? currentQuestion.pair.enA
-                          : currentQuestion.pair.enB
+                          ? {
+                              en: currentQuestion.pair.enA,
+                              ru: currentQuestion.pair.ruA,
+                            }
+                          : {
+                              en: currentQuestion.pair.enB,
+                              ru: currentQuestion.pair.ruB,
+                            },
+                      ).text
 
                       const isTarget = currentQuestion.targetSide === side
                       const isChosen = feedback?.chosenSide === side
@@ -428,7 +437,7 @@ export function MinimalPairsPage() {
                                 {ipa}
                               </span>
                               <span className="text-xs font-extrabold">
-                                {en}
+                                {meaning}
                               </span>
                             </>
                           )}
@@ -489,7 +498,12 @@ export function MinimalPairsPage() {
                             )}
                           </p>
                           <p className="text-xs font-semibold leading-relaxed opacity-90">
-                            {currentQuestion.pair.tip}
+                            {
+                              translate({
+                                en: currentQuestion.pair.tip,
+                                ru: currentQuestion.pair.tipRu,
+                              }).text
+                            }
                           </p>
                         </div>
                       </div>
