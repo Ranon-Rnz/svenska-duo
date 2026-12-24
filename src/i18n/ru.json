@@ -31,10 +31,16 @@
       "sec0Subtitle": "Å, Ä, Ö, долгота гласных и сложные сочетания",
       "sec1Badge": "A1",
       "sec1Title": "Раздел 1: A1 Базовый уровень",
-      "sec1Subtitle": "436 слов A1, порядок V2, времена и живой шведский",
+      "sec1Subtitle_one": "{{count}} слово A1, порядок V2, времена и живой шведский",
+      "sec1Subtitle_few": "{{count}} слова A1, порядок V2, времена и живой шведский",
+      "sec1Subtitle_many": "{{count}} слов A1, порядок V2, времена и живой шведский",
+      "sec1Subtitle_other": "{{count}} слова A1, порядок V2, времена и живой шведский",
       "sec2Badge": "A2",
       "sec2Title": "Раздел 2: A2 Элементарный",
-      "sec2Subtitle": "360 слов A2, правило BIFF, косвенная речь и живой шведский",
+      "sec2Subtitle_one": "{{count}} слово A2, правило BIFF, косвенная речь и живой шведский",
+      "sec2Subtitle_few": "{{count}} слова A2, правило BIFF, косвенная речь и живой шведский",
+      "sec2Subtitle_many": "{{count}} слов A2, правило BIFF, косвенная речь и живой шведский",
+      "sec2Subtitle_other": "{{count}} слова A2, правило BIFF, косвенная речь и живой шведский",
       "sec3Title": "Раздел 3: B1 Средний",
       "sec3Subtitle": "Свободные истории, идиомы и нюансы"
     },
@@ -463,7 +469,10 @@
     "enEttCard": {
       "title": "Спринт En / Ett",
       "cta": "Блиц 60 сек",
-      "statsNew": "369 существительных",
+      "statsNew_one": "{{count}} существительное",
+      "statsNew_few": "{{count}} существительных",
+      "statsNew_many": "{{count}} существительных",
+      "statsNew_other": "{{count}} существительных",
       "statsTrained": "Рекорд {{best}} · {{accuracy}}%"
     },
     "enEttSprint": {
@@ -511,7 +520,10 @@
     "v2Card": {
       "title": "Порядок слов V2",
       "cta": "Старт V2",
-      "statsNew": "76 заданий V2/BIFF",
+      "statsNew_one": "{{count}} задание V2/BIFF",
+      "statsNew_few": "{{count}} задания V2/BIFF",
+      "statsNew_many": "{{count}} заданий V2/BIFF",
+      "statsNew_other": "{{count}} задания V2/BIFF",
       "statsTrained": "Рекорд {{accuracy}}%"
     },
     "v2Trainer": {

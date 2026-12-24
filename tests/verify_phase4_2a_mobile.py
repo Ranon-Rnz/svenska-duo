@@ -14,27 +14,19 @@ from urllib.request import urlopen
 
 from playwright.sync_api import Page, sync_playwright
 
+from helpers.course_counts import A1_WORDS, LEXEMES, NOUNS, PAIRS, TOTAL_WORDS, V2_DRILL_COUNT
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PORT = 4188
 BASE_URL = f"http://127.0.0.1:{PORT}"
 SHOT_DIR = Path(tempfile.gettempdir()) / "svenskaduo-phase4-2a-verify"
 
-A0_BUNDLE = json.loads(
-    (REPO_ROOT / "src/data/curriculum/section-a0-alphabet.json").read_text(encoding="utf-8")
-)
-A1_STARTER = json.loads(
-    (REPO_ROOT / "src/data/curriculum/section-a1-starter.json").read_text(encoding="utf-8")
-)
-A1_EXPANSION = json.loads(
-    (REPO_ROOT / "src/data/curriculum/section-a1-expansion.json").read_text(encoding="utf-8")
-)
 V2_DRILLS = json.loads(
     (REPO_ROOT / "src/data/curriculum/v2-drills.json").read_text(encoding="utf-8")
 )
 
-ALL_LEXEMES = A1_STARTER["lexemes"] + A1_EXPANSION["lexemes"] + A0_BUNDLE["lexemes"]
 BARE_TO_NOUN: dict[str, dict] = {}
-for lex in ALL_LEXEMES:
+for lex in LEXEMES:
     if lex.get("gender") in ("en", "ett"):
         bare = re.sub(r"^(en|ett)\s+", "", lex["sv"], flags=re.IGNORECASE).strip()
         BARE_TO_NOUN[bare] = lex
@@ -45,7 +37,7 @@ RAW_I18N_KEY_RE = re.compile(
 )
 
 
-def wait_for_server(url: str, timeout_s: float = 25.0) -> None:
+def wait_for_server(url: str, timeout_s: float = 60.0) -> None:
     deadline = time.time() + timeout_s
     while time.time() < deadline:
         try:
@@ -150,9 +142,9 @@ def run_phase4_2a_verification() -> None:
                 ),
             )
 
-            # 1. LearnPage (Dark EN): Verify all 13 A1 units & 436 words
+            # 1. LearnPage (Dark EN): Verify all 13 A1 units and the word total
             page.goto(f"{BASE_URL}/#/learn", wait_until="networkidle")
-            page.get_by_text("436 A1 words", exact=False).first.wait_for(timeout=10000)
+            page.get_by_text(f"{A1_WORDS} A1 words", exact=False).first.wait_for(timeout=10000)
             unit_sections = page.locator("main section")
             assert unit_sections.count() == 13, (
                 f"Expected 13 A1 unit sections, got {unit_sections.count()}"
@@ -169,7 +161,7 @@ def run_phase4_2a_verification() -> None:
             page.get_by_role("button", name="Light Mode").click()
             page.get_by_role("button", name="Русский").click()
             page.get_by_role("link", name="Учить").click()
-            page.get_by_text("436 слов A1", exact=False).first.wait_for(timeout=5000)
+            page.get_by_text(f"{A1_WORDS} слов A1", exact=False).first.wait_for(timeout=5000)
 
             gb_btn = page.get_by_role(
                 "button", name="Справочник — Numbers, Time & Daily Routine"
@@ -201,7 +193,7 @@ def run_phase4_2a_verification() -> None:
             preview_dlg = page.locator("dialog[open]")
             preview_dlg.wait_for(timeout=5000)
             preview_dlg.get_by_role("button", name="Начать обзор").click()
-            page.get_by_text("Режим обзора", exact=False).wait_for(timeout=8000)
+            page.locator("header").get_by_text("Режим обзора", exact=False).first.wait_for(timeout=8000)
             assert_no_horizontal_overflow(page, "Lesson Preview Unit 5 RU Light")
             page.screenshot(path=str(SHOT_DIR / "03-lesson-u5-preview-ru.png"))
             page.get_by_role("button", name="Выйти из урока").click()
@@ -209,17 +201,17 @@ def run_phase4_2a_verification() -> None:
                 page.locator("dialog[open]").get_by_role("button", name="Выйти").click()
             page.wait_for_timeout(200)
 
-            # 4. Words Bank shows all 457 lexemes (A0+A1)
+            # 4. Words Bank shows every lexeme
             page.get_by_role("link", name="Слова").click()
-            page.get_by_text("457 базовых шведских слов", exact=False).wait_for(timeout=6000)
-            assert_no_horizontal_overflow(page, "Words 457 RU Light")
-            assert_no_raw_i18n_keys(page, "Words 457 RU Light")
+            page.get_by_text(f"{TOTAL_WORDS} шведских слов A0–A2", exact=False).wait_for(timeout=6000)
+            assert_no_horizontal_overflow(page, "Words RU Light")
+            assert_no_raw_i18n_keys(page, "Words RU Light")
 
-            # 5. Review trainers: En/Ett (218 nouns), V2 (40 drills), Minimal Pairs (28 pairs)
+            # 5. Review trainers
             page.get_by_role("link", name="Повтор").click()
-            page.get_by_text("28 пар готово", exact=False).wait_for(timeout=5000)
-            page.get_by_text("218 существительных", exact=False).wait_for(timeout=5000)
-            page.get_by_text("40 заданий V2", exact=False).wait_for(timeout=5000)
+            page.get_by_text(f"{PAIRS} пар готово", exact=False).wait_for(timeout=5000)
+            page.get_by_text(f"{NOUNS} существительных", exact=False).wait_for(timeout=5000)
+            page.get_by_text(f"{V2_DRILL_COUNT} заданий V2", exact=False).wait_for(timeout=5000)
 
             # Launch Minimal Pairs round
             page.get_by_role("button", name="Тренировать слух").click()
@@ -227,7 +219,7 @@ def run_phase4_2a_verification() -> None:
             assert_no_horizontal_overflow(page, "Minimal Pairs RU Light")
             page.get_by_role("button", name="Выйти из тренажёра", exact=True).click()
 
-            # Launch En / Ett Sprint (with Explore Mode active -> full 218 noun pool)
+            # Launch En / Ett Sprint (with Explore Mode active)
             page.get_by_role("button", name="Блиц 60 сек").click()
             prompt_word = page.get_by_test_id("en-ett-prompt-word").inner_text().strip()
             assert prompt_word in BARE_TO_NOUN, f"Unknown noun in En/Ett: {prompt_word}"
@@ -271,7 +263,7 @@ def run_phase4_2a_verification() -> None:
 
         print(
             f"PHASE 4.2A MOBILE VERIFICATION PASSED! "
-            f"units=13, lexemes=457, mp3_requests={len(mp3_requests)}, "
+            f"units=13, lexemes={TOTAL_WORDS}, mp3_requests={len(mp3_requests)}, "
             f"console_errors=0, page_errors=0, overflow=0, screenshots={SHOT_DIR}"
         )
     finally:

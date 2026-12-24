@@ -14,33 +14,19 @@ from urllib.request import urlopen
 
 from playwright.sync_api import Page, sync_playwright
 
+from helpers.course_counts import LEXEMES
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PORT = 4186
 BASE_URL = f"http://127.0.0.1:{PORT}"
 SHOT_DIR = Path(tempfile.gettempdir()) / "svenskaduo-phase4-1-verify"
 
-A0_BUNDLE = json.loads(
-    (REPO_ROOT / "src/data/curriculum/section-a0-alphabet.json").read_text(
-        encoding="utf-8"
-    )
-)
-A1_BUNDLE = json.loads(
-    (REPO_ROOT / "src/data/curriculum/section-a1-starter.json").read_text(
-        encoding="utf-8"
-    )
-)
-A1_EXPANSION = json.loads(
-    (REPO_ROOT / "src/data/curriculum/section-a1-expansion.json").read_text(
-        encoding="utf-8"
-    )
-)
 V2_DRILLS = json.loads(
     (REPO_ROOT / "src/data/curriculum/v2-drills.json").read_text(encoding="utf-8")
 )
 
-ALL_LEXEMES = A1_BUNDLE["lexemes"] + A1_EXPANSION["lexemes"] + A0_BUNDLE["lexemes"]
 BARE_TO_NOUN: dict[str, dict] = {}
-for lex in ALL_LEXEMES:
+for lex in LEXEMES:
     if lex.get("gender") in ("en", "ett"):
         bare = re.sub(r"^(en|ett)\s+", "", lex["sv"], flags=re.IGNORECASE).strip()
         BARE_TO_NOUN[bare] = lex
@@ -51,7 +37,7 @@ RAW_I18N_KEY_RE = re.compile(
 )
 
 
-def wait_for_server(url: str, timeout_s: float = 25.0) -> None:
+def wait_for_server(url: str, timeout_s: float = 60.0) -> None:
     deadline = time.time() + timeout_s
     while time.time() < deadline:
         try:
@@ -206,7 +192,7 @@ def run_phase4_1_verification() -> None:
             # 2. ReviewPage compact drill grid
             page.get_by_role("link", name="Review").click()
             page.get_by_text("En / Ett Sprint").wait_for(timeout=5000)
-            page.get_by_text("V2 Word Order").wait_for(timeout=5000)
+            page.locator('[data-tab-panel="/review"]').get_by_text("V2 Word Order", exact=True).wait_for(timeout=5000)
             assert_no_horizontal_overflow(page, "Review Grid Dark")
             assert_tap_targets(page, "Review Grid Dark")
             assert_no_raw_i18n_keys(page, "Review Grid Dark")
@@ -303,7 +289,7 @@ def run_phase4_1_verification() -> None:
                     wrong_seq = slot1_tokens + [drill["slots"]["slot3Subject"], drill["slots"]["slot2Verb"]]
                     for tok in wrong_seq:
                         page.locator(f'button[aria-label="Add {tok}"]').first.click()
-                    page.get_by_role("button", name="Check").click()
+                    page.get_by_role("button", name="Check", exact=True).click()
                     banner = page.get_by_test_id("v2-feedback-banner")
                     banner.wait_for(timeout=5000)
                     banner.get_by_text("Remember V2:", exact=False).wait_for(timeout=3000)
@@ -322,7 +308,7 @@ def run_phase4_1_verification() -> None:
                         if q_idx == 1 and idx == 0:
                             page.wait_for_timeout(100)
                             assert page.locator(f'button[aria-label="Remove {tok}"]').count() >= 1
-                    page.get_by_role("button", name="Check").click()
+                    page.get_by_role("button", name="Check", exact=True).click()
                     page.get_by_test_id("v2-feedback-banner").wait_for(timeout=5000)
                     page.get_by_role("button", name="Replay", exact=False)
                     page.get_by_role("button", name="Play inverted sentence").click()

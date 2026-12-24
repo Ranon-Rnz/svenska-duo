@@ -11,12 +11,14 @@ from urllib.request import urlopen
 
 from playwright.sync_api import sync_playwright
 
+from helpers.course_counts import TOTAL_WORDS
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PORT = 4180
 DEV_URL = f"http://127.0.0.1:{PORT}"
 
 
-def wait_for_server(url: str, timeout_s: float = 25.0) -> None:
+def wait_for_server(url: str, timeout_s: float = 60.0) -> None:
     deadline = time.time() + timeout_s
     while time.time() < deadline:
         try:
@@ -31,7 +33,7 @@ def wait_for_server(url: str, timeout_s: float = 25.0) -> None:
 def run_tests() -> None:
     npx_cmd = "npx.cmd" if os.name == "nt" else "npx"
     server = subprocess.Popen(
-        [npx_cmd, "vite", "--host", "127.0.0.1", "--port", str(PORT), "--strictPort", "--bypass-lock"],
+        [npx_cmd, "vite", "--host", "127.0.0.1", "--port", str(PORT), "--strictPort"],
         cwd=str(REPO_ROOT),
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
@@ -54,8 +56,9 @@ def run_tests() -> None:
             )
             page.on("pageerror", lambda err: page_errors.append(str(err)))
 
-            page.goto(f"{DEV_URL}/#/", wait_until="domcontentloaded")
-            page.get_by_text("Basics, Greetings & Pronouns").wait_for(timeout=15000)
+            # The first start bundles dependencies and can be slow.
+            page.goto(f"{DEV_URL}/#/", wait_until="domcontentloaded", timeout=120000)
+            page.get_by_text("Basics, Greetings & Pronouns").wait_for(timeout=60000)
 
             # 1. Test recordExerciseResult lifecycle against real IndexedDB + FSRS-7
             fsrs_report = page.evaluate(
@@ -137,7 +140,7 @@ def run_tests() -> None:
             # 2. Test rapid consecutive audioService.playWord calls do not abort the newer playback
             # Simulate user gesture first so autoplay policy permits audio.play()
             page.get_by_role("link", name="Words").click()
-            page.get_by_text("133 Swedish A0–A1 core words").wait_for(timeout=5000)
+            page.get_by_text(f"{TOTAL_WORDS} Swedish A0–A2 core words").wait_for(timeout=5000)
 
             audio_report = page.evaluate(
                 """async () => {
@@ -186,7 +189,7 @@ def run_tests() -> None:
                   });
                 }"""
             )
-            search_box = page.get_by_placeholder("Search Swedish, English, or phrases...")
+            search_box = page.get_by_placeholder("Search words, translations, or phrases...")
             search_box.fill("äpple")
             page.get_by_role("button", name="Show details for ett äpple").click()
             page.get_by_text("Next: 12h").wait_for(timeout=5000)

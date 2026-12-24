@@ -113,6 +113,12 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
     [lexemes],
   )
 
+  const wordCountByLevel = useMemo(() => {
+    const counts = new Map<string, number>()
+    for (const lex of lexemes) counts.set(lex.cefr, (counts.get(lex.cefr) ?? 0) + 1)
+    return counts
+  }, [lexemes])
+
   const activeSlot = useMemo(
     () =>
       CURRICULUM_SECTION_SLOTS.find((s) => s.id === activeSectionId) ??
@@ -217,7 +223,7 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
               {t(activeSlot.titleKey)}
             </p>
             <p className="truncate text-[11px] font-semibold text-[#777777] dark:text-[#AFAFAF]">
-              {t(activeSlot.subtitleKey)}
+              {t(activeSlot.subtitleKey, { count: wordCountByLevel.get(activeSlot.cefr) ?? 0 })}
             </p>
           </div>
           <ChevronDown
@@ -605,7 +611,7 @@ export function LearnPage({ units, nodes, progress, lexemes }: LearnPageProps) {
                       {t(slot.titleKey)}
                     </p>
                     <p className="truncate text-xs font-semibold text-[#777777] dark:text-[#AFAFAF]">
-                      {t(slot.subtitleKey)}
+                      {t(slot.subtitleKey, { count: wordCountByLevel.get(slot.cefr) ?? 0 })}
                     </p>
                   </div>
                 </div>

@@ -14,6 +14,9 @@ from urllib.request import urlopen
 
 from playwright.sync_api import Page, sync_playwright
 
+from helpers.course_counts import BUNDLES, PAIRS
+from helpers.lesson_steps import solve_sound_choice
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PORT = 4183
 BASE_URL = f"http://127.0.0.1:{PORT}"
@@ -35,7 +38,7 @@ A1_EXPANSION = json.loads(
     )
 )
 ALL_LEXEMES = A1_BUNDLE["lexemes"] + A1_EXPANSION["lexemes"] + A0_BUNDLE["lexemes"]
-ALL_PAIRS = A1_BUNDLE["minimalPairs"] + A1_EXPANSION["minimalPairs"] + A0_BUNDLE["minimalPairs"]
+ALL_PAIRS = [pair for bundle in BUNDLES for pair in bundle["minimalPairs"]]
 
 SV_TO_EN = {l["sv"]: l["en"] for l in ALL_LEXEMES}
 EN_TO_SV = {l["en"]: l["sv"] for l in ALL_LEXEMES}
@@ -66,7 +69,7 @@ def tokenize(sentence: str) -> list[str]:
     return out
 
 
-def wait_for_server(url: str, timeout_s: float = 25.0) -> None:
+def wait_for_server(url: str, timeout_s: float = 60.0) -> None:
     deadline = time.time() + timeout_s
     while time.time() < deadline:
         try:
@@ -192,7 +195,7 @@ def solve_exercise_with_phase3a_checks(
             if radios.nth(i).locator("span").nth(1).inner_text().strip() == expected
         )
         radios.nth(correct_idx).click()
-        page.get_by_role("button", name="Check").click()
+        page.get_by_role("button", name="Check", exact=True).click()
         page.locator('[role="status"]').wait_for(timeout=5000)
         page.get_by_role("button", name="Continue").click()
         return
@@ -225,7 +228,7 @@ def solve_exercise_with_phase3a_checks(
                 flags["tile_tap_audio"] = True
             else:
                 btn.click()
-        page.get_by_role("button", name="Check").click()
+        page.get_by_role("button", name="Check", exact=True).click()
         page.locator('[role="status"]').wait_for(timeout=5000)
         page.get_by_role("button", name="Continue").click()
         return
@@ -246,7 +249,7 @@ def solve_exercise_with_phase3a_checks(
         else:
             for tok in tokenize(expected_sv):
                 page.locator(f'button[aria-label="Add {tok}"]').first.click()
-        page.get_by_role("button", name="Check").click()
+        page.get_by_role("button", name="Check", exact=True).click()
         page.locator('[role="status"]').wait_for(timeout=5000)
         page.get_by_role("button", name="Continue").click()
         return
@@ -337,6 +340,30 @@ def solve_exercise_with_phase3a_checks(
     raise AssertionError(f"Unrecognized exercise heading: {heading}")
 
 
+def complete_node(page: Page, title: str, flags: dict[str, bool]) -> None:
+    """Pass all three steps of a learning path node."""
+    sound_answers: dict[tuple, str] = {}
+    for step in (1, 2, 3):
+        page.get_by_role("button", name=f"{title} — START").click()
+        page.locator("dialog[open]").get_by_role(
+            "button", name="Start Lesson" if step == 1 else f"Continue Step {step}/3"
+        ).click()
+        page.get_by_role("button", name="Exit lesson").wait_for(timeout=10000)
+        for _ in range(45):
+            if page.get_by_text("Lesson Complete!").count() > 0:
+                break
+            review = page.get_by_role("button", name="Review Mistakes")
+            if review.count() > 0:
+                review.click()
+            page.locator("main h1").first.wait_for(timeout=5000)
+            if not solve_sound_choice(page, sound_answers):
+                solve_exercise_with_phase3a_checks(page, flags)
+            page.wait_for_timeout(220)
+        page.get_by_text("Lesson Complete!").wait_for(timeout=5000)
+        page.get_by_role("button", name="Continue").click()
+    page.get_by_role("button", name=f"{title} — Completed").wait_for(timeout=5000)
+
+
 def run_phase3a_verification() -> None:
     SHOT_DIR.mkdir(parents=True, exist_ok=True)
     npm_cmd = "npm.cmd" if os.name == "nt" else "npm"
@@ -402,15 +429,15 @@ def run_phase3a_verification() -> None:
 
             # Switch to Section 0 (A0 Alphabet & Sounds)
             page.get_by_role("button", name="A0", exact=True).click()
-            page.get_by_text("Special Vowels (Å, Ä, Ö) & Length").wait_for(timeout=5000)
-            page.get_by_text("Soft vs Hard Vowels & Clusters").wait_for(timeout=5000)
+            page.get_by_text("Alphabet, Å Ä Ö & Vowel Length").wait_for(timeout=5000)
+            page.get_by_text("Tricky Sounds & First Sentences").wait_for(timeout=5000)
             assert_no_horizontal_overflow(page, "Learn A0 Dark")
             assert_tap_targets(page, "Learn A0 Dark")
             page.screenshot(path=str(SHOT_DIR / "01-learn-a0-dark.png"))
 
             # Open A0 Unit 0.1 Guidebook + Visual Grammar + Audio
             page.get_by_role(
-                "button", name="Guidebook — Special Vowels (Å, Ä, Ö) & Length"
+                "button", name="Guidebook — Alphabet, Å Ä Ö & Vowel Length"
             ).click()
             guide_a0 = page.locator("dialog[open]")
             guide_a0.get_by_text("Å, Ä & Ö Are Unique Letters").wait_for(timeout=5000)
@@ -423,11 +450,7 @@ def run_phase3a_verification() -> None:
             guide_a0.get_by_role("button", name="Back to Path").last.click()
             page.wait_for_timeout(150)
 
-            # 2. Complete A0 Lesson 1 (testing Match Pairs alignment, tap-to-speak, typo tolerance)
-            page.get_by_role("button", name="Long vs Short Vowels — START").click()
-            page.locator("dialog[open]").get_by_role("button", name="Start Lesson").click()
-            page.get_by_role("button", name="Exit lesson").wait_for(timeout=10000)
-
+            # 2. A0 node: sounds, never typed
             flags = {
                 "mc_tap_audio": False,
                 "tile_tap_audio": False,
@@ -435,48 +458,14 @@ def run_phase3a_verification() -> None:
                 "match_tap_audio": False,
                 "typo_tip": False,
             }
-            steps = 0
-            while steps < 20:
-                if page.get_by_text("Lesson Complete!").count() > 0:
-                    break
-                solve_exercise_with_phase3a_checks(page, flags)
-                steps += 1
-                page.wait_for_timeout(220)
-
-            page.get_by_text("Lesson Complete!").wait_for(timeout=5000)
-            assert flags["match_aligned"], "Did not verify Match Pairs alignment"
-            assert flags["match_tap_audio"], "Did not verify Match Pairs tap-to-speak"
-            assert flags["mc_tap_audio"], "Did not verify MC EN->SV tap-to-speak"
-            assert flags["tile_tap_audio"], "Did not verify Tile Assembly tap-to-speak"
-            assert flags["typo_tip"], "Did not verify typo tolerance tip"
-            page.get_by_role("button", name="Continue").click()
-            page.get_by_text("Step 1/3").wait_for(timeout=5000)
-            for extra_step in (2, 3):
-                page.get_by_role("button", name="Long vs Short Vowels — START").click()
-                p_dlg = page.locator("dialog[open]")
-                p_dlg.get_by_role("button", name=f"Continue Step {extra_step}/3").click()
-                page.get_by_role("button", name="Exit lesson").wait_for(timeout=10000)
-                guard = 0
-                while guard < 20:
-                    if page.get_by_text("Lesson Complete!").count() > 0:
-                        break
-                    solve_exercise_with_phase3a_checks(page, flags)
-                    guard += 1
-                    page.wait_for_timeout(180)
-                page.get_by_text("Lesson Complete!").wait_for(timeout=5000)
-                page.get_by_role("button", name="Continue").click()
-
-            page.get_by_role("button", name="Long vs Short Vowels — Completed").wait_for(
-                timeout=5000
-            )
-            page.get_by_role("button", name="Å, Ä & Ö Vowels — START").wait_for(
-                timeout=5000
-            )
+            complete_node(page, "The Swedish Alphabet", flags)
+            assert not flags["typo_tip"], "A0 lessons must not ask to type"
+            page.get_by_role("button", name="Å, Ä & Ö — START").wait_for(timeout=5000)
 
             # 3. Instant-Rate Anki Flashcards (1-tap rating before Show Answer + tap-to-flip)
             page.get_by_role("link", name="Review").click()
             page.get_by_text("Minimal Pairs Ear Trainer").wait_for(timeout=5000)
-            page.get_by_text("28 pairs ready").wait_for(timeout=5000)
+            page.get_by_text(f"{PAIRS} pairs ready").wait_for(timeout=5000)
             assert_no_horizontal_overflow(page, "Review Dark")
             assert_tap_targets(page, "Review Dark")
             page.screenshot(path=str(SHOT_DIR / "03-review-hub-dark.png"))
@@ -491,17 +480,24 @@ def run_phase3a_verification() -> None:
 
             # Card 1: Instant 1-tap grade WITHOUT clicking Show Answer
             page.get_by_role("button", name="Good").click()
-            page.get_by_text("2 / 10").wait_for(timeout=5000)
+            page.get_by_text(re.compile(r"^2 / \d+$")).first.wait_for(timeout=5000)
 
             # Card 2: Tap card surface / Show Answer -> reveals back -> rate Easy
             page.get_by_role("button", name="Show Answer").click()
             page.get_by_text("Natural Phrase Chunks").wait_for(timeout=5000)
             page.get_by_role("button", name="Easy").click()
-            page.get_by_text("3 / 10").wait_for(timeout=5000)
+            page.get_by_text(re.compile(r"^3 / \d+$")).first.wait_for(timeout=5000)
 
             page.get_by_role("button", name="Finish").click()
             page.get_by_text("Session Complete!").wait_for(timeout=5000)
             page.get_by_role("button", name="Done").click()
+
+            # A1 node: Match Pairs alignment, tap-to-speak, typo tolerance
+            page.get_by_role("link", name="Learn").click()
+            page.get_by_role("button", name="A1", exact=True).click()
+            complete_node(page, "First Greetings", flags)
+            missing = [name for name, checked in flags.items() if not checked]
+            assert not missing, f"Checks that never ran in the A1 lesson: {missing}"
 
             # 4. Minimal Pairs Ear Trainer (/review/minimal-pairs) in Light Mode
             page.get_by_role("link", name="Profile").click()
@@ -555,7 +551,7 @@ def run_phase3a_verification() -> None:
             page.get_by_role("button", name="Back to Review").click()
 
             # Verify persisted accuracy appears on ReviewPage card
-            page.get_by_text("28 pairs · 90% accuracy").wait_for(timeout=5000)
+            page.get_by_text(f"{PAIRS} pairs · 90% accuracy").wait_for(timeout=5000)
 
             browser.close()
 

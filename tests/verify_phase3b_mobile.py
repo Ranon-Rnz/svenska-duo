@@ -60,7 +60,7 @@ def tokenize(sentence: str) -> list[str]:
     return out
 
 
-def wait_for_server(url: str, timeout_s: float = 25.0) -> None:
+def wait_for_server(url: str, timeout_s: float = 60.0) -> None:
     deadline = time.time() + timeout_s
     while time.time() < deadline:
         try:
@@ -173,7 +173,7 @@ def solve_current_exercise(
                 if radios.nth(i).locator("span").nth(1).inner_text().strip() != expected
             )
             radios.nth(wrong_idx).click()
-            page.get_by_role("button", name="Check").click()
+            page.get_by_role("button", name="Check", exact=True).click()
             page.get_by_text("Correct solution:").wait_for(timeout=5000)
             page.get_by_role("button", name="Got it").click()
             return True
@@ -183,7 +183,7 @@ def solve_current_exercise(
             if radios.nth(i).locator("span").nth(1).inner_text().strip() == expected
         )
         radios.nth(correct_idx).click()
-        page.get_by_role("button", name="Check").click()
+        page.get_by_role("button", name="Check", exact=True).click()
         page.locator('[role="status"]').wait_for(timeout=5000)
         page.get_by_role("button", name="Continue").click()
         return False
@@ -207,7 +207,7 @@ def solve_current_exercise(
             # Submit reverse/wrong token
             first_btn = page.locator('button[aria-label^="Add "]').last
             first_btn.click()
-            page.get_by_role("button", name="Check").click()
+            page.get_by_role("button", name="Check", exact=True).click()
             page.get_by_text("Correct solution:").wait_for(timeout=5000)
             page.get_by_role("button", name="Got it").click()
             return True
@@ -219,7 +219,7 @@ def solve_current_exercise(
                 page.wait_for_timeout(120)
                 assert page.locator(f'button[aria-label="Remove {tok}"]').count() >= 1
                 assert page.locator(f'button[aria-label="Add {tok}"]').count() == before_add_cnt - 1
-        page.get_by_role("button", name="Check").click()
+        page.get_by_role("button", name="Check", exact=True).click()
         page.locator('[role="status"]').wait_for(timeout=5000)
         page.get_by_role("button", name="Continue").click()
         return False
@@ -242,7 +242,7 @@ def solve_current_exercise(
                 radios.nth(wrong_idx).click()
             else:
                 page.locator('button[aria-label^="Add "]').last.click()
-            page.get_by_role("button", name="Check").click()
+            page.get_by_role("button", name="Check", exact=True).click()
             page.get_by_text("Correct solution:").wait_for(timeout=5000)
             page.get_by_role("button", name="Got it").click()
             return True
@@ -255,7 +255,7 @@ def solve_current_exercise(
         else:
             for tok in tokenize(expected_sv):
                 page.locator(f'button[aria-label="Add {tok}"]').first.click()
-        page.get_by_role("button", name="Check").click()
+        page.get_by_role("button", name="Check", exact=True).click()
         page.locator('[role="status"]').wait_for(timeout=5000)
         page.get_by_role("button", name="Continue").click()
         return False
@@ -544,6 +544,7 @@ def run_phase3b_verification() -> None:
             page.get_by_role("link", name="Review").click()
             page.get_by_text("Daily Solo Quests").wait_for(timeout=4000)
             page.get_by_text("2/3 complete").wait_for(timeout=4000)
+            page.get_by_role("button", name="Memory Statistics", exact=False).click()
             page.get_by_text("7-Day FSRS Forecast").wait_for(timeout=4000)
             assert_no_horizontal_overflow(page, "Review Light Quests Forecast")
             assert_tap_targets(page, "Review Light Quests Forecast")

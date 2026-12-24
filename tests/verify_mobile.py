@@ -13,13 +13,15 @@ from urllib.request import urlopen
 
 from playwright.sync_api import Page, sync_playwright
 
+from helpers.course_counts import TOTAL_WORDS
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PORT = 4179
 BASE_URL = f"http://127.0.0.1:{PORT}"
 SHOT_DIR = Path(tempfile.gettempdir()) / "svenskaduo-verify"
 
 
-def wait_for_server(url: str, timeout_s: float = 25.0) -> None:
+def wait_for_server(url: str, timeout_s: float = 60.0) -> None:
     deadline = time.time() + timeout_s
     while time.time() < deadline:
         try:
@@ -253,7 +255,7 @@ def run_verification() -> None:
                   });
                 }"""
             )
-            assert idb_state["lexemeCount"] == 457, f"Expected 457 lexemes, got {idb_state['lexemeCount']}"
+            assert idb_state["lexemeCount"] == TOTAL_WORDS, f"Expected {TOTAL_WORDS} lexemes, got {idb_state['lexemeCount']}"
             assert len(idb_state["logs"]) == 4, f"Expected 4 reviewLogs, got {len(idb_state['logs'])}"
             assert len(idb_state["mistakes"]) == 1, f"Expected 1 mistakeLog, got {len(idb_state['mistakes'])}"
             assert idb_state["stats"]["totalXp"] == 35, f"Expected totalXp 35, got {idb_state['stats']}"
@@ -276,18 +278,18 @@ def run_verification() -> None:
 
             # 3. Words tab (/words): count, search, filter, audio, expand
             page.get_by_role("link", name="Words").click()
-            page.get_by_text("457 Swedish A0–A1 core words").wait_for(timeout=5000)
+            page.get_by_text(f"{TOTAL_WORDS} Swedish A0–A2 core words").wait_for(timeout=5000)
             assert_no_horizontal_overflow(page, "Words Dark")
             assert_shell_chrome(page, "Words Dark")
 
-            search_box = page.get_by_placeholder("Search Swedish, English, or phrases...")
+            search_box = page.get_by_placeholder("Search words, translations, or phrases...")
             search_box.fill("äpple")
             page.get_by_text("ett äpple").wait_for(timeout=5000)
             page.get_by_role("button", name="Play ett äpple").click()
             page.wait_for_timeout(300)
             page.get_by_role("button", name="Show details for ett äpple").click()
             page.get_by_text("äpplet", exact=True).wait_for(timeout=5000)
-            page.get_by_text("Kelly #290").wait_for(timeout=5000)
+            assert page.get_by_text("Kelly #").count() == 0, "Word rank must stay hidden"
             assert_no_horizontal_overflow(page, "Words Expanded")
             page.screenshot(path=str(SHOT_DIR / "04-words-expanded-dark.png"))
 
@@ -311,7 +313,7 @@ def run_verification() -> None:
                 download.save_as(str(export_path))
                 exported = json.loads(export_path.read_text(encoding="utf-8"))
                 assert exported["version"] == 2
-                assert len(exported["lexemes"]) == 457
+                assert len(exported["lexemes"]) == TOTAL_WORDS
                 assert len(exported["reviewLogs"]) == 4
                 assert exported["userStats"]["totalXp"] == 35
                 page.get_by_text(f"Exported {download.suggested_filename}").wait_for(

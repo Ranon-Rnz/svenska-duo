@@ -32,14 +32,17 @@ import {
   MINIMAL_PAIR_STATS_META_KEY,
   parseMinimalPairStats,
 } from '../../core/minimalPairs/minimalPairsService'
-import { parseV2Stats, V2_STATS_META_KEY } from '../../core/v2/v2Service'
+import { parseV2Stats, V2_DRILLS, V2_STATS_META_KEY } from '../../core/v2/v2Service'
 import type { FSRSCardRecord } from '../../core/types/domain'
+import { MERGED_LEXEMES } from '../../data/curriculum/curriculumRegistry'
 import { db } from '../../data/db'
 import { STARTER_MINIMAL_PAIRS } from '../../data/seed/seedData'
 import { DuoButton } from '../../ui/components/DuoButton'
 import { DuoCard } from '../../ui/components/DuoCard'
 import { ProgressBar } from '../../ui/components/ProgressBar'
 import { cn } from '../../ui/utils/cn'
+
+const NOUN_COUNT = MERGED_LEXEMES.filter((lex) => lex.gender).length
 
 export interface ReviewPageProps {
   cards: FSRSCardRecord[]
@@ -345,7 +348,7 @@ export function ReviewPage({
                     best: enEttStats.bestScore,
                     accuracy: enEttStats.bestAccuracy,
                   })
-                : t('review.enEttCard.statsNew')}
+                : t('review.enEttCard.statsNew', { count: NOUN_COUNT })}
             </p>
           </div>
           <DuoButton
@@ -383,7 +386,7 @@ export function ReviewPage({
                 ? t('review.v2Card.statsTrained', {
                     accuracy: v2Stats.bestAccuracy,
                   })
-                : t('review.v2Card.statsNew')}
+                : t('review.v2Card.statsNew', { count: V2_DRILLS.length })}
             </p>
           </div>
           <DuoButton

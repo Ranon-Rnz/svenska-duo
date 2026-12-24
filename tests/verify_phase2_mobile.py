@@ -59,7 +59,7 @@ def tokenize(sentence: str) -> list[str]:
     return out
 
 
-def wait_for_server(url: str, timeout_s: float = 25.0) -> None:
+def wait_for_server(url: str, timeout_s: float = 60.0) -> None:
     deadline = time.time() + timeout_s
     while time.time() < deadline:
         try:
@@ -158,7 +158,7 @@ def solve_current_exercise(
                     break
 
         radios.nth(chosen_idx).click()
-        page.get_by_role("button", name="Check").click()
+        page.get_by_role("button", name="Check", exact=True).click()
         if make_deliberate_mistake:
             page.get_by_text("Correct solution:").wait_for(timeout=5000)
             if screenshot_prefix:
@@ -196,7 +196,7 @@ def solve_current_exercise(
             btn.click()
         if screenshot_prefix:
             page.screenshot(path=str(SHOT_DIR / f"{screenshot_prefix}-tiles.png"))
-        page.get_by_role("button", name="Check").click()
+        page.get_by_role("button", name="Check", exact=True).click()
         page.locator('[role="status"]').wait_for(timeout=5000)
         page.get_by_role("button", name="Continue").click()
         return True, False
@@ -227,7 +227,7 @@ def solve_current_exercise(
 
         if screenshot_prefix:
             page.screenshot(path=str(SHOT_DIR / f"{screenshot_prefix}-listening.png"))
-        page.get_by_role("button", name="Check").click()
+        page.get_by_role("button", name="Check", exact=True).click()
         page.locator('[role="status"]').wait_for(timeout=5000)
         page.get_by_role("button", name="Continue").click()
         return True, False

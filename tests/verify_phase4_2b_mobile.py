@@ -15,6 +15,8 @@ from urllib.request import urlopen
 
 from playwright.sync_api import Page, sync_playwright
 
+from helpers.course_counts import A1_WORDS, A2_WORDS, NOUNS, PAIRS, TOTAL_WORDS
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PORT = 4190
 BASE_URL = f"http://127.0.0.1:{PORT}"
@@ -54,7 +56,7 @@ RAW_I18N_KEY_RE = re.compile(
 )
 
 
-def wait_for_server(url: str, timeout_s: float = 25.0) -> None:
+def wait_for_server(url: str, timeout_s: float = 60.0) -> None:
     deadline = time.time() + timeout_s
     while time.time() < deadline:
         try:
@@ -223,7 +225,7 @@ def run_phase4_2b_verification() -> None:
 
             # 1. LearnPage (Dark EN): Compact borderless header, A0|A1|A2 switcher, Dexie verno === 20
             page.goto(f"{BASE_URL}/#/", wait_until="networkidle")
-            page.get_by_text("436 A1 words", exact=False).first.wait_for(timeout=10000)
+            page.get_by_text(f"{A1_WORDS} A1 words", exact=False).first.wait_for(timeout=10000)
             assert page.locator("main section").count() == 13, "Expected 13 A1 units initially"
 
             # Verify Dexie native IndexedDB verno === 20
@@ -275,7 +277,7 @@ def run_phase4_2b_verification() -> None:
 
             # Switch A0 | A1 | A2 -> A2 (sec2: 10 units + A2 guidebook + visual grammar cards)
             page.get_by_role("button", name="A2", exact=True).click()
-            page.get_by_text("360 A2 words", exact=False).first.wait_for(timeout=5000)
+            page.get_by_text(f"{A2_WORDS} A2 words", exact=False).first.wait_for(timeout=5000)
             a2_unit_count = page.locator("main section").count()
             assert a2_unit_count == 10, f"Expected 10 A2 units in sec2, got {a2_unit_count}"
             assert_no_horizontal_overflow(page, "Learn A2 Dark EN")
@@ -298,7 +300,7 @@ def run_phase4_2b_verification() -> None:
 
             # Switch back to A1 before swipe test
             page.get_by_role("button", name="A1", exact=True).click()
-            page.get_by_text("436 A1 words", exact=False).first.wait_for(timeout=5000)
+            page.get_by_text(f"{A1_WORDS} A1 words", exact=False).first.wait_for(timeout=5000)
 
             # 2. Live 1:1 Swipe Pager: touchstart -> touchmove (20, 60, 120px) BEFORE touchend
             x0 = get_track_translate_x(page)
@@ -356,7 +358,7 @@ def run_phase4_2b_verification() -> None:
 
             # BottomNav click switching across Words & Profile
             page.get_by_role("link", name="Words").click()
-            page.get_by_text("817 Swedish A0–A2 core words", exact=False).wait_for(timeout=5000)
+            page.get_by_text(f"{TOTAL_WORDS} Swedish A0–A2 core words", exact=False).wait_for(timeout=5000)
             assert_panel_isolation(page, "/words", "Words Dark EN")
             assert_no_horizontal_overflow(page, "Words Dark EN")
             assert_tap_targets(page, "Words Dark EN")
@@ -425,14 +427,14 @@ def run_phase4_2b_verification() -> None:
 
             # Check RU Light on Words, Review (accordion + 1-line hints), and Learn A2
             page.get_by_role("link", name="Слова").click()
-            page.get_by_text("817 шведских слов A0–A2", exact=False).wait_for(timeout=5000)
+            page.get_by_text(f"{TOTAL_WORDS} шведских слов A0–A2", exact=False).wait_for(timeout=5000)
             assert_no_horizontal_overflow(page, "Words Light RU")
             assert_tap_targets(page, "Words Light RU")
             assert_no_raw_i18n_keys(page, "Words Light RU")
 
             page.get_by_role("link", name="Повтор").click()
-            page.get_by_text("40 пар готово", exact=False).wait_for(timeout=5000)
-            page.get_by_text("369 существительных", exact=False).wait_for(timeout=5000)
+            page.get_by_text(f"{PAIRS} пар готово", exact=False).wait_for(timeout=5000)
+            page.get_by_text(f"{NOUNS} существительных", exact=False).wait_for(timeout=5000)
             page.get_by_text("76 заданий V2/BIFF", exact=False).wait_for(timeout=5000)
             ru_acc = page.get_by_role("button", name="Статистика памяти", exact=False)
             if ru_acc.get_attribute("aria-expanded") == "false":
@@ -447,7 +449,7 @@ def run_phase4_2b_verification() -> None:
 
             page.get_by_role("link", name="Учить").click()
             page.get_by_role("button", name="A2", exact=True).click()
-            page.get_by_text("360 слов A2", exact=False).first.wait_for(timeout=5000)
+            page.get_by_text(f"{A2_WORDS} слов", exact=False).first.wait_for(timeout=5000)
             sec2_u2_ru = page.locator("main section").nth(1)
             sec2_u2_ru.scroll_into_view_if_needed()
             sec2_u2_ru.get_by_role("button", name="Справочник", exact=False).click()
@@ -468,7 +470,7 @@ def run_phase4_2b_verification() -> None:
             page.get_by_role("button", name="Explore On").click()
             page.get_by_role("link", name="Learn").click()
             page.get_by_role("button", name="A1", exact=True).click()
-            page.get_by_text("436 A1 words", exact=False).first.wait_for(timeout=5000)
+            page.get_by_text(f"{A1_WORDS} A1 words", exact=False).first.wait_for(timeout=5000)
 
             sec1_u3 = page.locator("main section").nth(2)
             sec1_u3.scroll_into_view_if_needed()
@@ -484,14 +486,14 @@ def run_phase4_2b_verification() -> None:
                 drill = V2_BY_NEUTRAL[neutral_sv]
                 for tok in drill["targetTokens"]:
                     page.locator(f'button[aria-label="Add {tok}"]').first.click()
-                page.get_by_role("button", name="Check").click()
+                page.get_by_role("button", name="Check", exact=True).click()
                 page.get_by_test_id("v2-feedback-banner").wait_for(timeout=5000)
                 page.get_by_role("button", name="Continue").click()
 
             page.get_by_text("Preview Complete!").wait_for(timeout=5000)
             page.get_by_text("+0").wait_for(timeout=3000)
             page.get_by_role("button", name="Back to Path").click()
-            page.get_by_text("436 A1 words", exact=False).first.wait_for(timeout=8000)
+            page.get_by_text(f"{A1_WORDS} A1 words", exact=False).first.wait_for(timeout=8000)
 
             preview_idb = page.evaluate(
                 """async () => {
@@ -560,7 +562,7 @@ def run_phase4_2b_verification() -> None:
                 }"""
             )
             page.reload(wait_until="networkidle")
-            page.get_by_text("436 A1 words", exact=False).first.wait_for(timeout=10000)
+            page.get_by_text(f"{A1_WORDS} A1 words", exact=False).first.wait_for(timeout=10000)
 
             sec1_u1 = page.locator("main section").nth(0)
             en_ett_node_btn = sec1_u1.locator('button[data-practice-type="en_ett"]')
@@ -589,7 +591,7 @@ def run_phase4_2b_verification() -> None:
                 timeout=5000,
             )
             done_btn.click()
-            page.get_by_text("436 A1 words", exact=False).first.wait_for(timeout=8000)
+            page.get_by_text(f"{A1_WORDS} A1 words", exact=False).first.wait_for(timeout=8000)
 
             real_idb = page.evaluate(
                 """async () => {
@@ -645,7 +647,7 @@ def run_phase4_2b_verification() -> None:
 
         print(
             f"PHASE 4.2B MOBILE VERIFICATION PASSED! "
-            f"sec2_units=10, lexemes=817, verno=20, live_swipe=ok, "
+            f"sec2_units=10, lexemes={TOTAL_WORDS}, verno=20, live_swipe=ok, "
             f"practice_node_cycle=ok, stats_accordion=ok, ru_cloud_sync_btn=ok, "
             f"console_errors=0, page_errors=0, overflow=0, screenshots={SHOT_DIR}"
         )

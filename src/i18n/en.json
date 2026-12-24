@@ -31,10 +31,12 @@
       "sec0Subtitle": "Å, Ä, Ö, vowel length & tricky clusters",
       "sec1Badge": "A1",
       "sec1Title": "Section 1: A1 Foundation",
-      "sec1Subtitle": "436 A1 words, V2 order, tenses & everyday Swedish",
+      "sec1Subtitle_one": "{{count}} A1 word, V2 order, tenses & everyday Swedish",
+      "sec1Subtitle_other": "{{count}} A1 words, V2 order, tenses & everyday Swedish",
       "sec2Badge": "A2",
       "sec2Title": "Section 2: A2 Elementary",
-      "sec2Subtitle": "360 A2 words, BIFF, indirect speech & everyday fluency",
+      "sec2Subtitle_one": "{{count}} A2 word, BIFF, indirect speech & everyday fluency",
+      "sec2Subtitle_other": "{{count}} A2 words, BIFF, indirect speech & everyday fluency",
       "sec3Title": "Section 3: B1 Intermediate",
       "sec3Subtitle": "Fluent stories, idioms & nuance"
     },
@@ -459,7 +461,8 @@
     "enEttCard": {
       "title": "En / Ett Sprint",
       "cta": "60s Blitz",
-      "statsNew": "369 nouns ready",
+      "statsNew_one": "{{count}} noun ready",
+      "statsNew_other": "{{count}} nouns ready",
       "statsTrained": "Best {{best}} · {{accuracy}}%"
     },
     "enEttSprint": {
@@ -505,7 +508,8 @@
     "v2Card": {
       "title": "V2 Word Order",
       "cta": "Start V2",
-      "statsNew": "76 V2/BIFF drills ready",
+      "statsNew_one": "{{count}} V2/BIFF drills ready",
+      "statsNew_other": "{{count}} V2/BIFF drills ready",
       "statsTrained": "Best {{accuracy}}% acc."
     },
     "v2Trainer": {
