@@ -68,6 +68,9 @@ def collect_audio_jobs(bundle: CurriculumBundle) -> list[AudioJob]:
                 for ex in tip.examples:
                     add_item(ex.audioFile, ex.sv)
 
+    for sound in bundle.soundItems:
+        add_item(sound.audioFile, sound.text)
+
     for pair in bundle.minimalPairs:
         add_item(pair.audioA, pair.wordA)
         add_item(pair.audioB, pair.wordB)

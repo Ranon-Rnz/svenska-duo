@@ -124,7 +124,7 @@ test('Starter curriculum JSON matches Phase 1 counts and preserves Phase 0 lexem
 
   const units = raw.sections.flatMap((s) => s.units)
   assert.equal(units.length, 4)
-  assert.equal(raw.lexemes.length, 112)
+  assert.equal(raw.lexemes.length, 113)
   assert.equal(raw.minimalPairs.length, 12)
   assert.equal(
     units.reduce((sum, u) => sum + u.nodes.length, 0),

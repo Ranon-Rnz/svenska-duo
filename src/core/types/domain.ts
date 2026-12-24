@@ -63,6 +63,25 @@ export interface Lexeme {
   chunks: PhraseChunk[]
 }
 
+export type SoundKey = 'sj' | 'tj' | 'j' | 'k-hard' | 'g-hard' | 'sk-hard'
+
+/** A letter or sound taught in A0. Not a word: no FSRS card, not listed in Words. */
+export interface SoundItem {
+  id: string
+  unitId: string
+  kind: 'letter' | 'sound' | 'length'
+  /** Letter name or carrier word, exactly as spoken in `audioFile`. */
+  text: string
+  audioFile: string
+  en?: string
+  ru?: string
+  grapheme?: string
+  soundKey?: SoundKey
+  vowelLength?: 'long' | 'short'
+  partnerId?: string
+  confusables: string[]
+}
+
 export interface GuidebookTip {
   id: string
   title: string
@@ -91,6 +110,7 @@ export interface LessonNodeSpec {
   xpReward: number
   offsetX: number
   lexemeIds: string[]
+  soundIds?: string[]
 }
 
 export interface LessonNode extends LessonNodeSpec {
@@ -145,6 +165,7 @@ export interface CurriculumBundle {
   sections: CourseSection[]
   lexemes: Lexeme[]
   minimalPairs: MinimalPair[]
+  soundItems?: SoundItem[]
 }
 
 export interface FSRSCardRecord {

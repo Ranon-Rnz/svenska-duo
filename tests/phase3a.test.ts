@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import test from 'node:test'
 import {
@@ -14,6 +14,7 @@ import {
   summarizeMinimalPairStats,
 } from '../src/core/minimalPairs/minimalPairsEngine.ts'
 import type { CurriculumBundle, Lexeme } from '../src/core/types/domain.ts'
+import { isAudioReady } from './helpers/audioFiles.ts'
 
 const a0Bundle = JSON.parse(
   readFileSync(
@@ -52,9 +53,9 @@ function bareLemma(sv: string): string {
 }
 
 test('Section A0 and Section A1 have zero duplicate lemmas or IDs', () => {
-  assert.equal(a0Bundle.lexemes.length, 21)
-  assert.equal(a1Bundle.lexemes.length, 112)
-  assert.equal(mergedLexemes.length, 133)
+  assert.equal(a0Bundle.lexemes.length, 24)
+  assert.equal(a1Bundle.lexemes.length, 113)
+  assert.equal(mergedLexemes.length, 137)
   assert.equal(mergedMinimalPairs.length, 16)
 
   const a1Ids = new Set(a1Bundle.lexemes.map((l) => l.id))
@@ -78,7 +79,7 @@ test('Section A0 and Section A1 have zero duplicate lemmas or IDs', () => {
   }
 })
 
-test('Section A0 nodes generate complete sessions with all exercise kinds', () => {
+test('Section A0 lessons train sounds and words without typing', () => {
   const lexMap = new Map<string, Lexeme>(mergedLexemes.map((l) => [l.id, l]))
   const a0Node1 = mergedNodes.find((n) => n.id === 'sec0-unit1-node1')
   assert.ok(a0Node1)
@@ -92,12 +93,14 @@ test('Section A0 nodes generate complete sessions with all exercise kinds', () =
     allLexemes: mergedLexemes,
     cardMap: new Map(),
     seed: 'a0-test-seed',
+    soundItems: a0Bundle.soundItems,
     targetCount: 11,
   })
   assert.equal(session.length, 11)
   assert.ok(session.some((item) => item.kind === 'intro'))
   assert.ok(session.some((item) => item.kind === 'match_pairs'))
-  assert.ok(session.some((item) => item.kind === 'type_answer'))
+  assert.ok(session.some((item) => item.kind === 'sound_choice'))
+  assert.ok(session.every((item) => item.kind !== 'type_answer'))
 })
 
 test('gradeTypedAnswer supports compound spacing and Duolingo typo tolerance without forgiving 2-3 letter words', () => {
@@ -169,13 +172,22 @@ test('gradeTypedAnswer supports compound spacing and Duolingo typo tolerance wit
 
 test('Every word-audio-map entry and Swedish distractor resolves to a real MP3 file on disk', () => {
   const lexAudio = new Map<string, string>()
-  for (const lex of mergedLexemes) {
+  const otherBundles = ['section-a1-expansion.json', 'section-a2-core.json'].map(
+    (file) =>
+      JSON.parse(
+        readFileSync(join(process.cwd(), 'src/data/curriculum', file), 'utf-8'),
+      ) as CurriculumBundle,
+  )
+  for (const lex of [...mergedLexemes, ...otherBundles.flatMap((b) => b.lexemes)]) {
     lexAudio.set(lex.sv.trim().toLowerCase(), lex.audioFile)
-    lexAudio.set(bareLemma(lex.sv), lex.audioFile)
+  }
+  for (const pair of mergedMinimalPairs) {
+    lexAudio.set(pair.wordA, pair.audioA)
+    lexAudio.set(pair.wordB, pair.audioB)
   }
   for (const [word, file] of Object.entries(wordAudioMap)) {
     assert.ok(
-      existsSync(join(process.cwd(), 'public/audio/sv', file)),
+      isAudioReady(file),
       `Missing word-audio-map MP3 ${file} for ${word}`,
     )
     lexAudio.set(word.trim().toLowerCase(), file)
@@ -186,7 +198,7 @@ test('Every word-audio-map entry and Swedish distractor resolves to a real MP3 f
       const file = lexAudio.get(key)
       assert.ok(file, `Distractor '${dist}' on ${lex.id} has no audio mapping`)
       assert.ok(
-        existsSync(join(process.cwd(), 'public/audio/sv', file)),
+        isAudioReady(file),
         `Missing distractor MP3 ${file}`,
       )
     }
@@ -197,11 +209,11 @@ test('Minimal Pairs session generation and accuracy persistence helpers', () => 
   assert.equal(mergedMinimalPairs.length, 16)
   for (const pair of mergedMinimalPairs) {
     assert.ok(
-      existsSync(join(process.cwd(), 'public/audio/sv', pair.audioA)),
+      isAudioReady(pair.audioA),
       `Missing MP3 ${pair.audioA}`,
     )
     assert.ok(
-      existsSync(join(process.cwd(), 'public/audio/sv', pair.audioB)),
+      isAudioReady(pair.audioB),
       `Missing MP3 ${pair.audioB}`,
     )
   }

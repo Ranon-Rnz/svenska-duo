@@ -470,7 +470,8 @@
                 "sv-somna",
                 "sv-borja",
                 "sv-sluta",
-                "sv-lugn"
+                "sv-lugn",
+                "sv-vila"
               ]
             },
             {
@@ -559,7 +560,8 @@
                 "sv-hur-mycket",
                 "sv-lugn",
                 "sv-tidig",
-                "sv-sen"
+                "sv-sen",
+                "sv-vila"
               ]
             }
           ]
@@ -693,7 +695,8 @@
                 "sv-kaka",
                 "sv-bestalla",
                 "sv-fa",
-                "sv-farsk"
+                "sv-farsk",
+                "sv-glass"
               ]
             },
             {
@@ -839,7 +842,8 @@
                 "sv-bestalla",
                 "sv-salja",
                 "sv-slut",
-                "sv-farsk"
+                "sv-farsk",
+                "sv-glass"
               ]
             }
           ]
@@ -1028,7 +1032,8 @@
                 "sv-bruka",
                 "sv-mysa",
                 "sv-slappa",
-                "sv-ibland"
+                "sv-ibland",
+                "sv-garna"
               ]
             },
             {
@@ -1117,7 +1122,8 @@
                 "sv-sorglig",
                 "sv-spannande",
                 "sv-harlig",
-                "sv-bra"
+                "sv-bra",
+                "sv-garna"
               ]
             }
           ]
@@ -1546,7 +1552,8 @@
                 "sv-tacke",
                 "sv-soffa",
                 "sv-stol",
-                "sv-bord"
+                "sv-bord",
+                "sv-ljus"
               ]
             },
             {
@@ -1565,7 +1572,8 @@
                 "sv-gaffel",
                 "sv-tallrik",
                 "sv-ingen",
-                "sv-mjuk"
+                "sv-mjuk",
+                "sv-tak"
               ]
             },
             {
@@ -1584,7 +1592,8 @@
                 "sv-klanning",
                 "sv-sko",
                 "sv-strumpa",
-                "sv-mossa"
+                "sv-mossa",
+                "sv-skjorta"
               ]
             },
             {
@@ -1673,7 +1682,10 @@
                 "sv-snygg",
                 "sv-ful",
                 "sv-svart",
-                "sv-vit"
+                "sv-vit",
+                "sv-tak",
+                "sv-ljus",
+                "sv-skjorta"
               ]
             }
           ]
@@ -2102,7 +2114,8 @@
                 "sv-installd",
                 "sv-cykel",
                 "sv-bil",
-                "sv-centrum"
+                "sv-centrum",
+                "sv-aka"
               ]
             },
             {
@@ -2121,7 +2134,8 @@
                 "sv-vag",
                 "sv-svanga",
                 "sv-rakt-fram",
-                "sv-till-vanster"
+                "sv-till-vanster",
+                "sv-gata"
               ]
             },
             {
@@ -2229,7 +2243,9 @@
                 "sv-fran",
                 "sv-med",
                 "sv-om",
-                "sv-sedan"
+                "sv-sedan",
+                "sv-aka",
+                "sv-gata"
               ]
             }
           ]
@@ -3002,8 +3018,8 @@
       "audioFile": "sv-svenska.mp3",
       "distractors": [
         "engelska",
-        "ett språk",
-        "en skola"
+        "franska",
+        "tyska"
       ],
       "chunks": [
         {
@@ -3044,8 +3060,8 @@
       "audioFile": "sv-engelska.mp3",
       "distractors": [
         "svenska",
-        "ett språk",
-        "ett namn"
+        "franska",
+        "tyska"
       ],
       "chunks": [
         {
@@ -3085,8 +3101,8 @@
       "unitId": "sec1-unit5",
       "audioFile": "sv-sprak.mp3",
       "distractors": [
-        "svenska",
-        "engelska",
+        "ett namn",
+        "en bok",
         "ett papper"
       ],
       "chunks": [
@@ -4358,9 +4374,9 @@
         },
         {
           "id": "sv-tusen-c2",
-          "sv": "Den gamla cykeln kostar två tusen kronor.",
+          "sv": "Den gamla cykeln kostar tvåtusen kronor.",
           "en": "The old bicycle costs two thousand kronor.",
-          "audioFile": "sv-tusen-c2.mp3"
+          "audioFile": "sv-tusen-c2-v2.mp3"
         }
       ]
     },
@@ -4424,7 +4440,7 @@
         "neuter": null,
         "pluralAdj": null
       },
-      "ipa": "/kvatː/",
+      "ipa": "/kvaʈː/",
       "frequencyRank": 410,
       "unitId": "sec1-unit6",
       "audioFile": "sv-kvart.mp3",
@@ -5816,7 +5832,7 @@
       "audioFile": "sv-kort.mp3",
       "distractors": [
         "ett kvitto",
-        "pengar",
+        "ett pris",
         "en kassa"
       ],
       "chunks": [
@@ -5857,7 +5873,7 @@
       "unitId": "sec1-unit7",
       "audioFile": "sv-krona.mp3",
       "distractors": [
-        "pengar",
+        "ett kort",
         "ett pris",
         "ett kvitto"
       ],
@@ -5899,9 +5915,9 @@
       "unitId": "sec1-unit7",
       "audioFile": "sv-pengar.mp3",
       "distractors": [
-        "en krona",
-        "ett kort",
-        "ett pris"
+        "kronor",
+        "kort",
+        "priser"
       ],
       "chunks": [
         {
@@ -6237,7 +6253,7 @@
       "distractors": [
         "mjöl",
         "ris",
-        "ett knäckebröd"
+        "knäckebröd"
       ],
       "chunks": [
         {
@@ -6321,7 +6337,7 @@
       "distractors": [
         "en kanelbulle",
         "en kaka",
-        "smör"
+        "en smörgås"
       ],
       "chunks": [
         {
@@ -6488,8 +6504,8 @@
       "audioFile": "sv-kyckling.mp3",
       "distractors": [
         "en fisk",
-        "kött",
-        "pasta"
+        "en soppa",
+        "en sallad"
       ],
       "chunks": [
         {
@@ -6573,7 +6589,7 @@
       "distractors": [
         "ris",
         "mjöl",
-        "en soppa"
+        "soppa"
       ],
       "chunks": [
         {
@@ -6741,7 +6757,7 @@
       "distractors": [
         "ett kvitto",
         "en krona",
-        "pengar"
+        "en kassa"
       ],
       "chunks": [
         {
@@ -6782,8 +6798,8 @@
       "audioFile": "sv-ska.mp3",
       "distractors": [
         "måste",
-        "att få",
-        "att vilja"
+        "får",
+        "vill"
       ],
       "chunks": [
         {
@@ -6824,8 +6840,8 @@
       "audioFile": "sv-maste.mp3",
       "distractors": [
         "ska",
-        "att få",
-        "att behöva"
+        "får",
+        "behöver"
       ],
       "chunks": [
         {
@@ -6865,8 +6881,8 @@
       "unitId": "sec1-unit7",
       "audioFile": "sv-fa.mp3",
       "distractors": [
-        "ska",
-        "måste",
+        "att ge",
+        "att ha",
         "att ta"
       ],
       "chunks": [
@@ -7749,7 +7765,7 @@
       "distractors": [
         "en serie",
         "en film",
-        "musik"
+        "en konsert"
       ],
       "chunks": [
         {
@@ -7789,9 +7805,9 @@
       "unitId": "sec1-unit8",
       "audioFile": "sv-musik.mp3",
       "distractors": [
-        "en film",
-        "en podd",
-        "en konsert"
+        "film",
+        "podd",
+        "konsert"
       ],
       "chunks": [
         {
@@ -8740,7 +8756,7 @@
       "gender": "en",
       "cefr": "A1",
       "inflections": {
-        "definite": "morfarn",
+        "definite": "morfadern",
         "plural": "morfäder",
         "definitePlural": "morfäderna",
         "present": null,
@@ -8824,7 +8840,7 @@
       "gender": "en",
       "cefr": "A1",
       "inflections": {
-        "definite": "farfarn",
+        "definite": "farfadern",
         "plural": "farfäder",
         "definitePlural": "farfäderna",
         "present": null,
@@ -8908,7 +8924,7 @@
       "gender": "en",
       "cefr": "A1",
       "inflections": {
-        "definite": "farbrorn",
+        "definite": "farbrodern",
         "plural": "farbröder",
         "definitePlural": "farbröderna",
         "present": null,
@@ -11781,7 +11797,7 @@
       "distractors": [
         "ett regn",
         "en vind",
-        "snö"
+        "en dimma"
       ],
       "chunks": [
         {
@@ -11821,7 +11837,7 @@
       "unitId": "sec1-unit11",
       "audioFile": "sv-regn.mp3",
       "distractors": [
-        "snö",
+        "en vind",
         "en sol",
         "en dimma"
       ],
@@ -11863,9 +11879,9 @@
       "unitId": "sec1-unit11",
       "audioFile": "sv-sno.mp3",
       "distractors": [
-        "ett regn",
-        "en vind",
-        "en dimma"
+        "regn",
+        "vind",
+        "dimma"
       ],
       "chunks": [
         {
@@ -11949,7 +11965,7 @@
       "distractors": [
         "en sol",
         "ett regn",
-        "snö"
+        "en vind"
       ],
       "chunks": [
         {
@@ -12535,9 +12551,9 @@
       "unitId": "sec1-unit11",
       "audioFile": "sv-borde.mp3",
       "distractors": [
-        "att kunna",
-        "att vilja",
-        "att behöva"
+        "kan",
+        "vill",
+        "behöver"
       ],
       "chunks": [
         {
@@ -16121,6 +16137,342 @@
           "sv": "Det bor mycket folk i staden.",
           "en": "Many people live in the city.",
           "audioFile": "sv-mycket-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-vila",
+      "sv": "att vila",
+      "en": "to rest",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "vilar",
+        "past": "vilade",
+        "supine": "vilat",
+        "imperative": "vila",
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈviːla/",
+      "frequencyRank": 117,
+      "unitId": "sec1-unit6",
+      "audioFile": "sv-vila.mp3",
+      "distractors": [
+        "att somna",
+        "att sova",
+        "att arbeta"
+      ],
+      "chunks": [
+        {
+          "id": "sv-vila-c1",
+          "sv": "Jag behöver vila en timme.",
+          "en": "I need to rest for an hour.",
+          "audioFile": "sv-vila-c1.mp3"
+        },
+        {
+          "id": "sv-vila-c2",
+          "sv": "Vi vilar hemma på kvällen.",
+          "en": "We rest at home in the evening.",
+          "audioFile": "sv-vila-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-glass",
+      "sv": "glass",
+      "en": "ice cream",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "glassen",
+        "plural": "glassar",
+        "definitePlural": "glassarna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ɡlasː/",
+      "frequencyRank": 113,
+      "unitId": "sec1-unit7",
+      "audioFile": "sv-glass.mp3",
+      "distractors": [
+        "kaffe",
+        "bröd",
+        "glas"
+      ],
+      "chunks": [
+        {
+          "id": "sv-glass-c1",
+          "sv": "Jag vill ha glass idag.",
+          "en": "I want ice cream today.",
+          "audioFile": "sv-glass-c1.mp3"
+        },
+        {
+          "id": "sv-glass-c2",
+          "sv": "God glass smakar sött.",
+          "en": "Good ice cream tastes sweet.",
+          "audioFile": "sv-glass-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-garna",
+      "sv": "gärna",
+      "en": "gladly / willingly",
+      "partOfSpeech": "adverb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈjæːɳa/",
+      "frequencyRank": 126,
+      "unitId": "sec1-unit8",
+      "audioFile": "sv-garna.mp3",
+      "distractors": [
+        "alltid",
+        "ofta",
+        "sällan"
+      ],
+      "chunks": [
+        {
+          "id": "sv-garna-c1",
+          "sv": "Jag dricker gärna en kopp te.",
+          "en": "I would gladly drink a cup of tea.",
+          "audioFile": "sv-garna-c1.mp3"
+        },
+        {
+          "id": "sv-garna-c2",
+          "sv": "Hon hjälper gärna sina vänner.",
+          "en": "She gladly helps her friends.",
+          "audioFile": "sv-garna-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-tak",
+      "sv": "ett tak",
+      "en": "a roof / ceiling",
+      "partOfSpeech": "noun",
+      "gender": "ett",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "taket",
+        "plural": "tak",
+        "definitePlural": "taken",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/tɑːk/",
+      "frequencyRank": 114,
+      "unitId": "sec1-unit10",
+      "audioFile": "sv-tak.mp3",
+      "distractors": [
+        "ett golv",
+        "ett hus",
+        "ett fönster"
+      ],
+      "chunks": [
+        {
+          "id": "sv-tak-c1",
+          "sv": "Huset har ett rött tak.",
+          "en": "The house has a red roof.",
+          "audioFile": "sv-tak-c1.mp3"
+        },
+        {
+          "id": "sv-tak-c2",
+          "sv": "Titta upp mot vårt tak.",
+          "en": "Look up toward our ceiling.",
+          "audioFile": "sv-tak-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-ljus",
+      "sv": "ljus",
+      "en": "bright / light",
+      "partOfSpeech": "adjective",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": "ljust",
+        "pluralAdj": "ljusa"
+      },
+      "ipa": "/jʉːs/",
+      "frequencyRank": 132,
+      "unitId": "sec1-unit10",
+      "audioFile": "sv-ljus.mp3",
+      "distractors": [
+        "ny",
+        "stor",
+        "varm"
+      ],
+      "chunks": [
+        {
+          "id": "sv-ljus-c1",
+          "sv": "Sommaren i Sverige är ljus.",
+          "en": "Summer in Sweden is bright.",
+          "audioFile": "sv-ljus-c1.mp3"
+        },
+        {
+          "id": "sv-ljus-c2",
+          "sv": "Vi sitter i ett ljust rum.",
+          "en": "We are sitting in a bright room.",
+          "audioFile": "sv-ljus-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-skjorta",
+      "sv": "en skjorta",
+      "en": "a shirt",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "skjortan",
+        "plural": "skjortor",
+        "definitePlural": "skjortorna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈɧʊʈːa/",
+      "frequencyRank": 133,
+      "unitId": "sec1-unit10",
+      "audioFile": "sv-skjorta.mp3",
+      "distractors": [
+        "en sked",
+        "en jacka",
+        "en stjärna"
+      ],
+      "chunks": [
+        {
+          "id": "sv-skjorta-c1",
+          "sv": "Han köper en vit skjorta.",
+          "en": "He buys a white shirt.",
+          "audioFile": "sv-skjorta-c1.mp3"
+        },
+        {
+          "id": "sv-skjorta-c2",
+          "sv": "Den nya skjortan är skön.",
+          "en": "The new shirt is comfortable.",
+          "audioFile": "sv-skjorta-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-aka",
+      "sv": "att åka",
+      "en": "to travel / go by vehicle",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A1",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "åker",
+        "past": "åkte",
+        "supine": "åkt",
+        "imperative": "åk",
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈoːka/",
+      "frequencyRank": 119,
+      "unitId": "sec1-unit12",
+      "audioFile": "sv-aka.mp3",
+      "distractors": [
+        "att gå",
+        "att komma",
+        "att bo"
+      ],
+      "chunks": [
+        {
+          "id": "sv-aka-c1",
+          "sv": "Vi åker båt till ön.",
+          "en": "We travel by boat to the island.",
+          "audioFile": "sv-aka-c1.mp3"
+        },
+        {
+          "id": "sv-aka-c2",
+          "sv": "Imorgon åker jag till Malmö.",
+          "en": "Tomorrow I am going to Malmö.",
+          "audioFile": "sv-aka-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-gata",
+      "sv": "en gata",
+      "en": "a street",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "gatan",
+        "plural": "gator",
+        "definitePlural": "gatorna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈɡɑːta/",
+      "frequencyRank": 125,
+      "unitId": "sec1-unit12",
+      "audioFile": "sv-gata.mp3",
+      "distractors": [
+        "en skola",
+        "en park",
+        "en skog"
+      ],
+      "chunks": [
+        {
+          "id": "sv-gata-c1",
+          "sv": "De går längs en lugn gata.",
+          "en": "They walk along a quiet street.",
+          "audioFile": "sv-gata-c1.mp3"
+        },
+        {
+          "id": "sv-gata-c2",
+          "sv": "Vår gata ligger i centrum.",
+          "en": "Our street is in the center.",
+          "audioFile": "sv-gata-c2.mp3"
         }
       ]
     }

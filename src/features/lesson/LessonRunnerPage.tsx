@@ -41,7 +41,8 @@ import {
   triggerLightHaptic,
   triggerWrongHaptic,
 } from '../../core/haptics/hapticsService'
-import type { LessonNodeSpec, Lexeme } from '../../core/types/domain'
+import type { LessonNodeSpec, Lexeme, SoundItem } from '../../core/types/domain'
+import { SOUND_ITEMS_BY_ID } from '../../data/curriculum/curriculumRegistry'
 import { db } from '../../data/db'
 import { seedCurriculumIfNeeded } from '../../data/seed/seedData'
 import { useAppStore } from '../../data/stores/useAppStore'
@@ -54,6 +55,7 @@ import { IntroExerciseCard } from './components/IntroExerciseCard'
 import { ListeningExercise } from './components/ListeningExercise'
 import { MatchPairsExercise } from './components/MatchPairsExercise'
 import { MultipleChoiceExercise } from './components/MultipleChoiceExercise'
+import { SoundChoiceExercise } from './components/SoundChoiceExercise'
 import { TileAssemblyExercise } from './components/TileAssemblyExercise'
 import { TypeAnswerExercise } from './components/TypeAnswerExercise'
 
@@ -228,6 +230,9 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
         seed: `${node.id}-s${stepNumber}-${Date.now()}`,
         targetCount: resolvedMode === 'lesson' ? 11 : 10,
         lessonStep: stepNumber,
+        soundItems: (node.soundIds ?? [])
+          .map((id) => SOUND_ITEMS_BY_ID.get(id))
+          .filter((item): item is SoundItem => Boolean(item)),
         language: useAppStore.getState().language,
       })
 
@@ -357,6 +362,7 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
       case 'intro':
         return true
       case 'multiple_choice':
+      case 'sound_choice':
         return selectedOptionId !== null
       case 'tile_assembly':
         return selectedTokenIds.length > 0
@@ -409,6 +415,8 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
         (o) => o.id === currentItem.correctOptionId,
       )
       correctAnswerDisplay = correctOpt?.text ?? currentItem.targetText
+    } else if (currentItem.kind === 'sound_choice') {
+      isCorrect = selectedOptionId === currentItem.correctOptionId
     } else if (currentItem.kind === 'tile_assembly') {
       const bankMap = new Map(currentItem.bankTokens.map((tok) => [tok.id, tok.text]))
       const chosenTexts = selectedTokenIds
@@ -450,14 +458,15 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
         setMainGradedCount((n) => n + 1)
         if (isCorrect) {
           setMainCorrectCount((n) => n + 1)
-        } else {
+        } else if (currentItem.lexemeId) {
           missedLexemesInSessionRef.current.add(currentItem.lexemeId)
         }
         if (
           isPreview ||
+          !currentItem.lexemeId ||
           (isCorrect && missedLexemesInSessionRef.current.has(currentItem.lexemeId))
         ) {
-          // Preview Mode and same-session recovery skip FSRS mutation
+          // Preview Mode, letters / sounds and same-session recovery skip FSRS mutation
         } else {
           await recordExerciseResult(currentItem.lexemeId, {
             correct: isCorrect,
@@ -863,6 +872,16 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
 
                   {currentItem.kind === 'multiple_choice' && (
                     <MultipleChoiceExercise
+                      exercise={currentItem}
+                      selectedOptionId={selectedOptionId}
+                      locked={feedback !== null}
+                      isCorrectResult={feedback ? feedback.correct : null}
+                      onSelect={setSelectedOptionId}
+                    />
+                  )}
+
+                  {currentItem.kind === 'sound_choice' && (
+                    <SoundChoiceExercise
                       exercise={currentItem}
                       selectedOptionId={selectedOptionId}
                       locked={feedback !== null}

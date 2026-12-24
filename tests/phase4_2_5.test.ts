@@ -7,7 +7,12 @@ import {
   type ExerciseItem,
 } from '../src/core/exercises/exerciseEngine.ts'
 import { resolveTranslation } from '../src/core/i18n/translation.ts'
-import type { AppLanguage, CurriculumBundle, Lexeme } from '../src/core/types/domain.ts'
+import type {
+  AppLanguage,
+  CurriculumBundle,
+  Lexeme,
+  SoundItem,
+} from '../src/core/types/domain.ts'
 
 const CURRICULUM_DIR = join(process.cwd(), 'src/data/curriculum')
 
@@ -23,6 +28,7 @@ const bundles = [
 ].map((file) => readJson<CurriculumBundle>(file))
 const allLexemes = bundles.flatMap((b) => b.lexemes)
 const lexemeById = new Map(allLexemes.map((l) => [l.id, l]))
+const soundById = new Map((bundles[0].soundItems ?? []).map((s) => [s.id, s]))
 const allNodes = bundles.flatMap((b) => b.sections.flatMap((s) => s.units.flatMap((u) => u.nodes)))
 
 const CYRILLIC_RE = /[а-яё]/i
@@ -43,6 +49,9 @@ function sessionsFor(prefix: string, language: AppLanguage): ExerciseItem[] {
           cardMap: new Map(),
           seed: `${node.id}-${lessonStep}`,
           lessonStep,
+          soundItems: (node.soundIds ?? [])
+            .map((id) => soundById.get(id))
+            .filter((item): item is SoundItem => Boolean(item)),
           language,
         }),
       )
@@ -92,4 +101,49 @@ test('content without Russian falls back to English without gaps', () => {
 
 test('the English interface never shows Russian content', () => {
   assert.ok(!CYRILLIC_RE.test(JSON.stringify(sessionsFor('sec2', 'en').filter((i) => i.kind !== 'intro'))))
+})
+
+test('A0 trains letters and sounds with one unambiguous answer and no typing', () => {
+  const modes = new Set<string>()
+  for (const item of sessionsFor('sec0', 'ru')) {
+    assert.notEqual(item.kind, 'type_answer')
+    if (item.kind !== 'sound_choice') continue
+    modes.add(item.mode)
+    const labels = item.options.map((o) => o.labelKey ?? o.text)
+    assert.equal(new Set(labels).size, labels.length, `Repeated option in ${item.targetText}`)
+    assert.equal(item.options.filter((o) => o.id === item.correctOptionId).length, 1)
+    assert.equal(item.lexemeId !== '', item.mode === 'article', 'letters have no FSRS card')
+    if (item.mode === 'missing_letter') {
+      const answer = item.options.find((o) => o.id === item.correctOptionId)
+      assert.equal(item.promptText.replace('_', answer?.text ?? ''), item.targetText)
+    }
+  }
+  assert.deepEqual(
+    [...modes].sort(),
+    ['article', 'hear_letter', 'hear_word', 'missing_letter', 'vowel_length', 'which_sound'],
+  )
+})
+
+test('verbs carry att and distractors never reveal the answer by their form', () => {
+  const marker = (sv: string) => /^(en|ett|att)\s/i.exec(sv)?.[1].toLowerCase() ?? ''
+  const isNoun = (sv: string) => ['en', 'ett'].includes(marker(sv))
+  for (const lex of allLexemes) {
+    if (lex.cefr === 'A2' && lex.partOfSpeech === 'verb') assert.equal(marker(lex.sv), 'att', lex.id)
+    for (const distractor of lex.distractors) {
+      assert.equal(isNoun(distractor), isNoun(lex.sv), `${lex.id}: ${distractor}`)
+      if (marker(lex.sv) === 'att') assert.equal(marker(distractor), 'att', `${lex.id}: ${distractor}`)
+    }
+  }
+})
+
+test('words moved out of A0 keep their IDs and match the level of their unit', () => {
+  const unitCefr = new Map(
+    bundles.flatMap((b) => b.sections.flatMap((s) => s.units.map((u) => [u.id, u.cefr] as const))),
+  )
+  for (const lex of allLexemes) assert.equal(lex.cefr, unitCefr.get(lex.unitId), lex.id)
+  for (const id of ['mat', 'vila', 'glass', 'garna', 'tak', 'ljus', 'skjorta', 'aka', 'gata']) {
+    assert.equal(lexemeById.get(`sv-${id}`)?.cefr, 'A1', id)
+  }
+  assert.equal(lexemeById.get('sv-villa')?.cefr, 'A2')
+  assert.equal(lexemeById.get('sv-matt')?.cefr, 'A2')
 })

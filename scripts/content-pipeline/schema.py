@@ -67,6 +67,31 @@ class Lexeme(BaseModel):
     chunks: list[PhraseChunk] = Field(min_length=2, max_length=2)
 
 
+class SoundItem(BaseModel):
+    id: str = Field(min_length=1)
+    unitId: str = Field(min_length=1)
+    kind: Literal["letter", "sound", "length"]
+    text: str = Field(min_length=1)
+    audioFile: str = Field(pattern=r"^[a-z0-9][a-z0-9\-]*\.mp3$")
+    en: str | None = Field(default=None, min_length=1)
+    ru: str | None = Field(default=None, min_length=1)
+    grapheme: str | None = None
+    soundKey: Literal["sj", "tj", "j", "k-hard", "g-hard", "sk-hard"] | None = None
+    vowelLength: Literal["long", "short"] | None = None
+    partnerId: str | None = None
+    confusables: list[str] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def validate_kind(self) -> SoundItem:
+        if self.kind == "sound" and (not self.grapheme or self.grapheme not in self.text):
+            raise ValueError(f"Sound item {self.id} needs a grapheme from its word")
+        if self.kind == "length" and not (self.vowelLength and self.partnerId):
+            raise ValueError(f"Length item {self.id} needs vowelLength and partnerId")
+        if (self.grapheme or self.text) in self.confusables:
+            raise ValueError(f"Sound item {self.id} lists its own answer as a distractor")
+        return self
+
+
 class GuidebookTip(BaseModel):
     id: str = Field(min_length=1)
     title: str = Field(min_length=1)
@@ -89,6 +114,7 @@ class LessonNodeSpec(BaseModel):
     xpReward: int = Field(ge=5)
     offsetX: int
     lexemeIds: list[str] = Field(min_length=1)
+    soundIds: list[str] | None = None
 
 
 class CourseUnit(BaseModel):
@@ -136,6 +162,7 @@ class CurriculumBundle(BaseModel):
     sections: list[CourseSection] = Field(min_length=1)
     lexemes: list[Lexeme] = Field(min_length=1)
     minimalPairs: list[MinimalPair] = Field(default_factory=list)
+    soundItems: list[SoundItem] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def validate_integrity(self) -> CurriculumBundle:
@@ -186,6 +213,22 @@ class CurriculumBundle(BaseModel):
                 chunk_ids.add(chunk.id)
                 register_audio(chunk.audioFile, chunk.sv)
 
+        sound_ids: set[str] = set()
+        for item in self.soundItems:
+            if item.id in sound_ids:
+                raise ValueError(f"Duplicate sound item id: {item.id}")
+            sound_ids.add(item.id)
+            if item.unitId not in unit_ids:
+                raise ValueError(
+                    f"Sound item {item.id} references unknown unitId={item.unitId}"
+                )
+            register_audio(item.audioFile, item.text)
+        for item in self.soundItems:
+            if item.partnerId and item.partnerId not in sound_ids:
+                raise ValueError(
+                    f"Sound item {item.id} references unknown partnerId={item.partnerId}"
+                )
+
         for section in self.sections:
             for unit in section.units:
                 for tip in unit.guidebook:
@@ -196,6 +239,11 @@ class CurriculumBundle(BaseModel):
                         if lid not in lexeme_ids:
                             raise ValueError(
                                 f"Node {node.id} references unknown lexemeId={lid}"
+                            )
+                    for sid in node.soundIds or []:
+                        if sid not in sound_ids:
+                            raise ValueError(
+                                f"Node {node.id} references unknown soundId={sid}"
                             )
 
         pair_ids: set[str] = set()

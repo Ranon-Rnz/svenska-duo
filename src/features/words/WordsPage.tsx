@@ -277,11 +277,6 @@ export function WordsPage({ lexemes, cards }: WordsPageProps) {
                           <span className="rounded-lg bg-canvas-light px-2 py-1 dark:bg-canvas-dark">
                             {item.ipa}
                           </span>
-                          <span className="rounded-lg bg-canvas-light px-2 py-1 dark:bg-canvas-dark">
-                            {t('words.details.kellyRank', {
-                              rank: item.frequencyRank,
-                            })}
-                          </span>
                           <span className="rounded-lg bg-canvas-light px-2 py-1 uppercase dark:bg-canvas-dark">
                             {item.partOfSpeech}
                           </span>

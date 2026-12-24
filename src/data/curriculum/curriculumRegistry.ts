@@ -6,6 +6,7 @@ import type {
   LessonNodeSpec,
   Lexeme,
   MinimalPair,
+  SoundItem,
 } from '../../core/types/domain'
 import rawSectionA0 from './section-a0-alphabet.json'
 import rawSectionA1 from './section-a1-starter.json'
@@ -109,6 +110,10 @@ export const MERGED_NODES: LessonNodeSpec[] = MERGED_UNITS.flatMap(
 )
 
 export const MERGED_LEXEMES: Lexeme[] = MERGED_CURRICULUM_BUNDLE.lexemes
+
+export const SOUND_ITEMS_BY_ID: ReadonlyMap<string, SoundItem> = new Map(
+  (SECTION_A0_BUNDLE.soundItems ?? []).map((item) => [item.id, item]),
+)
 
 export const MERGED_MINIMAL_PAIRS: MinimalPair[] =
   MERGED_CURRICULUM_BUNDLE.minimalPairs

@@ -558,7 +558,6 @@
       "expand": "Show details for {{word}}",
       "collapse": "Hide details for {{word}}",
       "slowAudio": "Slow 0.72x",
-      "kellyRank": "Kelly #{{rank}}",
       "inflections": "Forms & Inflections",
       "chunks": "Example Phrases",
       "fsrsStats": "FSRS Memory Stats",
@@ -736,6 +735,30 @@
       "wordsPracticedTitle": "Words Practiced",
       "playWord": "Play {{word}}",
       "continueCta": "Continue"
+    },
+    "sound": {
+      "prompts": {
+        "hear_letter": "Which letter do you hear?",
+        "which_sound": "How do the highlighted letters sound?",
+        "missing_letter": "Listen and add what is missing",
+        "vowel_length": "Is the vowel long or short?",
+        "hear_word": "Which word do you hear?",
+        "article": "En or ett?"
+      },
+      "keys": {
+        "sj": "airy “sh / h”",
+        "tj": "soft, hissing “sh”",
+        "j": "“y” as in yes",
+        "k-hard": "hard “k”",
+        "g-hard": "hard “g”",
+        "sk-hard": "“sk” as in school"
+      },
+      "length": {
+        "long": "Long vowel",
+        "short": "Short vowel"
+      },
+      "playNormal": "Play audio",
+      "playSlow": "Play slowly"
     }
   }
 }

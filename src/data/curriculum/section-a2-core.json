@@ -1943,7 +1943,8 @@
                 "sv-a2-u7-granne",
                 "sv-a2-u7-omrade",
                 "sv-a2-u7-visning",
-                "sv-a2-u7-trappa"
+                "sv-a2-u7-trappa",
+                "sv-villa"
               ]
             },
             {
@@ -2089,7 +2090,8 @@
                 "sv-a2-u7-rymlig",
                 "sv-a2-u7-modern",
                 "sv-a2-u7-central",
-                "sv-a2-u7-likadan"
+                "sv-a2-u7-likadan",
+                "sv-villa"
               ]
             }
           ]
@@ -2598,7 +2600,8 @@
                 "sv-a2-u9-frisk",
                 "sv-a2-u9-ont",
                 "sv-a2-u9-svullen",
-                "sv-a2-u9-rora-pa-sig"
+                "sv-a2-u9-rora-pa-sig",
+                "sv-matt"
               ]
             },
             {
@@ -2685,7 +2688,8 @@
                 "sv-a2-u9-snyta-sig",
                 "sv-a2-u9-jo",
                 "sv-a2-u9-om-dagen",
-                "sv-a2-u9-i-veckan"
+                "sv-a2-u9-i-veckan",
+                "sv-matt"
               ]
             }
           ]
@@ -3170,7 +3174,7 @@
     },
     {
       "id": "sv-a2-u1-halla-med",
-      "sv": "hålla med",
+      "sv": "att hålla med",
       "en": "to agree",
       "partOfSpeech": "verb",
       "gender": null,
@@ -3189,11 +3193,11 @@
       "ipa": "/ˈhɔlːa ˈmeːd/",
       "frequencyRank": 1405,
       "unitId": "sec2-unit1",
-      "audioFile": "sv-a2-u1-halla-med.mp3",
+      "audioFile": "sv-a2-u1-halla-med-att.mp3",
       "distractors": [
-        "bråka",
-        "stämma",
-        "diskutera"
+        "att bråka",
+        "att stämma",
+        "att diskutera"
       ],
       "chunks": [
         {
@@ -3214,7 +3218,7 @@
     },
     {
       "id": "sv-a2-u1-stamma",
-      "sv": "stämma",
+      "sv": "att stämma",
       "en": "to be true / match",
       "partOfSpeech": "verb",
       "gender": null,
@@ -3233,11 +3237,11 @@
       "ipa": "/ˈstɛmːa/",
       "frequencyRank": 1406,
       "unitId": "sec2-unit1",
-      "audioFile": "sv-a2-u1-stamma.mp3",
+      "audioFile": "sv-a2-u1-stamma-att.mp3",
       "distractors": [
-        "krångla",
-        "sakna",
-        "fungera"
+        "att krångla",
+        "att sakna",
+        "att fungera"
       ],
       "chunks": [
         {
@@ -3258,7 +3262,7 @@
     },
     {
       "id": "sv-a2-u1-diskutera",
-      "sv": "diskutera",
+      "sv": "att diskutera",
       "en": "to discuss",
       "partOfSpeech": "verb",
       "gender": null,
@@ -3277,11 +3281,11 @@
       "ipa": "/dɪskʉˈteːra/",
       "frequencyRank": 1407,
       "unitId": "sec2-unit1",
-      "audioFile": "sv-a2-u1-diskutera.mp3",
+      "audioFile": "sv-a2-u1-diskutera-att.mp3",
       "distractors": [
-        "bråka",
-        "radera",
-        "kopiera"
+        "att bråka",
+        "att radera",
+        "att kopiera"
       ],
       "chunks": [
         {
@@ -3302,7 +3306,7 @@
     },
     {
       "id": "sv-a2-u1-braka",
-      "sv": "bråka",
+      "sv": "att bråka",
       "en": "to argue / fight",
       "partOfSpeech": "verb",
       "gender": null,
@@ -3321,11 +3325,11 @@
       "ipa": "/ˈbroːka/",
       "frequencyRank": 1408,
       "unitId": "sec2-unit1",
-      "audioFile": "sv-a2-u1-braka.mp3",
+      "audioFile": "sv-a2-u1-braka-att.mp3",
       "distractors": [
-        "kramas",
-        "hålla med",
-        "prata"
+        "att kramas",
+        "att hålla med",
+        "att prata"
       ],
       "chunks": [
         {
@@ -3566,7 +3570,7 @@
     },
     {
       "id": "sv-a2-u1-gora-slut",
-      "sv": "göra slut",
+      "sv": "att göra slut",
       "en": "to break up",
       "partOfSpeech": "verb",
       "gender": null,
@@ -3585,11 +3589,11 @@
       "ipa": "/ˈjøːra ˈslʉːt/",
       "frequencyRank": 1414,
       "unitId": "sec2-unit1",
-      "audioFile": "sv-a2-u1-gora-slut.mp3",
+      "audioFile": "sv-a2-u1-gora-slut-att.mp3",
       "distractors": [
-        "gifta sig",
-        "kramas",
-        "lita på"
+        "att gifta sig",
+        "att kramas",
+        "att lita på"
       ],
       "chunks": [
         {
@@ -3610,7 +3614,7 @@
     },
     {
       "id": "sv-a2-u1-lita-pa",
-      "sv": "lita på",
+      "sv": "att lita på",
       "en": "to trust",
       "partOfSpeech": "verb",
       "gender": null,
@@ -3629,11 +3633,11 @@
       "ipa": "/ˈliːta poː/",
       "frequencyRank": 1415,
       "unitId": "sec2-unit1",
-      "audioFile": "sv-a2-u1-lita-pa.mp3",
+      "audioFile": "sv-a2-u1-lita-pa-att.mp3",
       "distractors": [
-        "sakna",
-        "bråka",
-        "radera"
+        "att sakna",
+        "att bråka",
+        "att radera"
       ],
       "chunks": [
         {
@@ -3654,7 +3658,7 @@
     },
     {
       "id": "sv-a2-u1-sakna",
-      "sv": "sakna",
+      "sv": "att sakna",
       "en": "to miss / lack",
       "partOfSpeech": "verb",
       "gender": null,
@@ -3673,11 +3677,11 @@
       "ipa": "/ˈsɑːkna/",
       "frequencyRank": 1416,
       "unitId": "sec2-unit1",
-      "audioFile": "sv-a2-u1-sakna.mp3",
+      "audioFile": "sv-a2-u1-sakna-att.mp3",
       "distractors": [
-        "älska",
-        "träffa",
-        "fungera"
+        "att älska",
+        "att träffa",
+        "att fungera"
       ],
       "chunks": [
         {
@@ -3698,7 +3702,7 @@
     },
     {
       "id": "sv-a2-u1-kramas",
-      "sv": "kramas",
+      "sv": "att kramas",
       "en": "to hug each other",
       "partOfSpeech": "verb",
       "gender": null,
@@ -3717,11 +3721,11 @@
       "ipa": "/ˈkrɑːmas/",
       "frequencyRank": 1417,
       "unitId": "sec2-unit1",
-      "audioFile": "sv-a2-u1-kramas.mp3",
+      "audioFile": "sv-a2-u1-kramas-att.mp3",
       "distractors": [
-        "bråka",
-        "göra slut",
-        "dela"
+        "att bråka",
+        "att göra slut",
+        "att dela"
       ],
       "chunks": [
         {
@@ -4270,7 +4274,7 @@
     },
     {
       "id": "sv-a2-u1-radera",
-      "sv": "radera",
+      "sv": "att radera",
       "en": "to delete",
       "partOfSpeech": "verb",
       "gender": null,
@@ -4289,11 +4293,11 @@
       "ipa": "/raˈdeːra/",
       "frequencyRank": 1430,
       "unitId": "sec2-unit1",
-      "audioFile": "sv-a2-u1-radera.mp3",
+      "audioFile": "sv-a2-u1-radera-att.mp3",
       "distractors": [
-        "kopiera",
-        "dela",
-        "spara"
+        "att kopiera",
+        "att dela",
+        "att spara"
       ],
       "chunks": [
         {
@@ -4314,7 +4318,7 @@
     },
     {
       "id": "sv-a2-u1-logga-in",
-      "sv": "logga in",
+      "sv": "att logga in",
       "en": "to log in",
       "partOfSpeech": "verb",
       "gender": null,
@@ -4333,11 +4337,11 @@
       "ipa": "/ˈlɔɡːa ˈɪnː/",
       "frequencyRank": 1431,
       "unitId": "sec2-unit1",
-      "audioFile": "sv-a2-u1-logga-in.mp3",
+      "audioFile": "sv-a2-u1-logga-in-att.mp3",
       "distractors": [
-        "starta om",
-        "ladda ner",
-        "checka in"
+        "att starta om",
+        "att ladda ner",
+        "att checka in"
       ],
       "chunks": [
         {
@@ -4358,7 +4362,7 @@
     },
     {
       "id": "sv-a2-u1-fungera",
-      "sv": "fungera",
+      "sv": "att fungera",
       "en": "to work / function",
       "partOfSpeech": "verb",
       "gender": null,
@@ -4377,11 +4381,11 @@
       "ipa": "/fɵŋˈɡeːra/",
       "frequencyRank": 1432,
       "unitId": "sec2-unit1",
-      "audioFile": "sv-a2-u1-fungera.mp3",
+      "audioFile": "sv-a2-u1-fungera-att.mp3",
       "distractors": [
-        "krångla",
-        "stämma",
-        "jobba"
+        "att krångla",
+        "att stämma",
+        "att jobba"
       ],
       "chunks": [
         {
@@ -4402,7 +4406,7 @@
     },
     {
       "id": "sv-a2-u1-krangla",
-      "sv": "krångla",
+      "sv": "att krångla",
       "en": "to malfunction / act up",
       "partOfSpeech": "verb",
       "gender": null,
@@ -4421,11 +4425,11 @@
       "ipa": "/ˈkrɔŋːla/",
       "frequencyRank": 1433,
       "unitId": "sec2-unit1",
-      "audioFile": "sv-a2-u1-krangla.mp3",
+      "audioFile": "sv-a2-u1-krangla-att.mp3",
       "distractors": [
-        "fungera",
-        "starta om",
-        "bråka"
+        "att fungera",
+        "att starta om",
+        "att bråka"
       ],
       "chunks": [
         {
@@ -4446,7 +4450,7 @@
     },
     {
       "id": "sv-a2-u1-starta-om",
-      "sv": "starta om",
+      "sv": "att starta om",
       "en": "to restart",
       "partOfSpeech": "verb",
       "gender": null,
@@ -4465,11 +4469,11 @@
       "ipa": "/ˈstɑːʈa ˈɔmː/",
       "frequencyRank": 1434,
       "unitId": "sec2-unit1",
-      "audioFile": "sv-a2-u1-starta-om.mp3",
+      "audioFile": "sv-a2-u1-starta-om-att.mp3",
       "distractors": [
-        "logga in",
-        "radera",
-        "kopiera"
+        "att logga in",
+        "att radera",
+        "att kopiera"
       ],
       "chunks": [
         {
@@ -4490,7 +4494,7 @@
     },
     {
       "id": "sv-a2-u1-dela",
-      "sv": "dela",
+      "sv": "att dela",
       "en": "to share / divide",
       "partOfSpeech": "verb",
       "gender": null,
@@ -4509,11 +4513,11 @@
       "ipa": "/ˈdeːla/",
       "frequencyRank": 1435,
       "unitId": "sec2-unit1",
-      "audioFile": "sv-a2-u1-dela.mp3",
+      "audioFile": "sv-a2-u1-dela-att.mp3",
       "distractors": [
-        "radera",
-        "kopiera",
-        "betala"
+        "att radera",
+        "att kopiera",
+        "att betala"
       ],
       "chunks": [
         {
@@ -4534,7 +4538,7 @@
     },
     {
       "id": "sv-a2-u1-kopiera",
-      "sv": "kopiera",
+      "sv": "att kopiera",
       "en": "to copy",
       "partOfSpeech": "verb",
       "gender": null,
@@ -4553,11 +4557,11 @@
       "ipa": "/kɔpɪˈeːra/",
       "frequencyRank": 1436,
       "unitId": "sec2-unit1",
-      "audioFile": "sv-a2-u1-kopiera.mp3",
+      "audioFile": "sv-a2-u1-kopiera-att.mp3",
       "distractors": [
-        "radera",
-        "dela",
-        "spara"
+        "att radera",
+        "att dela",
+        "att spara"
       ],
       "chunks": [
         {
@@ -4886,7 +4890,7 @@
     },
     {
       "id": "sv-a2-u2-tycka",
-      "sv": "tycka",
+      "sv": "att tycka",
       "en": "to think (have an opinion)",
       "partOfSpeech": "verb",
       "gender": null,
@@ -4905,11 +4909,11 @@
       "ipa": "/ˈtʏkːa/",
       "frequencyRank": 1444,
       "unitId": "sec2-unit2",
-      "audioFile": "sv-a2-u2-tycka.mp3",
+      "audioFile": "sv-a2-u2-tycka-att.mp3",
       "distractors": [
-        "tro",
-        "tänka",
-        "fundera"
+        "att tro",
+        "att tänka",
+        "att fundera"
       ],
       "chunks": [
         {
@@ -4930,7 +4934,7 @@
     },
     {
       "id": "sv-a2-u2-fundera",
-      "sv": "fundera",
+      "sv": "att fundera",
       "en": "to ponder / wonder",
       "partOfSpeech": "verb",
       "gender": null,
@@ -4949,11 +4953,11 @@
       "ipa": "/fɵnˈdeːra/",
       "frequencyRank": 1445,
       "unitId": "sec2-unit2",
-      "audioFile": "sv-a2-u2-fundera.mp3",
+      "audioFile": "sv-a2-u2-fundera-att.mp3",
       "distractors": [
-        "tycka",
-        "rekommendera",
-        "servera"
+        "att tycka",
+        "att rekommendera",
+        "att servera"
       ],
       "chunks": [
         {
@@ -4974,7 +4978,7 @@
     },
     {
       "id": "sv-a2-u2-rekommendera",
-      "sv": "rekommendera",
+      "sv": "att rekommendera",
       "en": "to recommend",
       "partOfSpeech": "verb",
       "gender": null,
@@ -4993,11 +4997,11 @@
       "ipa": "/rɛkɔmɛnˈdeːra/",
       "frequencyRank": 1446,
       "unitId": "sec2-unit2",
-      "audioFile": "sv-a2-u2-rekommendera.mp3",
+      "audioFile": "sv-a2-u2-rekommendera-att.mp3",
       "distractors": [
-        "servera",
-        "beställa",
-        "smaka"
+        "att servera",
+        "att beställa",
+        "att smaka"
       ],
       "chunks": [
         {
@@ -5018,7 +5022,7 @@
     },
     {
       "id": "sv-a2-u2-servera",
-      "sv": "servera",
+      "sv": "att servera",
       "en": "to serve",
       "partOfSpeech": "verb",
       "gender": null,
@@ -5037,11 +5041,11 @@
       "ipa": "/sɛrˈveːra/",
       "frequencyRank": 1447,
       "unitId": "sec2-unit2",
-      "audioFile": "sv-a2-u2-servera.mp3",
+      "audioFile": "sv-a2-u2-servera-att.mp3",
       "distractors": [
-        "beställa",
-        "baka",
-        "steka"
+        "att beställa",
+        "att baka",
+        "att steka"
       ],
       "chunks": [
         {
@@ -5062,7 +5066,7 @@
     },
     {
       "id": "sv-a2-u2-baka",
-      "sv": "baka",
+      "sv": "att baka",
       "en": "to bake",
       "partOfSpeech": "verb",
       "gender": null,
@@ -5081,11 +5085,11 @@
       "ipa": "/ˈbɑːka/",
       "frequencyRank": 1448,
       "unitId": "sec2-unit2",
-      "audioFile": "sv-a2-u2-baka.mp3",
+      "audioFile": "sv-a2-u2-baka-att.mp3",
       "distractors": [
-        "steka",
-        "koka",
-        "servera"
+        "att steka",
+        "att koka",
+        "att servera"
       ],
       "chunks": [
         {
@@ -5106,7 +5110,7 @@
     },
     {
       "id": "sv-a2-u2-steka",
-      "sv": "steka",
+      "sv": "att steka",
       "en": "to fry",
       "partOfSpeech": "verb",
       "gender": null,
@@ -5125,11 +5129,11 @@
       "ipa": "/ˈsteːka/",
       "frequencyRank": 1449,
       "unitId": "sec2-unit2",
-      "audioFile": "sv-a2-u2-steka.mp3",
+      "audioFile": "sv-a2-u2-steka-att.mp3",
       "distractors": [
-        "koka",
-        "baka",
-        "äta"
+        "att koka",
+        "att baka",
+        "att äta"
       ],
       "chunks": [
         {
@@ -5150,7 +5154,7 @@
     },
     {
       "id": "sv-a2-u2-koka",
-      "sv": "koka",
+      "sv": "att koka",
       "en": "to boil / cook",
       "partOfSpeech": "verb",
       "gender": null,
@@ -5169,11 +5173,11 @@
       "ipa": "/ˈkuːka/",
       "frequencyRank": 1450,
       "unitId": "sec2-unit2",
-      "audioFile": "sv-a2-u2-koka.mp3",
+      "audioFile": "sv-a2-u2-koka-att.mp3",
       "distractors": [
-        "steka",
-        "baka",
-        "dricka"
+        "att steka",
+        "att baka",
+        "att dricka"
       ],
       "chunks": [
         {
@@ -5480,8 +5484,8 @@
       "audioFile": "sv-a2-u2-krydda.mp3",
       "distractors": [
         "en sås",
-        "salt",
-        "socker"
+        "en soppa",
+        "en sallad"
       ],
       "chunks": [
         {
@@ -6053,7 +6057,7 @@
       "distractors": [
         "lite",
         "ingen",
-        "en hälft"
+        "varje"
       ],
       "chunks": [
         {
@@ -6593,10 +6597,10 @@
         },
         {
           "id": "sv-a2-u3-kontrakt-c2",
-          "sv": "Jag fick ett fast kontrakt på ett år.",
-          "en": "I got a permanent contract for one year.",
+          "sv": "Jag fick ett kontrakt på ett år.",
+          "en": "I got a one-year contract.",
           "ru": "Я получил контракт на один год.",
-          "audioFile": "sv-a2-u3-kontrakt-c2.mp3"
+          "audioFile": "sv-a2-u3-kontrakt-c2-v2.mp3"
         }
       ]
     },
@@ -6646,7 +6650,7 @@
     },
     {
       "id": "sv-a2-u3-soka",
-      "sv": "söka",
+      "sv": "att söka",
       "en": "to apply / search",
       "partOfSpeech": "verb",
       "gender": null,
@@ -6665,11 +6669,11 @@
       "ipa": "/ˈsøːka/",
       "frequencyRank": 1484,
       "unitId": "sec2-unit3",
-      "audioFile": "sv-a2-u3-soka.mp3",
+      "audioFile": "sv-a2-u3-soka-att.mp3",
       "distractors": [
-        "anställa",
-        "sluta på",
-        "jobba"
+        "att anställa",
+        "att sluta på",
+        "att jobba"
       ],
       "chunks": [
         {
@@ -6690,7 +6694,7 @@
     },
     {
       "id": "sv-a2-u3-anstalla",
-      "sv": "anställa",
+      "sv": "att anställa",
       "en": "to hire / employ",
       "partOfSpeech": "verb",
       "gender": null,
@@ -6709,11 +6713,11 @@
       "ipa": "/ˈanːstɛlːa/",
       "frequencyRank": 1485,
       "unitId": "sec2-unit3",
-      "audioFile": "sv-a2-u3-anstalla.mp3",
+      "audioFile": "sv-a2-u3-anstalla-att.mp3",
       "distractors": [
-        "söka",
-        "sluta på",
-        "betala"
+        "att söka",
+        "att sluta på",
+        "att betala"
       ],
       "chunks": [
         {
@@ -6734,7 +6738,7 @@
     },
     {
       "id": "sv-a2-u3-sluta-pa",
-      "sv": "sluta på",
+      "sv": "att sluta på",
       "en": "to quit (a job)",
       "partOfSpeech": "verb",
       "gender": null,
@@ -6753,11 +6757,11 @@
       "ipa": "/ˈslʉːta poː/",
       "frequencyRank": 1486,
       "unitId": "sec2-unit3",
-      "audioFile": "sv-a2-u3-sluta-pa.mp3",
+      "audioFile": "sv-a2-u3-sluta-pa-att.mp3",
       "distractors": [
-        "söka",
-        "anställa",
-        "börja"
+        "att söka",
+        "att anställa",
+        "att börja"
       ],
       "chunks": [
         {
@@ -8274,7 +8278,7 @@
     },
     {
       "id": "sv-a2-u4-bjuda-in",
-      "sv": "bjuda in",
+      "sv": "att bjuda in",
       "en": "to invite",
       "partOfSpeech": "verb",
       "gender": null,
@@ -8293,11 +8297,11 @@
       "ipa": "/ˈbjʉːda ˈɪnː/",
       "frequencyRank": 1521,
       "unitId": "sec2-unit4",
-      "audioFile": "sv-a2-u4-bjuda-in.mp3",
+      "audioFile": "sv-a2-u4-bjuda-in-att.mp3",
       "distractors": [
-        "hälsa på",
-        "träffa",
-        "tacka ja"
+        "att hälsa på",
+        "att träffa",
+        "att tacka ja"
       ],
       "chunks": [
         {
@@ -8406,7 +8410,7 @@
     },
     {
       "id": "sv-a2-u4-fira",
-      "sv": "fira",
+      "sv": "att fira",
       "en": "to celebrate",
       "partOfSpeech": "verb",
       "gender": null,
@@ -8425,11 +8429,11 @@
       "ipa": "/ˈfiːra/",
       "frequencyRank": 1524,
       "unitId": "sec2-unit4",
-      "audioFile": "sv-a2-u4-fira.mp3",
+      "audioFile": "sv-a2-u4-fira-att.mp3",
       "distractors": [
-        "bjuda in",
-        "mysa",
-        "resa"
+        "att bjuda in",
+        "att mysa",
+        "att resa"
       ],
       "chunks": [
         {
@@ -8450,7 +8454,7 @@
     },
     {
       "id": "sv-a2-u4-undra",
-      "sv": "undra",
+      "sv": "att undra",
       "en": "to wonder",
       "partOfSpeech": "verb",
       "gender": null,
@@ -8469,11 +8473,11 @@
       "ipa": "/ˈɵnːdra/",
       "frequencyRank": 1525,
       "unitId": "sec2-unit4",
-      "audioFile": "sv-a2-u4-undra.mp3",
+      "audioFile": "sv-a2-u4-undra-att.mp3",
       "distractors": [
-        "fråga",
-        "tro",
-        "tänka"
+        "att fråga",
+        "att tro",
+        "att tänka"
       ],
       "chunks": [
         {
@@ -8494,7 +8498,7 @@
     },
     {
       "id": "sv-a2-u4-stora",
-      "sv": "störa",
+      "sv": "att störa",
       "en": "to disturb / bother",
       "partOfSpeech": "verb",
       "gender": null,
@@ -8513,11 +8517,11 @@
       "ipa": "/ˈstøːra/",
       "frequencyRank": 1526,
       "unitId": "sec2-unit4",
-      "audioFile": "sv-a2-u4-stora.mp3",
+      "audioFile": "sv-a2-u4-stora-att.mp3",
       "distractors": [
-        "hjälpa",
-        "prata",
-        "lyssna"
+        "att hjälpa",
+        "att prata",
+        "att lyssna"
       ],
       "chunks": [
         {
@@ -8538,7 +8542,7 @@
     },
     {
       "id": "sv-a2-u4-passa-pa",
-      "sv": "passa på",
+      "sv": "att passa på",
       "en": "to take the opportunity",
       "partOfSpeech": "verb",
       "gender": null,
@@ -8557,11 +8561,11 @@
       "ipa": "/ˈpasːa ˈpoː/",
       "frequencyRank": 1527,
       "unitId": "sec2-unit4",
-      "audioFile": "sv-a2-u4-passa-pa.mp3",
+      "audioFile": "sv-a2-u4-passa-pa-att.mp3",
       "distractors": [
-        "komma ihåg",
-        "hälsa på",
-        "sluta"
+        "att komma ihåg",
+        "att hälsa på",
+        "att sluta"
       ],
       "chunks": [
         {
@@ -8626,7 +8630,7 @@
     },
     {
       "id": "sv-a2-u4-skala",
-      "sv": "skåla",
+      "sv": "att skåla",
       "en": "to toast (raise a glass)",
       "partOfSpeech": "verb",
       "gender": null,
@@ -8645,11 +8649,11 @@
       "ipa": "/ˈskoːla/",
       "frequencyRank": 1529,
       "unitId": "sec2-unit4",
-      "audioFile": "sv-a2-u4-skala.mp3",
+      "audioFile": "sv-a2-u4-skala-att.mp3",
       "distractors": [
-        "dricka",
-        "fira",
-        "smaka"
+        "att dricka",
+        "att fira",
+        "att smaka"
       ],
       "chunks": [
         {
@@ -9534,10 +9538,10 @@
       "chunks": [
         {
           "id": "sv-a2-u5-normal-c1",
-          "sv": "Det är helt normal blyghet när man är ny i klassen.",
-          "en": "It is completely normal shyness when you are new in class.",
-          "ru": "Это совершенно нормальная застенчивость, когда ты новичок в классе.",
-          "audioFile": "sv-a2-u5-normal-c1.mp3"
+          "sv": "Det är helt normalt att vara blyg när man är ny.",
+          "en": "It is completely normal to be shy when you are new.",
+          "ru": "Стесняться, когда ты новичок, совершенно нормально.",
+          "audioFile": "sv-a2-u5-normal-c1-v2.mp3"
         },
         {
           "id": "sv-a2-u5-normal-c2",
@@ -10122,7 +10126,7 @@
     },
     {
       "id": "sv-a2-u5-respektera",
-      "sv": "respektera",
+      "sv": "att respektera",
       "en": "to respect",
       "partOfSpeech": "verb",
       "gender": null,
@@ -10141,11 +10145,11 @@
       "ipa": "/rɛspɛkˈteːra/",
       "frequencyRank": 1563,
       "unitId": "sec2-unit5",
-      "audioFile": "sv-a2-u5-respektera.mp3",
+      "audioFile": "sv-a2-u5-respektera-att.mp3",
       "distractors": [
-        "förklara",
-        "jämföra",
-        "lyssna"
+        "att förklara",
+        "att jämföra",
+        "att lyssna"
       ],
       "chunks": [
         {
@@ -10166,7 +10170,7 @@
     },
     {
       "id": "sv-a2-u5-jamfora",
-      "sv": "jämföra",
+      "sv": "att jämföra",
       "en": "to compare",
       "partOfSpeech": "verb",
       "gender": null,
@@ -10185,11 +10189,11 @@
       "ipa": "/ˈjɛmːˌføːra/",
       "frequencyRank": 1564,
       "unitId": "sec2-unit5",
-      "audioFile": "sv-a2-u5-jamfora.mp3",
+      "audioFile": "sv-a2-u5-jamfora-att.mp3",
       "distractors": [
-        "förklara",
-        "respektera",
-        "byta"
+        "att förklara",
+        "att respektera",
+        "att byta"
       ],
       "chunks": [
         {
@@ -10210,7 +10214,7 @@
     },
     {
       "id": "sv-a2-u5-forklara",
-      "sv": "förklara",
+      "sv": "att förklara",
       "en": "to explain",
       "partOfSpeech": "verb",
       "gender": null,
@@ -10229,11 +10233,11 @@
       "ipa": "/fœrˈklɑːra/",
       "frequencyRank": 1565,
       "unitId": "sec2-unit5",
-      "audioFile": "sv-a2-u5-forklara.mp3",
+      "audioFile": "sv-a2-u5-forklara-att.mp3",
       "distractors": [
-        "berätta",
-        "fråga",
-        "mena"
+        "att berätta",
+        "att fråga",
+        "att mena"
       ],
       "chunks": [
         {
@@ -10254,7 +10258,7 @@
     },
     {
       "id": "sv-a2-u5-mena",
-      "sv": "mena",
+      "sv": "att mena",
       "en": "to mean / intend",
       "partOfSpeech": "verb",
       "gender": null,
@@ -10273,11 +10277,11 @@
       "ipa": "/ˈmeːna/",
       "frequencyRank": 1566,
       "unitId": "sec2-unit5",
-      "audioFile": "sv-a2-u5-mena.mp3",
+      "audioFile": "sv-a2-u5-mena-att.mp3",
       "distractors": [
-        "förklara",
-        "tro",
-        "tycka"
+        "att förklara",
+        "att tro",
+        "att tycka"
       ],
       "chunks": [
         {
@@ -10298,7 +10302,7 @@
     },
     {
       "id": "sv-a2-u5-skamta",
-      "sv": "skämta",
+      "sv": "att skämta",
       "en": "to joke",
       "partOfSpeech": "verb",
       "gender": null,
@@ -10317,11 +10321,11 @@
       "ipa": "/ˈɧɛmːta/",
       "frequencyRank": 1567,
       "unitId": "sec2-unit5",
-      "audioFile": "sv-a2-u5-skamta.mp3",
+      "audioFile": "sv-a2-u5-skamta-att.mp3",
       "distractors": [
-        "skratta",
-        "le",
-        "prata"
+        "att skratta",
+        "att le",
+        "att prata"
       ],
       "chunks": [
         {
@@ -10342,7 +10346,7 @@
     },
     {
       "id": "sv-a2-u5-le",
-      "sv": "le",
+      "sv": "att le",
       "en": "to smile",
       "partOfSpeech": "verb",
       "gender": null,
@@ -10361,11 +10365,11 @@
       "ipa": "/leː/",
       "frequencyRank": 1568,
       "unitId": "sec2-unit5",
-      "audioFile": "sv-a2-u5-le.mp3",
+      "audioFile": "sv-a2-u5-le-att.mp3",
       "distractors": [
-        "skratta",
-        "gråta",
-        "se"
+        "att skratta",
+        "att gråta",
+        "att se"
       ],
       "chunks": [
         {
@@ -10386,7 +10390,7 @@
     },
     {
       "id": "sv-a2-u5-skratta",
-      "sv": "skratta",
+      "sv": "att skratta",
       "en": "to laugh",
       "partOfSpeech": "verb",
       "gender": null,
@@ -10405,11 +10409,11 @@
       "ipa": "/ˈskratːa/",
       "frequencyRank": 1569,
       "unitId": "sec2-unit5",
-      "audioFile": "sv-a2-u5-skratta.mp3",
+      "audioFile": "sv-a2-u5-skratta-att.mp3",
       "distractors": [
-        "le",
-        "gråta",
-        "skämta"
+        "att le",
+        "att gråta",
+        "att skämta"
       ],
       "chunks": [
         {
@@ -10430,7 +10434,7 @@
     },
     {
       "id": "sv-a2-u5-grata",
-      "sv": "gråta",
+      "sv": "att gråta",
       "en": "to cry",
       "partOfSpeech": "verb",
       "gender": null,
@@ -10449,11 +10453,11 @@
       "ipa": "/ˈɡroːta/",
       "frequencyRank": 1570,
       "unitId": "sec2-unit5",
-      "audioFile": "sv-a2-u5-grata.mp3",
+      "audioFile": "sv-a2-u5-grata-att.mp3",
       "distractors": [
-        "skratta",
-        "le",
-        "sova"
+        "att skratta",
+        "att le",
+        "att sova"
       ],
       "chunks": [
         {
@@ -10474,7 +10478,7 @@
     },
     {
       "id": "sv-a2-u5-bero-pa",
-      "sv": "bero på",
+      "sv": "att bero på",
       "en": "to depend on",
       "partOfSpeech": "verb",
       "gender": null,
@@ -10493,11 +10497,11 @@
       "ipa": "/bɛˈruː ˈpoː/",
       "frequencyRank": 1571,
       "unitId": "sec2-unit5",
-      "audioFile": "sv-a2-u5-bero-pa.mp3",
+      "audioFile": "sv-a2-u5-bero-pa-att.mp3",
       "distractors": [
-        "hålla med",
-        "lita på",
-        "stämma"
+        "att hålla med",
+        "att lita på",
+        "att stämma"
       ],
       "chunks": [
         {
@@ -11618,7 +11622,7 @@
     },
     {
       "id": "sv-a2-u6-lara-sig",
-      "sv": "lära sig",
+      "sv": "att lära sig",
       "en": "to learn",
       "partOfSpeech": "verb",
       "gender": null,
@@ -11637,11 +11641,11 @@
       "ipa": "/ˈlɛːra sɛj/",
       "frequencyRank": 1597,
       "unitId": "sec2-unit6",
-      "audioFile": "sv-a2-u6-lara-sig.mp3",
+      "audioFile": "sv-a2-u6-lara-sig-att.mp3",
       "distractors": [
-        "glömma",
-        "undervisa",
-        "plugga"
+        "att glömma",
+        "att undervisa",
+        "att plugga"
       ],
       "chunks": [
         {
@@ -11662,7 +11666,7 @@
     },
     {
       "id": "sv-a2-u6-glomma",
-      "sv": "glömma",
+      "sv": "att glömma",
       "en": "to forget",
       "partOfSpeech": "verb",
       "gender": null,
@@ -11681,11 +11685,11 @@
       "ipa": "/ˈɡlømːa/",
       "frequencyRank": 1598,
       "unitId": "sec2-unit6",
-      "audioFile": "sv-a2-u6-glomma.mp3",
+      "audioFile": "sv-a2-u6-glomma-att.mp3",
       "distractors": [
-        "komma ihåg",
-        "lära sig",
-        "skriva"
+        "att komma ihåg",
+        "att lära sig",
+        "att skriva"
       ],
       "chunks": [
         {
@@ -11706,7 +11710,7 @@
     },
     {
       "id": "sv-a2-u6-klara",
-      "sv": "klara",
+      "sv": "att klara",
       "en": "to manage / pass",
       "partOfSpeech": "verb",
       "gender": null,
@@ -11725,11 +11729,11 @@
       "ipa": "/ˈklɑːra/",
       "frequencyRank": 1599,
       "unitId": "sec2-unit6",
-      "audioFile": "sv-a2-u6-klara.mp3",
+      "audioFile": "sv-a2-u6-klara-att.mp3",
       "distractors": [
-        "misslyckas",
-        "försöka",
-        "sluta"
+        "att misslyckas",
+        "att försöka",
+        "att sluta"
       ],
       "chunks": [
         {
@@ -11750,7 +11754,7 @@
     },
     {
       "id": "sv-a2-u6-misslyckas",
-      "sv": "misslyckas",
+      "sv": "att misslyckas",
       "en": "to fail",
       "partOfSpeech": "verb",
       "gender": null,
@@ -11769,11 +11773,11 @@
       "ipa": "/ˈmɪsːˌlʏkːas/",
       "frequencyRank": 1600,
       "unitId": "sec2-unit6",
-      "audioFile": "sv-a2-u6-misslyckas.mp3",
+      "audioFile": "sv-a2-u6-misslyckas-att.mp3",
       "distractors": [
-        "klara",
-        "vinna",
-        "börja"
+        "att klara",
+        "att vinna",
+        "att börja"
       ],
       "chunks": [
         {
@@ -11794,7 +11798,7 @@
     },
     {
       "id": "sv-a2-u6-planera",
-      "sv": "planera",
+      "sv": "att planera",
       "en": "to plan",
       "partOfSpeech": "verb",
       "gender": null,
@@ -11813,11 +11817,11 @@
       "ipa": "/plaˈneːra/",
       "frequencyRank": 1601,
       "unitId": "sec2-unit6",
-      "audioFile": "sv-a2-u6-planera.mp3",
+      "audioFile": "sv-a2-u6-planera-att.mp3",
       "distractors": [
-        "glömma",
-        "tänka",
-        "jobba"
+        "att glömma",
+        "att tänka",
+        "att jobba"
       ],
       "chunks": [
         {
@@ -11838,7 +11842,7 @@
     },
     {
       "id": "sv-a2-u6-forandra",
-      "sv": "förändra",
+      "sv": "att förändra",
       "en": "to change / transform",
       "partOfSpeech": "verb",
       "gender": null,
@@ -11857,11 +11861,11 @@
       "ipa": "/fœˈrɛnːdra/",
       "frequencyRank": 1602,
       "unitId": "sec2-unit6",
-      "audioFile": "sv-a2-u6-forandra.mp3",
+      "audioFile": "sv-a2-u6-forandra-att.mp3",
       "distractors": [
-        "förbättra",
-        "behålla",
-        "stanna"
+        "att förbättra",
+        "att behålla",
+        "att stanna"
       ],
       "chunks": [
         {
@@ -11882,7 +11886,7 @@
     },
     {
       "id": "sv-a2-u6-forbattra",
-      "sv": "förbättra",
+      "sv": "att förbättra",
       "en": "to improve",
       "partOfSpeech": "verb",
       "gender": null,
@@ -11901,11 +11905,11 @@
       "ipa": "/fœrˈbɛtːra/",
       "frequencyRank": 1603,
       "unitId": "sec2-unit6",
-      "audioFile": "sv-a2-u6-forbattra.mp3",
+      "audioFile": "sv-a2-u6-forbattra-att.mp3",
       "distractors": [
-        "förändra",
-        "glömma",
-        "sluta"
+        "att förändra",
+        "att glömma",
+        "att sluta"
       ],
       "chunks": [
         {
@@ -11926,7 +11930,7 @@
     },
     {
       "id": "sv-a2-u6-fortsatta",
-      "sv": "fortsätta",
+      "sv": "att fortsätta",
       "en": "to continue",
       "partOfSpeech": "verb",
       "gender": null,
@@ -11945,11 +11949,11 @@
       "ipa": "/ˈfuːʈˌsɛtːa/",
       "frequencyRank": 1604,
       "unitId": "sec2-unit6",
-      "audioFile": "sv-a2-u6-fortsatta.mp3",
+      "audioFile": "sv-a2-u6-fortsatta-att.mp3",
       "distractors": [
-        "sluta",
-        "börja",
-        "vänta"
+        "att sluta",
+        "att börja",
+        "att vänta"
       ],
       "chunks": [
         {
@@ -11970,7 +11974,7 @@
     },
     {
       "id": "sv-a2-u6-valja",
-      "sv": "välja",
+      "sv": "att välja",
       "en": "to choose / select",
       "partOfSpeech": "verb",
       "gender": null,
@@ -11989,11 +11993,11 @@
       "ipa": "/ˈvɛlːja/",
       "frequencyRank": 1605,
       "unitId": "sec2-unit6",
-      "audioFile": "sv-a2-u6-valja.mp3",
+      "audioFile": "sv-a2-u6-valja-att.mp3",
       "distractors": [
-        "glömma",
-        "köpa",
-        "sälja"
+        "att glömma",
+        "att köpa",
+        "att sälja"
       ],
       "chunks": [
         {
@@ -12014,7 +12018,7 @@
     },
     {
       "id": "sv-a2-u6-ova",
-      "sv": "öva",
+      "sv": "att öva",
       "en": "to practice",
       "partOfSpeech": "verb",
       "gender": null,
@@ -12033,11 +12037,11 @@
       "ipa": "/ˈøːva/",
       "frequencyRank": 1606,
       "unitId": "sec2-unit6",
-      "audioFile": "sv-a2-u6-ova.mp3",
+      "audioFile": "sv-a2-u6-ova-att.mp3",
       "distractors": [
-        "glömma",
-        "vila",
-        "sova"
+        "att glömma",
+        "att vila",
+        "att sova"
       ],
       "chunks": [
         {
@@ -12058,7 +12062,7 @@
     },
     {
       "id": "sv-a2-u6-upprepa",
-      "sv": "upprepa",
+      "sv": "att upprepa",
       "en": "to repeat",
       "partOfSpeech": "verb",
       "gender": null,
@@ -12077,11 +12081,11 @@
       "ipa": "/ˈɵpːˌreːpa/",
       "frequencyRank": 1607,
       "unitId": "sec2-unit6",
-      "audioFile": "sv-a2-u6-upprepa.mp3",
+      "audioFile": "sv-a2-u6-upprepa-att.mp3",
       "distractors": [
-        "glömma",
-        "sluta",
-        "svara"
+        "att glömma",
+        "att sluta",
+        "att svara"
       ],
       "chunks": [
         {
@@ -12102,7 +12106,7 @@
     },
     {
       "id": "sv-a2-u6-undervisa",
-      "sv": "undervisa",
+      "sv": "att undervisa",
       "en": "to teach",
       "partOfSpeech": "verb",
       "gender": null,
@@ -12121,11 +12125,11 @@
       "ipa": "/ˈɵnːdɛrˌviːsa/",
       "frequencyRank": 1608,
       "unitId": "sec2-unit6",
-      "audioFile": "sv-a2-u6-undervisa.mp3",
+      "audioFile": "sv-a2-u6-undervisa-att.mp3",
       "distractors": [
-        "lära sig",
-        "plugga",
-        "läsa"
+        "att lära sig",
+        "att plugga",
+        "att läsa"
       ],
       "chunks": [
         {
@@ -13378,7 +13382,7 @@
     },
     {
       "id": "sv-a2-u7-hyra-ut",
-      "sv": "hyra ut",
+      "sv": "att hyra ut",
       "en": "to rent out / sublet",
       "partOfSpeech": "verb",
       "gender": null,
@@ -13397,11 +13401,11 @@
       "ipa": "/ˈhyːra ˈʉːt/",
       "frequencyRank": 1637,
       "unitId": "sec2-unit7",
-      "audioFile": "sv-a2-u7-hyra-ut.mp3",
+      "audioFile": "sv-a2-u7-hyra-ut-att.mp3",
       "distractors": [
-        "renovera",
-        "städa",
-        "flytta"
+        "att renovera",
+        "att städa",
+        "att flytta"
       ],
       "chunks": [
         {
@@ -13422,7 +13426,7 @@
     },
     {
       "id": "sv-a2-u7-renovera",
-      "sv": "renovera",
+      "sv": "att renovera",
       "en": "to renovate",
       "partOfSpeech": "verb",
       "gender": null,
@@ -13441,11 +13445,11 @@
       "ipa": "/rɛnʊˈveːra/",
       "frequencyRank": 1638,
       "unitId": "sec2-unit7",
-      "audioFile": "sv-a2-u7-renovera.mp3",
+      "audioFile": "sv-a2-u7-renovera-att.mp3",
       "distractors": [
-        "städa",
-        "bygga",
-        "hyra ut"
+        "att städa",
+        "att bygga",
+        "att hyra ut"
       ],
       "chunks": [
         {
@@ -13466,7 +13470,7 @@
     },
     {
       "id": "sv-a2-u7-stada",
-      "sv": "städa",
+      "sv": "att städa",
       "en": "to clean",
       "partOfSpeech": "verb",
       "gender": null,
@@ -13485,11 +13489,11 @@
       "ipa": "/ˈstɛːda/",
       "frequencyRank": 1639,
       "unitId": "sec2-unit7",
-      "audioFile": "sv-a2-u7-stada.mp3",
+      "audioFile": "sv-a2-u7-stada-att.mp3",
       "distractors": [
-        "renovera",
-        "tvätta",
-        "laga"
+        "att renovera",
+        "att tvätta",
+        "att laga"
       ],
       "chunks": [
         {
@@ -13510,7 +13514,7 @@
     },
     {
       "id": "sv-a2-u7-komma-overens",
-      "sv": "komma överens",
+      "sv": "att komma överens",
       "en": "to get along / agree",
       "partOfSpeech": "verb",
       "gender": null,
@@ -13529,11 +13533,11 @@
       "ipa": "/ˈkɔmːa øːvɛrˈɛnːs/",
       "frequencyRank": 1640,
       "unitId": "sec2-unit7",
-      "audioFile": "sv-a2-u7-komma-overens.mp3",
+      "audioFile": "sv-a2-u7-komma-overens-att.mp3",
       "distractors": [
-        "hålla med",
-        "bråka",
-        "prata"
+        "att hålla med",
+        "att bråka",
+        "att prata"
       ],
       "chunks": [
         {
@@ -13554,7 +13558,7 @@
     },
     {
       "id": "sv-a2-u7-se-ut",
-      "sv": "se ut",
+      "sv": "att se ut",
       "en": "to look / appear",
       "partOfSpeech": "verb",
       "gender": null,
@@ -13573,11 +13577,11 @@
       "ipa": "/seː ˈʉːt/",
       "frequencyRank": 1641,
       "unitId": "sec2-unit7",
-      "audioFile": "sv-a2-u7-se-ut.mp3",
+      "audioFile": "sv-a2-u7-se-ut-att.mp3",
       "distractors": [
-        "stå",
-        "ligga",
-        "vara"
+        "att stå",
+        "att ligga",
+        "att vara"
       ],
       "chunks": [
         {
@@ -13598,7 +13602,7 @@
     },
     {
       "id": "sv-a2-u7-sta",
-      "sv": "stå",
+      "sv": "att stå",
       "en": "to stand",
       "partOfSpeech": "verb",
       "gender": null,
@@ -13617,11 +13621,11 @@
       "ipa": "/stoː/",
       "frequencyRank": 1642,
       "unitId": "sec2-unit7",
-      "audioFile": "sv-a2-u7-sta.mp3",
+      "audioFile": "sv-a2-u7-sta-att.mp3",
       "distractors": [
-        "ligga",
-        "sitta",
-        "hänga"
+        "att ligga",
+        "att sitta",
+        "att hänga"
       ],
       "chunks": [
         {
@@ -13642,7 +13646,7 @@
     },
     {
       "id": "sv-a2-u7-ligga",
-      "sv": "ligga",
+      "sv": "att ligga",
       "en": "to lie (be located)",
       "partOfSpeech": "verb",
       "gender": null,
@@ -13661,11 +13665,11 @@
       "ipa": "/ˈlɪɡːa/",
       "frequencyRank": 1643,
       "unitId": "sec2-unit7",
-      "audioFile": "sv-a2-u7-ligga.mp3",
+      "audioFile": "sv-a2-u7-ligga-att.mp3",
       "distractors": [
-        "stå",
-        "sitta",
-        "hänga"
+        "att stå",
+        "att sitta",
+        "att hänga"
       ],
       "chunks": [
         {
@@ -13686,7 +13690,7 @@
     },
     {
       "id": "sv-a2-u7-sitta",
-      "sv": "sitta",
+      "sv": "att sitta",
       "en": "to sit",
       "partOfSpeech": "verb",
       "gender": null,
@@ -13705,11 +13709,11 @@
       "ipa": "/ˈsɪtːa/",
       "frequencyRank": 1644,
       "unitId": "sec2-unit7",
-      "audioFile": "sv-a2-u7-sitta.mp3",
+      "audioFile": "sv-a2-u7-sitta-att.mp3",
       "distractors": [
-        "stå",
-        "ligga",
-        "sätta"
+        "att stå",
+        "att ligga",
+        "att sätta"
       ],
       "chunks": [
         {
@@ -13730,7 +13734,7 @@
     },
     {
       "id": "sv-a2-u7-hanga",
-      "sv": "hänga",
+      "sv": "att hänga",
       "en": "to hang",
       "partOfSpeech": "verb",
       "gender": null,
@@ -13749,11 +13753,11 @@
       "ipa": "/ˈhɛŋːa/",
       "frequencyRank": 1645,
       "unitId": "sec2-unit7",
-      "audioFile": "sv-a2-u7-hanga.mp3",
+      "audioFile": "sv-a2-u7-hanga-att.mp3",
       "distractors": [
-        "stå",
-        "ligga",
-        "sitta"
+        "att stå",
+        "att ligga",
+        "att sitta"
       ],
       "chunks": [
         {
@@ -13774,7 +13778,7 @@
     },
     {
       "id": "sv-a2-u7-stalla",
-      "sv": "ställa",
+      "sv": "att ställa",
       "en": "to put upright / place",
       "partOfSpeech": "verb",
       "gender": null,
@@ -13793,11 +13797,11 @@
       "ipa": "/ˈstɛlːa/",
       "frequencyRank": 1646,
       "unitId": "sec2-unit7",
-      "audioFile": "sv-a2-u7-stalla.mp3",
+      "audioFile": "sv-a2-u7-stalla-att.mp3",
       "distractors": [
-        "lägga",
-        "sätta",
-        "stå"
+        "att lägga",
+        "att sätta",
+        "att stå"
       ],
       "chunks": [
         {
@@ -13818,7 +13822,7 @@
     },
     {
       "id": "sv-a2-u7-lagga",
-      "sv": "lägga",
+      "sv": "att lägga",
       "en": "to lay / put flat",
       "partOfSpeech": "verb",
       "gender": null,
@@ -13837,11 +13841,11 @@
       "ipa": "/ˈlɛɡːa/",
       "frequencyRank": 1647,
       "unitId": "sec2-unit7",
-      "audioFile": "sv-a2-u7-lagga.mp3",
+      "audioFile": "sv-a2-u7-lagga-att.mp3",
       "distractors": [
-        "ställa",
-        "sätta",
-        "ligga"
+        "att ställa",
+        "att sätta",
+        "att ligga"
       ],
       "chunks": [
         {
@@ -13862,7 +13866,7 @@
     },
     {
       "id": "sv-a2-u7-satta",
-      "sv": "sätta",
+      "sv": "att sätta",
       "en": "to set / place",
       "partOfSpeech": "verb",
       "gender": null,
@@ -13881,11 +13885,11 @@
       "ipa": "/ˈsɛtːa/",
       "frequencyRank": 1648,
       "unitId": "sec2-unit7",
-      "audioFile": "sv-a2-u7-satta.mp3",
+      "audioFile": "sv-a2-u7-satta-att.mp3",
       "distractors": [
-        "ställa",
-        "lägga",
-        "sitta"
+        "att ställa",
+        "att lägga",
+        "att sitta"
       ],
       "chunks": [
         {
@@ -14742,7 +14746,7 @@
     },
     {
       "id": "sv-a2-u8-avboka",
-      "sv": "avboka",
+      "sv": "att avboka",
       "en": "to cancel (a booking)",
       "partOfSpeech": "verb",
       "gender": null,
@@ -14761,11 +14765,11 @@
       "ipa": "/ˈɑːvˌbuːka/",
       "frequencyRank": 1668,
       "unitId": "sec2-unit8",
-      "audioFile": "sv-a2-u8-avboka.mp3",
+      "audioFile": "sv-a2-u8-avboka-att.mp3",
       "distractors": [
-        "boka",
-        "skjuta upp",
-        "bestämma"
+        "att boka",
+        "att skjuta upp",
+        "att bestämma"
       ],
       "chunks": [
         {
@@ -14786,7 +14790,7 @@
     },
     {
       "id": "sv-a2-u8-skjuta-upp",
-      "sv": "skjuta upp",
+      "sv": "att skjuta upp",
       "en": "to postpone",
       "partOfSpeech": "verb",
       "gender": null,
@@ -14805,11 +14809,11 @@
       "ipa": "/ˈɧʉːta ˈɵpː/",
       "frequencyRank": 1669,
       "unitId": "sec2-unit8",
-      "audioFile": "sv-a2-u8-skjuta-upp.mp3",
+      "audioFile": "sv-a2-u8-skjuta-upp-att.mp3",
       "distractors": [
-        "avboka",
-        "bestämma",
-        "ringa upp"
+        "att avboka",
+        "att bestämma",
+        "att ringa upp"
       ],
       "chunks": [
         {
@@ -14830,7 +14834,7 @@
     },
     {
       "id": "sv-a2-u8-ringa-upp",
-      "sv": "ringa upp",
+      "sv": "att ringa upp",
       "en": "to call back / phone",
       "partOfSpeech": "verb",
       "gender": null,
@@ -14849,11 +14853,11 @@
       "ipa": "/ˈrɪŋːa ˈɵpː/",
       "frequencyRank": 1670,
       "unitId": "sec2-unit8",
-      "audioFile": "sv-a2-u8-ringa-upp.mp3",
+      "audioFile": "sv-a2-u8-ringa-upp-att.mp3",
       "distractors": [
-        "svara",
-        "skicka",
-        "avboka"
+        "att svara",
+        "att skicka",
+        "att avboka"
       ],
       "chunks": [
         {
@@ -14874,7 +14878,7 @@
     },
     {
       "id": "sv-a2-u8-skicka",
-      "sv": "skicka",
+      "sv": "att skicka",
       "en": "to send",
       "partOfSpeech": "verb",
       "gender": null,
@@ -14893,11 +14897,11 @@
       "ipa": "/ˈɧɪkːa/",
       "frequencyRank": 1671,
       "unitId": "sec2-unit8",
-      "audioFile": "sv-a2-u8-skicka.mp3",
+      "audioFile": "sv-a2-u8-skicka-att.mp3",
       "distractors": [
-        "bifoga",
-        "svara",
-        "få"
+        "att bifoga",
+        "att svara",
+        "att få"
       ],
       "chunks": [
         {
@@ -14918,7 +14922,7 @@
     },
     {
       "id": "sv-a2-u8-bifoga",
-      "sv": "bifoga",
+      "sv": "att bifoga",
       "en": "to attach",
       "partOfSpeech": "verb",
       "gender": null,
@@ -14937,11 +14941,11 @@
       "ipa": "/ˈbiːˌfuːɡa/",
       "frequencyRank": 1672,
       "unitId": "sec2-unit8",
-      "audioFile": "sv-a2-u8-bifoga.mp3",
+      "audioFile": "sv-a2-u8-bifoga-att.mp3",
       "distractors": [
-        "skicka",
-        "anteckna",
-        "radera"
+        "att skicka",
+        "att anteckna",
+        "att radera"
       ],
       "chunks": [
         {
@@ -14962,7 +14966,7 @@
     },
     {
       "id": "sv-a2-u8-svara",
-      "sv": "svara",
+      "sv": "att svara",
       "en": "to answer / reply",
       "partOfSpeech": "verb",
       "gender": null,
@@ -14981,11 +14985,11 @@
       "ipa": "/ˈsvɑːra/",
       "frequencyRank": 1673,
       "unitId": "sec2-unit8",
-      "audioFile": "sv-a2-u8-svara.mp3",
+      "audioFile": "sv-a2-u8-svara-att.mp3",
       "distractors": [
-        "fråga",
-        "skicka",
-        "ringa upp"
+        "att fråga",
+        "att skicka",
+        "att ringa upp"
       ],
       "chunks": [
         {
@@ -15006,7 +15010,7 @@
     },
     {
       "id": "sv-a2-u8-anteckna",
-      "sv": "anteckna",
+      "sv": "att anteckna",
       "en": "to take notes",
       "partOfSpeech": "verb",
       "gender": null,
@@ -15025,11 +15029,11 @@
       "ipa": "/ˈanːˌtɛkːna/",
       "frequencyRank": 1674,
       "unitId": "sec2-unit8",
-      "audioFile": "sv-a2-u8-anteckna.mp3",
+      "audioFile": "sv-a2-u8-anteckna-att.mp3",
       "distractors": [
-        "skriva",
-        "läsa",
-        "svara"
+        "att skriva",
+        "att läsa",
+        "att svara"
       ],
       "chunks": [
         {
@@ -15050,7 +15054,7 @@
     },
     {
       "id": "sv-a2-u8-bestamma",
-      "sv": "bestämma",
+      "sv": "att bestämma",
       "en": "to decide",
       "partOfSpeech": "verb",
       "gender": null,
@@ -15069,11 +15073,11 @@
       "ipa": "/bɛˈstɛmːa/",
       "frequencyRank": 1675,
       "unitId": "sec2-unit8",
-      "audioFile": "sv-a2-u8-bestamma.mp3",
+      "audioFile": "sv-a2-u8-bestamma-att.mp3",
       "distractors": [
-        "välja",
-        "planera",
-        "fundera"
+        "att välja",
+        "att planera",
+        "att fundera"
       ],
       "chunks": [
         {
@@ -15094,7 +15098,7 @@
     },
     {
       "id": "sv-a2-u8-oka",
-      "sv": "öka",
+      "sv": "att öka",
       "en": "to increase",
       "partOfSpeech": "verb",
       "gender": null,
@@ -15113,11 +15117,11 @@
       "ipa": "/ˈøːka/",
       "frequencyRank": 1676,
       "unitId": "sec2-unit8",
-      "audioFile": "sv-a2-u8-oka.mp3",
+      "audioFile": "sv-a2-u8-oka-att.mp3",
       "distractors": [
-        "minska",
-        "stiga",
-        "sjunka"
+        "att minska",
+        "att stiga",
+        "att sjunka"
       ],
       "chunks": [
         {
@@ -15138,7 +15142,7 @@
     },
     {
       "id": "sv-a2-u8-minska",
-      "sv": "minska",
+      "sv": "att minska",
       "en": "to decrease",
       "partOfSpeech": "verb",
       "gender": null,
@@ -15157,11 +15161,11 @@
       "ipa": "/ˈmɪnːska/",
       "frequencyRank": 1677,
       "unitId": "sec2-unit8",
-      "audioFile": "sv-a2-u8-minska.mp3",
+      "audioFile": "sv-a2-u8-minska-att.mp3",
       "distractors": [
-        "öka",
-        "sjunka",
-        "stiga"
+        "att öka",
+        "att sjunka",
+        "att stiga"
       ],
       "chunks": [
         {
@@ -15182,7 +15186,7 @@
     },
     {
       "id": "sv-a2-u8-stiga",
-      "sv": "stiga",
+      "sv": "att stiga",
       "en": "to rise",
       "partOfSpeech": "verb",
       "gender": null,
@@ -15201,11 +15205,11 @@
       "ipa": "/ˈstiːɡa/",
       "frequencyRank": 1678,
       "unitId": "sec2-unit8",
-      "audioFile": "sv-a2-u8-stiga.mp3",
+      "audioFile": "sv-a2-u8-stiga-att.mp3",
       "distractors": [
-        "sjunka",
-        "öka",
-        "minska"
+        "att sjunka",
+        "att öka",
+        "att minska"
       ],
       "chunks": [
         {
@@ -15226,7 +15230,7 @@
     },
     {
       "id": "sv-a2-u8-sjunka",
-      "sv": "sjunka",
+      "sv": "att sjunka",
       "en": "to sink / fall",
       "partOfSpeech": "verb",
       "gender": null,
@@ -15245,11 +15249,11 @@
       "ipa": "/ˈɧɵŋːka/",
       "frequencyRank": 1679,
       "unitId": "sec2-unit8",
-      "audioFile": "sv-a2-u8-sjunka.mp3",
+      "audioFile": "sv-a2-u8-sjunka-att.mp3",
       "distractors": [
-        "stiga",
-        "minska",
-        "öka"
+        "att stiga",
+        "att minska",
+        "att öka"
       ],
       "chunks": [
         {
@@ -16405,10 +16409,10 @@
         },
         {
           "id": "sv-a2-u9-recept-c2",
-          "sv": "Man behöver inget recept för hostmedicin ibland.",
+          "sv": "Ibland behöver man inget recept för hostmedicin.",
           "en": "Sometimes you don't need a prescription for cough medicine.",
           "ru": "Иногда рецепт на лекарство от кашля не нужен.",
-          "audioFile": "sv-a2-u9-recept-c2.mp3"
+          "audioFile": "sv-a2-u9-recept-c2-v2.mp3"
         }
       ]
     },
@@ -16591,7 +16595,7 @@
     {
       "id": "sv-a2-u9-halsa",
       "sv": "en hälsa",
-      "en": "a health",
+      "en": "health",
       "partOfSpeech": "noun",
       "gender": "en",
       "cefr": "A2",
@@ -16678,7 +16682,7 @@
     },
     {
       "id": "sv-a2-u9-kanna-sig",
-      "sv": "känna sig",
+      "sv": "att känna sig",
       "en": "to feel (oneself)",
       "partOfSpeech": "verb",
       "gender": null,
@@ -16697,11 +16701,11 @@
       "ipa": "/ˈɕɛnːa sɛj/",
       "frequencyRank": 1712,
       "unitId": "sec2-unit9",
-      "audioFile": "sv-a2-u9-kanna-sig.mp3",
+      "audioFile": "sv-a2-u9-kanna-sig-att.mp3",
       "distractors": [
-        "må",
-        "undersöka",
-        "undvika"
+        "att må",
+        "att undersöka",
+        "att undvika"
       ],
       "chunks": [
         {
@@ -16811,8 +16815,8 @@
     {
       "id": "sv-a2-u9-ont",
       "sv": "ont",
-      "en": "sore / painful",
-      "partOfSpeech": "adjective",
+      "en": "pain / soreness",
+      "partOfSpeech": "noun",
       "gender": null,
       "cefr": "A2",
       "inflections": {
@@ -16823,8 +16827,8 @@
         "past": null,
         "supine": null,
         "imperative": null,
-        "neuter": "ont",
-        "pluralAdj": "onda"
+        "neuter": null,
+        "pluralAdj": null
       },
       "ipa": "/ʊnːt/",
       "frequencyRank": 1715,
@@ -16898,7 +16902,7 @@
     },
     {
       "id": "sv-a2-u9-rora-pa-sig",
-      "sv": "röra på sig",
+      "sv": "att röra på sig",
       "en": "to exercise / move",
       "partOfSpeech": "verb",
       "gender": null,
@@ -16917,11 +16921,11 @@
       "ipa": "/ˈrøːra poː sɛj/",
       "frequencyRank": 1717,
       "unitId": "sec2-unit9",
-      "audioFile": "sv-a2-u9-rora-pa-sig.mp3",
+      "audioFile": "sv-a2-u9-rora-pa-sig-att.mp3",
       "distractors": [
-        "vila",
-        "undvika",
-        "sitta"
+        "att vila",
+        "att undvika",
+        "att sitta"
       ],
       "chunks": [
         {
@@ -16942,7 +16946,7 @@
     },
     {
       "id": "sv-a2-u9-undvika",
-      "sv": "undvika",
+      "sv": "att undvika",
       "en": "to avoid",
       "partOfSpeech": "verb",
       "gender": null,
@@ -16961,11 +16965,11 @@
       "ipa": "/ˈɵnːdˌviːka/",
       "frequencyRank": 1718,
       "unitId": "sec2-unit9",
-      "audioFile": "sv-a2-u9-undvika.mp3",
+      "audioFile": "sv-a2-u9-undvika-att.mp3",
       "distractors": [
-        "välja",
-        "undersöka",
-        "röra på sig"
+        "att välja",
+        "att undersöka",
+        "att röra på sig"
       ],
       "chunks": [
         {
@@ -16986,7 +16990,7 @@
     },
     {
       "id": "sv-a2-u9-undersoka",
-      "sv": "undersöka",
+      "sv": "att undersöka",
       "en": "to examine",
       "partOfSpeech": "verb",
       "gender": null,
@@ -17005,11 +17009,11 @@
       "ipa": "/ˈɵnːdɛˌʂøːka/",
       "frequencyRank": 1719,
       "unitId": "sec2-unit9",
-      "audioFile": "sv-a2-u9-undersoka.mp3",
+      "audioFile": "sv-a2-u9-undersoka-att.mp3",
       "distractors": [
-        "förklara",
-        "undvika",
-        "hjälpa"
+        "att förklara",
+        "att undvika",
+        "att hjälpa"
       ],
       "chunks": [
         {
@@ -17030,7 +17034,7 @@
     },
     {
       "id": "sv-a2-u9-nysa",
-      "sv": "nysa",
+      "sv": "att nysa",
       "en": "to sneeze",
       "partOfSpeech": "verb",
       "gender": null,
@@ -17049,11 +17053,11 @@
       "ipa": "/ˈnyːsa/",
       "frequencyRank": 1720,
       "unitId": "sec2-unit9",
-      "audioFile": "sv-a2-u9-nysa.mp3",
+      "audioFile": "sv-a2-u9-nysa-att.mp3",
       "distractors": [
-        "hosta",
-        "snyta sig",
-        "gråta"
+        "att hosta",
+        "att snyta sig",
+        "att gråta"
       ],
       "chunks": [
         {
@@ -17065,16 +17069,16 @@
         },
         {
           "id": "sv-a2-u9-nysa-c2",
-          "sv": "Prosit, när någon nyser i Sverige!",
-          "en": "Bless you, when someone sneezes in Sweden!",
+          "sv": "Man säger prosit när någon nyser.",
+          "en": "You say “prosit” when someone sneezes.",
           "ru": "Когда кто-то чихает, говорят «prosit».",
-          "audioFile": "sv-a2-u9-nysa-c2.mp3"
+          "audioFile": "sv-a2-u9-nysa-c2-v2.mp3"
         }
       ]
     },
     {
       "id": "sv-a2-u9-snyta-sig",
-      "sv": "snyta sig",
+      "sv": "att snyta sig",
       "en": "to blow one's nose",
       "partOfSpeech": "verb",
       "gender": null,
@@ -17093,11 +17097,11 @@
       "ipa": "/ˈsnyːta sɛj/",
       "frequencyRank": 1721,
       "unitId": "sec2-unit9",
-      "audioFile": "sv-a2-u9-snyta-sig.mp3",
+      "audioFile": "sv-a2-u9-snyta-sig-att.mp3",
       "distractors": [
-        "nysa",
-        "känna sig",
-        "tvätta"
+        "att nysa",
+        "att känna sig",
+        "att tvätta"
       ],
       "chunks": [
         {
@@ -18042,7 +18046,7 @@
     },
     {
       "id": "sv-a2-u10-paverka",
-      "sv": "påverka",
+      "sv": "att påverka",
       "en": "to affect / influence",
       "partOfSpeech": "verb",
       "gender": null,
@@ -18061,11 +18065,11 @@
       "ipa": "/ˈpoːˌværːka/",
       "frequencyRank": 1743,
       "unitId": "sec2-unit10",
-      "audioFile": "sv-a2-u10-paverka.mp3",
+      "audioFile": "sv-a2-u10-paverka-att.mp3",
       "distractors": [
-        "orsaka",
-        "förändra",
-        "skydda"
+        "att orsaka",
+        "att förändra",
+        "att skydda"
       ],
       "chunks": [
         {
@@ -18086,7 +18090,7 @@
     },
     {
       "id": "sv-a2-u10-handa",
-      "sv": "hända",
+      "sv": "att hända",
       "en": "to happen",
       "partOfSpeech": "verb",
       "gender": null,
@@ -18105,11 +18109,11 @@
       "ipa": "/ˈhɛnːda/",
       "frequencyRank": 1744,
       "unitId": "sec2-unit10",
-      "audioFile": "sv-a2-u10-handa.mp3",
+      "audioFile": "sv-a2-u10-handa-att.mp3",
       "distractors": [
-        "ske",
-        "orsaka",
-        "påverka"
+        "att ske",
+        "att orsaka",
+        "att påverka"
       ],
       "chunks": [
         {
@@ -18130,7 +18134,7 @@
     },
     {
       "id": "sv-a2-u10-ske",
-      "sv": "ske",
+      "sv": "att ske",
       "en": "to occur / take place",
       "partOfSpeech": "verb",
       "gender": null,
@@ -18149,11 +18153,11 @@
       "ipa": "/ɧeː/",
       "frequencyRank": 1745,
       "unitId": "sec2-unit10",
-      "audioFile": "sv-a2-u10-ske.mp3",
+      "audioFile": "sv-a2-u10-ske-att.mp3",
       "distractors": [
-        "hända",
-        "orsaka",
-        "lösa"
+        "att hända",
+        "att orsaka",
+        "att lösa"
       ],
       "chunks": [
         {
@@ -18174,7 +18178,7 @@
     },
     {
       "id": "sv-a2-u10-orsaka",
-      "sv": "orsaka",
+      "sv": "att orsaka",
       "en": "to cause",
       "partOfSpeech": "verb",
       "gender": null,
@@ -18193,11 +18197,11 @@
       "ipa": "/ˈuːˌʂɑːka/",
       "frequencyRank": 1746,
       "unitId": "sec2-unit10",
-      "audioFile": "sv-a2-u10-orsaka.mp3",
+      "audioFile": "sv-a2-u10-orsaka-att.mp3",
       "distractors": [
-        "påverka",
-        "hända",
-        "lösa"
+        "att påverka",
+        "att hända",
+        "att lösa"
       ],
       "chunks": [
         {
@@ -18218,7 +18222,7 @@
     },
     {
       "id": "sv-a2-u10-losa",
-      "sv": "lösa",
+      "sv": "att lösa",
       "en": "to solve",
       "partOfSpeech": "verb",
       "gender": null,
@@ -18237,11 +18241,11 @@
       "ipa": "/ˈløːsa/",
       "frequencyRank": 1747,
       "unitId": "sec2-unit10",
-      "audioFile": "sv-a2-u10-losa.mp3",
+      "audioFile": "sv-a2-u10-losa-att.mp3",
       "distractors": [
-        "skydda",
-        "orsaka",
-        "bestämma"
+        "att skydda",
+        "att orsaka",
+        "att bestämma"
       ],
       "chunks": [
         {
@@ -18262,7 +18266,7 @@
     },
     {
       "id": "sv-a2-u10-skydda",
-      "sv": "skydda",
+      "sv": "att skydda",
       "en": "to protect",
       "partOfSpeech": "verb",
       "gender": null,
@@ -18281,11 +18285,11 @@
       "ipa": "/ˈɧʏdːa/",
       "frequencyRank": 1748,
       "unitId": "sec2-unit10",
-      "audioFile": "sv-a2-u10-skydda.mp3",
+      "audioFile": "sv-a2-u10-skydda-att.mp3",
       "distractors": [
-        "påverka",
-        "lösa",
-        "hjälpa"
+        "att påverka",
+        "att lösa",
+        "att hjälpa"
       ],
       "chunks": [
         {
@@ -18306,7 +18310,7 @@
     },
     {
       "id": "sv-a2-u10-rosta",
-      "sv": "rösta",
+      "sv": "att rösta",
       "en": "to vote",
       "partOfSpeech": "verb",
       "gender": null,
@@ -18325,11 +18329,11 @@
       "ipa": "/ˈrœsːta/",
       "frequencyRank": 1749,
       "unitId": "sec2-unit10",
-      "audioFile": "sv-a2-u10-rosta.mp3",
+      "audioFile": "sv-a2-u10-rosta-att.mp3",
       "distractors": [
-        "välja",
-        "bestämma",
-        "rapportera"
+        "att välja",
+        "att bestämma",
+        "att rapportera"
       ],
       "chunks": [
         {
@@ -18350,7 +18354,7 @@
     },
     {
       "id": "sv-a2-u10-rapportera",
-      "sv": "rapportera",
+      "sv": "att rapportera",
       "en": "to report",
       "partOfSpeech": "verb",
       "gender": null,
@@ -18369,11 +18373,11 @@
       "ipa": "/rapɔˈʈeːra/",
       "frequencyRank": 1750,
       "unitId": "sec2-unit10",
-      "audioFile": "sv-a2-u10-rapportera.mp3",
+      "audioFile": "sv-a2-u10-rapportera-att.mp3",
       "distractors": [
-        "förklara",
-        "svara",
-        "diskutera"
+        "att förklara",
+        "att svara",
+        "att diskutera"
       ],
       "chunks": [
         {
@@ -18829,6 +18833,94 @@
           "en": "What do your plans look like going forward?",
           "ru": "Как выглядят твои планы на будущее?",
           "audioFile": "sv-a2-u10-framover-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-villa",
+      "sv": "en villa",
+      "en": "a detached house",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A2",
+      "inflections": {
+        "definite": "villan",
+        "plural": "villor",
+        "definitePlural": "villorna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈvɪlːa/",
+      "frequencyRank": 118,
+      "unitId": "sec2-unit7",
+      "audioFile": "sv-villa.mp3",
+      "distractors": [
+        "en lägenhet",
+        "ett hus",
+        "en gata"
+      ],
+      "chunks": [
+        {
+          "id": "sv-villa-c1",
+          "sv": "De bor i en vit villa.",
+          "en": "They live in a white detached house.",
+          "ru": "Они живут в белом доме.",
+          "audioFile": "sv-villa-c1.mp3"
+        },
+        {
+          "id": "sv-villa-c2",
+          "sv": "Villan ligger vid en skola.",
+          "en": "The house is next to a school.",
+          "ru": "Дом стоит рядом со школой.",
+          "audioFile": "sv-villa-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-matt",
+      "sv": "matt",
+      "en": "exhausted / faint",
+      "partOfSpeech": "adjective",
+      "gender": null,
+      "cefr": "A2",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": "matt",
+        "pluralAdj": "matta"
+      },
+      "ipa": "/matː/",
+      "frequencyRank": 116,
+      "unitId": "sec2-unit9",
+      "audioFile": "sv-matt.mp3",
+      "distractors": [
+        "mat",
+        "hungrig",
+        "kall"
+      ],
+      "chunks": [
+        {
+          "id": "sv-matt-c1",
+          "sv": "Jag känner mig lite matt.",
+          "en": "I feel a little exhausted.",
+          "ru": "Я чувствую небольшую слабость.",
+          "audioFile": "sv-matt-c1.mp3"
+        },
+        {
+          "id": "sv-matt-c2",
+          "sv": "Efter resan var han matt.",
+          "en": "After the trip he was exhausted.",
+          "ru": "После поездки он был без сил.",
+          "audioFile": "sv-matt-c2.mp3"
         }
       ]
     }

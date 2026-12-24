@@ -241,6 +241,6 @@ test('en.json and ru.json share 100% key parity with non-empty values and skeden
   const wordMap = JSON.parse(
     readFileSync(join(REPO_ROOT, 'src/data/curriculum/word-audio-map.json'), 'utf-8'),
   ) as Record<string, string>
-  assert.equal(wordMap.skeden, 'word-skeden.mp3')
-  assert.ok(existsSync(join(REPO_ROOT, 'public/audio/sv/word-skeden.mp3')))
+  assert.equal(wordMap['här'], 'word-har-here.mp3')
+  assert.ok(existsSync(join(REPO_ROOT, 'public/audio/sv/word-har-here.mp3')))
 })

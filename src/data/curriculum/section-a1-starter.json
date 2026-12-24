@@ -379,7 +379,8 @@
                 "sv-lunch",
                 "sv-middag",
                 "sv-glas",
-                "sv-kopp"
+                "sv-kopp",
+                "sv-mat"
               ]
             },
             {
@@ -459,7 +460,8 @@
                 "sv-god",
                 "sv-varm",
                 "sv-kall",
-                "sv-hungrig"
+                "sv-hungrig",
+                "sv-mat"
               ]
             }
           ]
@@ -1245,7 +1247,7 @@
       "id": "sv-snalla",
       "sv": "snälla",
       "en": "please",
-      "partOfSpeech": "adverb",
+      "partOfSpeech": "interjection",
       "gender": null,
       "cefr": "A1",
       "inflections": {
@@ -1938,7 +1940,7 @@
       "distractors": [
         "kaffe",
         "mjölk",
-        "ett te"
+        "te"
       ],
       "chunks": [
         {
@@ -1978,7 +1980,7 @@
       "unitId": "sec1-unit1",
       "audioFile": "sv-kaffe.mp3",
       "distractors": [
-        "ett te",
+        "te",
         "vatten",
         "mjölk"
       ],
@@ -2190,7 +2192,7 @@
       "distractors": [
         "vatten",
         "kaffe",
-        "en ost"
+        "ost"
       ],
       "chunks": [
         {
@@ -2231,7 +2233,7 @@
       "audioFile": "sv-ost.mp3",
       "distractors": [
         "ett bröd",
-        "mjölk",
+        "en smörgås",
         "ett ägg"
       ],
       "chunks": [
@@ -2272,9 +2274,9 @@
       "unitId": "sec1-unit2",
       "audioFile": "sv-te.mp3",
       "distractors": [
-        "kaffe",
-        "vatten",
-        "mjölk"
+        "en soppa",
+        "en kopp",
+        "ett glas"
       ],
       "chunks": [
         {
@@ -2327,9 +2329,9 @@
         },
         {
           "id": "sv-smorgas-c2",
-          "sv": "Smörgåsen har ost på.",
-          "en": "The sandwich has cheese on it.",
-          "audioFile": "sv-smorgas-c2.mp3"
+          "sv": "Det är ost på smörgåsen.",
+          "en": "There is cheese on the sandwich.",
+          "audioFile": "sv-smorgas-c2-v2.mp3"
         }
       ]
     },
@@ -2482,7 +2484,7 @@
       "unitId": "sec1-unit2",
       "audioFile": "sv-fisk.mp3",
       "distractors": [
-        "kött",
+        "en kyckling",
         "en soppa",
         "en katt"
       ],
@@ -2524,9 +2526,9 @@
       "unitId": "sec1-unit2",
       "audioFile": "sv-kott.mp3",
       "distractors": [
-        "en fisk",
-        "en soppa",
-        "en potatis"
+        "fisk",
+        "soppa",
+        "potatis"
       ],
       "chunks": [
         {
@@ -2694,7 +2696,7 @@
       "distractors": [
         "salt",
         "mjölk",
-        "ett bröd"
+        "bröd"
       ],
       "chunks": [
         {
@@ -2736,7 +2738,7 @@
       "distractors": [
         "socker",
         "vatten",
-        "en ost"
+        "ost"
       ],
       "chunks": [
         {
@@ -2903,7 +2905,7 @@
       "audioFile": "sv-glas.mp3",
       "distractors": [
         "en kopp",
-        "vatten",
+        "en tallrik",
         "ett ägg"
       ],
       "chunks": [
@@ -2945,7 +2947,7 @@
       "audioFile": "sv-kopp.mp3",
       "distractors": [
         "ett glas",
-        "kaffe",
+        "en tallrik",
         "ett te"
       ],
       "chunks": [
@@ -5606,6 +5608,48 @@
           "sv": "De läser nya böcker.",
           "en": "They are reading new books.",
           "audioFile": "sv-ny-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-mat",
+      "sv": "mat",
+      "en": "food",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A1",
+      "inflections": {
+        "definite": "maten",
+        "plural": null,
+        "definitePlural": null,
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/mɑːt/",
+      "frequencyRank": 115,
+      "unitId": "sec1-unit2",
+      "audioFile": "sv-mat.mp3",
+      "distractors": [
+        "vatten",
+        "frukost",
+        "kaffe"
+      ],
+      "chunks": [
+        {
+          "id": "sv-mat-c1",
+          "sv": "Vi lagar god mat ikväll.",
+          "en": "We are cooking good food tonight.",
+          "audioFile": "sv-mat-c1.mp3"
+        },
+        {
+          "id": "sv-mat-c2",
+          "sv": "Varm mat gör mig glad.",
+          "en": "Warm food makes me happy.",
+          "audioFile": "sv-mat-c2.mp3"
         }
       ]
     }

@@ -283,14 +283,14 @@ test('En / Ett Sprint noun pool, article stripping, queue variety, and XP scorin
   assert.equal(stripSwedishArticle('ett hus'), 'hus')
   assert.equal(stripSwedishArticle('vatten'), 'vatten')
 
-  // Fallback to full 65 A0+A1 gender nouns when unlocked < 8
+  // Fallback to full 73 A0+A1 gender nouns when unlocked < 8
   const fallbackPool = buildEnEttNounPool(
     ALL_LEXEMES,
     [],
     new Set(['sec1-unit3']),
     false,
   )
-  assert.equal(fallbackPool.length, 65)
+  assert.equal(fallbackPool.length, 73)
 
   // Prefer unlocked unit nouns when >= 8 are available
   const unit2Pool = buildEnEttNounPool(
@@ -299,17 +299,17 @@ test('En / Ett Sprint noun pool, article stripping, queue variety, and XP scorin
     new Set(['sec1-unit2']),
     false,
   )
-  assert.ok(unit2Pool.length >= 8 && unit2Pool.length < 65)
+  assert.ok(unit2Pool.length >= 8 && unit2Pool.length < 73)
   assert.ok(unit2Pool.every((l) => l.unitId === 'sec1-unit2'))
 
-  // Explore mode unlocks full 65 noun pool
+  // Explore mode unlocks full 73 noun pool
   const explorePool = buildEnEttNounPool(
     ALL_LEXEMES,
     [],
     new Set(['sec1-unit2']),
     true,
   )
-  assert.equal(explorePool.length, 65)
+  assert.equal(explorePool.length, 73)
 
   const queue = generateEnEttQueue(fallbackPool, 60, 'enett-seed-1')
   assert.equal(queue.length, 60)

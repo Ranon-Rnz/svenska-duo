@@ -1,4 +1,16 @@
 import { getTranslation, resolveTranslation } from '../i18n/translation.ts'
+import {
+  LEVEL_PROFILES,
+  isAtMostLevel,
+  resolveSessionLevel,
+  type ExerciseSlot,
+} from './levelProfiles.ts'
+import {
+  buildArticleExercise,
+  buildSoundExercise,
+  canBuildArticleExercise,
+  type SoundChoiceExercise,
+} from './soundExercises.ts'
 import type {
   AppLanguage,
   FSRSCardRecord,
@@ -7,6 +19,7 @@ import type {
   Lexeme,
   PathNodeKind,
   PhraseChunk,
+  SoundItem,
 } from '../types/domain'
 
 export type ExerciseMode = 'lesson' | 'unit_review' | 'weak_drill'
@@ -19,6 +32,7 @@ export type ExerciseKind =
   | 'listening'
   | 'match_pairs'
   | 'type_answer'
+  | 'sound_choice'
 
 export type ExerciseDirection = 'sv_to_en' | 'en_to_sv'
 
@@ -132,6 +146,7 @@ export type ExerciseItem =
   | ListeningExercise
   | MatchPairsExercise
   | TypeAnswerExercise
+  | SoundChoiceExercise
 
 export interface GenerateLessonSessionInput {
   mode: ExerciseMode
@@ -142,6 +157,8 @@ export interface GenerateLessonSessionInput {
   seed?: string | number
   targetCount?: number
   lessonStep?: LessonStepNumber
+  /** Letters and sounds of the node (A0 only). */
+  soundItems?: readonly SoundItem[]
   /** Interface language; translations fall back to English when Russian is missing. */
   language?: AppLanguage
 }
@@ -1029,6 +1046,141 @@ function selectHybridReviewLexemes(
     .slice(0, maxCount)
 }
 
+const TYPING_SLOTS: ReadonlySet<ExerciseSlot> = new Set(['type_word', 'type_cloze'])
+
+/** Stretches or trims a profile to the session length, keeping typing at the end. */
+function fitSlots(slots: readonly ExerciseSlot[], count: number): ExerciseSlot[] {
+  const typing = slots.filter((slot) => TYPING_SLOTS.has(slot))
+  const body = slots.filter((slot) => !TYPING_SLOTS.has(slot))
+  const extras = body.filter((slot) => slot !== 'match')
+  let extraIdx = 0
+  while (extras.length > 0 && body.length + typing.length < count) {
+    body.push(extras[extraIdx % extras.length])
+    extraIdx += 1
+  }
+  while (body.length > 1 && body.length + typing.length > count) body.pop()
+  return [...body, ...typing]
+}
+
+/** Alternates letters, sounds and vowel length so no kind crowds out the others. */
+function orderSoundItems(items: readonly SoundItem[], rng: () => number): SoundItem[] {
+  const groups = (['sound', 'length', 'letter'] as const)
+    .map((kind) => shuffleWithPrng(items.filter((item) => item.kind === kind), rng))
+    .filter((group) => group.length > 0)
+  const ordered: SoundItem[] = []
+  for (let i = 0; ordered.length < items.length; i += 1) {
+    for (const group of groups) {
+      if (i < group.length) ordered.push(group[i])
+    }
+  }
+  return ordered
+}
+
+interface ProfileSessionContext {
+  slots: readonly ExerciseSlot[]
+  lessonStep: LessonStepNumber
+  targets: readonly Lexeme[]
+  introLexemes: readonly Lexeme[]
+  reviewLexemes: readonly Lexeme[]
+  soundItems: readonly SoundItem[]
+  distractorPool: readonly Lexeme[]
+  svLookup: Map<string, Lexeme>
+  language: AppLanguage
+  rng: () => number
+  nextId: (prefix: string) => string
+}
+
+function buildProfileExercises(ctx: ProfileSessionContext): ExerciseItem[] {
+  const { targets, distractorPool, svLookup, language, rng, nextId } = ctx
+  const activePool = [...targets, ...ctx.reviewLexemes]
+  const reviewQueue = [...ctx.reviewLexemes]
+  const sounds = orderSoundItems(ctx.soundItems, rng)
+  const articleWords = targets.filter(canBuildArticleExercise)
+  const typingWords = [...(ctx.introLexemes.length > 0 ? ctx.introLexemes : targets)].sort(
+    (a, b) => Number(isShortWord(a)) - Number(isShortWord(b)),
+  )
+  const shuffle = <T>(list: readonly T[]): T[] => shuffleWithPrng(list, rng)
+
+  let targetCursor = 0
+  let soundCursor = 0
+  let articleCursor = 0
+  let typingCursor = 0
+
+  return ctx.slots.map((requested, index) => {
+    let slot = requested
+    if (slot === 'sound' && sounds.length === 0) slot = 'listen_word'
+    if (slot === 'article' && articleWords.length === 0) slot = 'choose_swedish'
+    if (slot === 'match' && activePool.length < 4) slot = 'choose_translation'
+
+    if (slot === 'sound') {
+      const item = sounds[soundCursor % sounds.length]
+      const variant = soundCursor + ctx.lessonStep + Math.floor(soundCursor / sounds.length)
+      soundCursor += 1
+      return buildSoundExercise(nextId('sound'), item, variant, shuffle)
+    }
+    if (slot === 'article') {
+      const word = articleWords[articleCursor % articleWords.length]
+      articleCursor += 1
+      return buildArticleExercise(nextId('article'), word)
+    }
+    if (slot === 'match') {
+      return buildMatchPairsExercise(nextId('match'), shuffle(activePool), rng, language)
+    }
+    if (TYPING_SLOTS.has(slot)) {
+      const word = typingWords[typingCursor % typingWords.length]
+      typingCursor += 1
+      return buildTypeAnswerExercise(nextId('type'), word, slot === 'type_cloze', language)
+    }
+
+    let lex: Lexeme
+    if (index === 0 && ctx.introLexemes.length > 0) {
+      lex = ctx.introLexemes[0]
+    } else if (reviewQueue.length > 0 && index >= (ctx.lessonStep === 3 ? 1 : 2)) {
+      lex = reviewQueue.shift() as Lexeme
+    } else {
+      lex = targets[targetCursor % targets.length]
+      targetCursor += 1
+    }
+
+    switch (slot) {
+      case 'listen_word':
+      case 'listen_tiles':
+        return buildListeningExercise(
+          nextId('listen'),
+          lex,
+          slot === 'listen_tiles' ? 'tile_assembly' : 'multiple_choice',
+          distractorPool,
+          svLookup,
+          rng,
+        )
+      case 'tiles_swedish':
+      case 'tiles_translation':
+        return buildTileAssemblyExercise(
+          nextId('tile'),
+          lex,
+          slot === 'tiles_swedish' ? 'en_to_sv' : 'sv_to_en',
+          distractorPool,
+          rng,
+          language,
+        )
+      default:
+        return buildMultipleChoiceExercise(
+          nextId('mc'),
+          lex,
+          slot === 'choose_swedish' ? 'en_to_sv' : 'sv_to_en',
+          distractorPool,
+          svLookup,
+          rng,
+          language,
+        )
+    }
+  })
+}
+
+function isShortWord(lexeme: Lexeme): boolean {
+  return lexeme.sv.replace(/^(en|ett|att)\s+/i, '').trim().length < 4
+}
+
 export function generateLessonSession(
   input: GenerateLessonSessionInput,
 ): ExerciseItem[] {
@@ -1041,6 +1193,7 @@ export function generateLessonSession(
     seed = 'svenska-duo-default',
     targetCount,
     lessonStep = 1,
+    soundItems = [],
     language = 'en',
   } = input
 
@@ -1085,6 +1238,32 @@ export function generateLessonSession(
       introLexemes.push(lex)
       session.push(buildIntroExercise(nextId('intro'), lex, rng, language))
     }
+  }
+
+  const level = resolveSessionLevel(targetLexemes.map((l) => l.cefr))
+  const profile = LEVEL_PROFILES[level]
+  if (profile && mode !== 'weak_drill') {
+    // Words above the learner's level would make a wrong option easy to spot.
+    const levelPool = allLexemes.filter((l) => isAtMostLevel(l.cefr, level))
+    return [
+      ...session,
+      ...buildProfileExercises({
+        slots: fitSlots(
+          mode === 'lesson' ? profile.lesson[lessonStep - 1] : profile.review,
+          desiredTotal - session.length,
+        ),
+        lessonStep,
+        targets: shuffledTargets,
+        introLexemes,
+        reviewLexemes: hybridReview,
+        soundItems,
+        distractorPool: levelPool,
+        svLookup,
+        language,
+        rng,
+        nextId,
+      }),
+    ]
   }
 
   // Helper to cycle cleanly through activePool / shuffledTargets

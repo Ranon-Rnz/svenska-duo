@@ -13,8 +13,8 @@
           "sectionId": "sec0",
           "order": 1,
           "cefr": "A0",
-          "title": "Special Vowels (Å, Ä, Ö) & Length",
-          "subtitle": "Long vs short vowels & Nordic letters",
+          "title": "Alphabet, Å Ä Ö & Vowel Length",
+          "subtitle": "Letters, Nordic vowels and long / short sounds",
           "theme": "Alphabet & Vowel Length",
           "accentColor": "purple",
           "guidebook": [
@@ -90,53 +90,106 @@
               "id": "sec0-unit1-node1",
               "unitId": "sec0-unit1",
               "order": 1,
-              "title": "Long vs Short Vowels",
-              "subtitle": "glass, tak, mat, vila, villa",
+              "title": "The Swedish Alphabet",
+              "subtitle": "29 letters, A to Ö",
               "kind": "lesson",
               "xpReward": 15,
               "offsetX": 0,
               "lexemeIds": [
-                "sv-glass",
-                "sv-tak",
-                "sv-mat",
-                "sv-matt",
-                "sv-vila",
-                "sv-villa"
+                "sv-is",
+                "sv-ko",
+                "sv-gris",
+                "sv-bat"
+              ],
+              "soundIds": [
+                "snd-letter-a",
+                "snd-letter-b",
+                "snd-letter-c",
+                "snd-letter-d",
+                "snd-letter-e",
+                "snd-letter-f",
+                "snd-letter-g",
+                "snd-letter-h",
+                "snd-letter-i",
+                "snd-letter-j",
+                "snd-letter-k",
+                "snd-letter-l",
+                "snd-letter-m",
+                "snd-letter-n",
+                "snd-letter-o",
+                "snd-letter-p",
+                "snd-letter-q",
+                "snd-letter-r",
+                "snd-letter-s",
+                "snd-letter-t",
+                "snd-letter-u",
+                "snd-letter-v",
+                "snd-letter-w",
+                "snd-letter-x",
+                "snd-letter-y",
+                "snd-letter-z",
+                "snd-letter-ao",
+                "snd-letter-ae",
+                "snd-letter-oe"
               ]
             },
             {
               "id": "sec0-unit1-node2",
               "unitId": "sec0-unit1",
               "order": 2,
-              "title": "Å, Ä & Ö Vowels",
-              "subtitle": "åka, båt, älg, öga, öra",
+              "title": "Å, Ä & Ö",
+              "subtitle": "båt, älg, öga",
               "kind": "lesson",
               "xpReward": 15,
               "offsetX": -36,
               "lexemeIds": [
-                "sv-aka",
                 "sv-bat",
+                "sv-har-hair",
                 "sv-alg",
+                "sv-rav",
+                "sv-bar-berry",
                 "sv-oga",
                 "sv-ora"
+              ],
+              "soundIds": [
+                "snd-letter-ao",
+                "snd-letter-ae",
+                "snd-letter-oe",
+                "snd-word-baot",
+                "snd-word-haor",
+                "snd-word-aelg",
+                "snd-word-raev",
+                "snd-word-baer",
+                "snd-word-oega",
+                "snd-word-oera"
               ]
             },
             {
               "id": "sec0-unit1-node3",
               "unitId": "sec0-unit1",
               "order": 3,
-              "title": "Vowels Sound Review",
-              "subtitle": "Listening & vowel length",
+              "title": "Long vs Short Vowels",
+              "subtitle": "glas / glass, hal / hall",
               "kind": "review",
               "xpReward": 20,
               "offsetX": 32,
               "lexemeIds": [
-                "sv-glass",
-                "sv-tak",
-                "sv-mat",
-                "sv-aka",
+                "sv-is",
+                "sv-ko",
                 "sv-bat",
-                "sv-oga"
+                "sv-rav",
+                "sv-bar-berry",
+                "sv-ora"
+              ],
+              "soundIds": [
+                "snd-len-hal",
+                "snd-len-hall",
+                "snd-len-glas",
+                "snd-len-glass",
+                "snd-len-tak",
+                "snd-len-tack",
+                "snd-len-mat",
+                "snd-len-matt"
               ]
             },
             {
@@ -144,22 +197,67 @@
               "unitId": "sec0-unit1",
               "order": 4,
               "title": "Unit 0.1 Challenge",
-              "subtitle": "Master Å, Ä, Ö & length",
+              "subtitle": "Letters, Å Ä Ö and vowel length",
               "kind": "chest",
               "xpReward": 30,
               "offsetX": 0,
               "lexemeIds": [
-                "sv-glass",
-                "sv-tak",
-                "sv-mat",
-                "sv-matt",
-                "sv-vila",
-                "sv-villa",
-                "sv-aka",
+                "sv-is",
+                "sv-ko",
+                "sv-gris",
                 "sv-bat",
+                "sv-har-hair",
                 "sv-alg",
+                "sv-rav",
+                "sv-bar-berry",
                 "sv-oga",
                 "sv-ora"
+              ],
+              "soundIds": [
+                "snd-letter-a",
+                "snd-letter-b",
+                "snd-letter-c",
+                "snd-letter-d",
+                "snd-letter-e",
+                "snd-letter-f",
+                "snd-letter-g",
+                "snd-letter-h",
+                "snd-letter-i",
+                "snd-letter-j",
+                "snd-letter-k",
+                "snd-letter-l",
+                "snd-letter-m",
+                "snd-letter-n",
+                "snd-letter-o",
+                "snd-letter-p",
+                "snd-letter-q",
+                "snd-letter-r",
+                "snd-letter-s",
+                "snd-letter-t",
+                "snd-letter-u",
+                "snd-letter-v",
+                "snd-letter-w",
+                "snd-letter-x",
+                "snd-letter-y",
+                "snd-letter-z",
+                "snd-letter-ao",
+                "snd-letter-ae",
+                "snd-letter-oe",
+                "snd-word-baot",
+                "snd-word-haor",
+                "snd-word-aelg",
+                "snd-word-raev",
+                "snd-word-baer",
+                "snd-word-oega",
+                "snd-word-oera",
+                "snd-len-hal",
+                "snd-len-hall",
+                "snd-len-glas",
+                "snd-len-glass",
+                "snd-len-tak",
+                "snd-len-tack",
+                "snd-len-mat",
+                "snd-len-matt"
               ]
             }
           ]
@@ -169,8 +267,8 @@
           "sectionId": "sec0",
           "order": 2,
           "cefr": "A0",
-          "title": "Soft vs Hard Vowels & Clusters",
-          "subtitle": "sj, tj, sk, k, g & lj sounds",
+          "title": "Tricky Sounds & First Sentences",
+          "subtitle": "K, G, SK, SJ, TJ, en / ett and word order",
           "theme": "Consonant Clusters",
           "accentColor": "blue",
           "guidebook": [
@@ -237,6 +335,39 @@
                 "TJ и мягкое K дают чёткий звук /ɕ/ (мягкий «щ» у переднего нёба): tjugo (20), kök.",
                 "В сочетании LJ буква l не произносится — читается просто «й» /j/: ljus (светлый)."
               ]
+            },
+            {
+              "id": "gb-u0-2-3",
+              "title": "En / Ett and the Verb in Second Place",
+              "summary": "Every Swedish noun is either an “en” word or an “ett” word, and the verb is always the second element of a statement.",
+              "ruleBullets": [
+                "Most nouns take en: en ko, en skola. The rest take ett: ett djur, ett öga. Learn the article together with the word.",
+                "Normal order: Jag kör bil. (I drive a car.)",
+                "If another word comes first, the verb still stays second: Idag kör jag bil."
+              ],
+              "examples": [
+                {
+                  "id": "gb-u0-2-ex5",
+                  "sv": "En ko är ett djur.",
+                  "en": "A cow is an animal.",
+                  "audioFile": "sv-djur-c1.mp3",
+                  "ru": "Корова — это животное."
+                },
+                {
+                  "id": "gb-u0-2-ex6",
+                  "sv": "Idag kör jag bil.",
+                  "en": "Today I am driving a car.",
+                  "audioFile": "sv-kora-c2.mp3",
+                  "ru": "Сегодня я еду на машине."
+                }
+              ],
+              "titleRu": "En / ett и глагол на втором месте",
+              "summaryRu": "Каждое шведское существительное относится либо к en, либо к ett, а глагол в утверждении всегда стоит на втором месте.",
+              "ruleBulletsRu": [
+                "Большинство слов идут с en: en ko, en skola. Остальные — с ett: ett djur, ett öga. Учите артикль вместе со словом.",
+                "Обычный порядок: Jag kör bil. (Я вожу машину.)",
+                "Если первым стоит другое слово, глагол всё равно второй: Idag kör jag bil."
+              ]
             }
           ],
           "nodes": [
@@ -244,74 +375,140 @@
               "id": "sec0-unit2-node1",
               "unitId": "sec0-unit2",
               "order": 1,
-              "title": "Soft vs Hard K, G, SK",
-              "subtitle": "kök, gata, gärna, skola, sked",
+              "title": "Hard vs Soft K, G, SK",
+              "subtitle": "ko / kök, gris / get, skola / sked",
               "kind": "lesson",
               "xpReward": 15,
               "offsetX": -28,
               "lexemeIds": [
+                "sv-ko",
+                "sv-gris",
+                "sv-get",
                 "sv-kok",
-                "sv-gata",
-                "sv-garna",
+                "sv-kora",
+                "sv-kyrka",
                 "sv-skola",
-                "sv-sked"
+                "sv-sked",
+                "sv-skinka"
+              ],
+              "soundIds": [
+                "snd-word-ko",
+                "snd-word-koek",
+                "snd-word-koera",
+                "snd-word-kyrka",
+                "snd-word-gris",
+                "snd-word-get",
+                "snd-word-skola",
+                "snd-word-sked",
+                "snd-word-skinka"
               ]
             },
             {
               "id": "sec0-unit2-node2",
               "unitId": "sec0-unit2",
               "order": 2,
-              "title": "SJ, TJ & LJ Clusters",
-              "subtitle": "sju, tjugo, stjärna, ljus, skjorta",
+              "title": "SJ, TJ & Silent D, L, H",
+              "subtitle": "sju, tjej, djur, ljud",
               "kind": "lesson",
               "xpReward": 15,
               "offsetX": 34,
               "lexemeIds": [
                 "sv-sju",
-                "sv-tjugo",
                 "sv-stjarna",
-                "sv-ljus",
-                "sv-skjorta"
+                "sv-sjal",
+                "sv-tjugo",
+                "sv-tjej",
+                "sv-djur",
+                "sv-ljud"
+              ],
+              "soundIds": [
+                "snd-word-sju",
+                "snd-word-sjal",
+                "snd-word-stjaerna",
+                "snd-word-skjorta",
+                "snd-word-tjugo",
+                "snd-word-tjej",
+                "snd-word-djur",
+                "snd-word-ljud",
+                "snd-word-hjaerta"
               ]
             },
             {
               "id": "sec0-unit2-node3",
               "unitId": "sec0-unit2",
               "order": 3,
-              "title": "Clusters Sound Review",
-              "subtitle": "Ear & spelling practice",
+              "title": "En or Ett?",
+              "subtitle": "en ko, ett djur",
               "kind": "review",
               "xpReward": 20,
               "offsetX": -24,
               "lexemeIds": [
+                "sv-ko",
+                "sv-get",
+                "sv-djur",
                 "sv-kok",
-                "sv-garna",
-                "sv-sked",
-                "sv-sju",
-                "sv-tjugo",
-                "sv-stjarna"
+                "sv-bar-berry",
+                "sv-oga",
+                "sv-ljud",
+                "sv-skola",
+                "sv-kyrka"
+              ],
+              "soundIds": [
+                "snd-word-koek",
+                "snd-word-kyrka",
+                "snd-word-get",
+                "snd-word-sju",
+                "snd-word-sjal",
+                "snd-word-stjaerna"
               ]
             },
             {
               "id": "sec0-unit2-node4",
               "unitId": "sec0-unit2",
               "order": 4,
-              "title": "Section A0 Trophy",
-              "subtitle": "Complete reading foundations",
+              "title": "First Sentences",
+              "subtitle": "Verb in second place + A0 check",
               "kind": "chest",
               "xpReward": 30,
               "offsetX": 0,
               "lexemeIds": [
-                "sv-kok",
-                "sv-gata",
-                "sv-garna",
-                "sv-skola",
+                "sv-kora",
                 "sv-sked",
-                "sv-sju",
-                "sv-tjugo",
+                "sv-skinka",
                 "sv-stjarna",
-                "sv-ljus",
-                "sv-skjorta"
+                "sv-ljud",
+                "sv-djur",
+                "sv-tjej",
+                "sv-kyrka",
+                "sv-sju",
+                "sv-tjugo"
+              ],
+              "soundIds": [
+                "snd-word-baot",
+                "snd-word-haor",
+                "snd-word-aelg",
+                "snd-word-raev",
+                "snd-word-baer",
+                "snd-word-oega",
+                "snd-word-oera",
+                "snd-word-ko",
+                "snd-word-koek",
+                "snd-word-koera",
+                "snd-word-kyrka",
+                "snd-word-gris",
+                "snd-word-get",
+                "snd-word-skola",
+                "snd-word-sked",
+                "snd-word-skinka",
+                "snd-word-sju",
+                "snd-word-sjal",
+                "snd-word-stjaerna",
+                "snd-word-skjorta",
+                "snd-word-tjugo",
+                "snd-word-tjej",
+                "snd-word-djur",
+                "snd-word-ljud",
+                "snd-word-hjaerta"
               ]
             }
           ]
@@ -321,303 +518,10 @@
   ],
   "lexemes": [
     {
-      "id": "sv-glass",
-      "sv": "glass",
-      "en": "ice cream",
-      "partOfSpeech": "noun",
-      "gender": "en",
-      "cefr": "A0",
-      "inflections": {
-        "definite": "glassen",
-        "plural": "glassar",
-        "definitePlural": "glassarna",
-        "present": null,
-        "past": null,
-        "supine": null,
-        "imperative": null,
-        "neuter": null,
-        "pluralAdj": null
-      },
-      "ipa": "/ɡlasː/",
-      "frequencyRank": 113,
-      "unitId": "sec0-unit1",
-      "audioFile": "sv-glass.mp3",
-      "distractors": [
-        "ett glas",
-        "kaffe",
-        "ett bröd"
-      ],
-      "chunks": [
-        {
-          "id": "sv-glass-c1",
-          "sv": "Jag vill ha glass idag.",
-          "en": "I want ice cream today.",
-          "audioFile": "sv-glass-c1.mp3"
-        },
-        {
-          "id": "sv-glass-c2",
-          "sv": "God glass smakar sött.",
-          "en": "Good ice cream tastes sweet.",
-          "audioFile": "sv-glass-c2.mp3"
-        }
-      ]
-    },
-    {
-      "id": "sv-tak",
-      "sv": "ett tak",
-      "en": "a roof / ceiling",
-      "partOfSpeech": "noun",
-      "gender": "ett",
-      "cefr": "A0",
-      "inflections": {
-        "definite": "taket",
-        "plural": "tak",
-        "definitePlural": "taken",
-        "present": null,
-        "past": null,
-        "supine": null,
-        "imperative": null,
-        "neuter": null,
-        "pluralAdj": null
-      },
-      "ipa": "/tɑːk/",
-      "frequencyRank": 114,
-      "unitId": "sec0-unit1",
-      "audioFile": "sv-tak.mp3",
-      "distractors": [
-        "tack",
-        "ett hus",
-        "en villa"
-      ],
-      "chunks": [
-        {
-          "id": "sv-tak-c1",
-          "sv": "Huset har ett rött tak.",
-          "en": "The house has a red roof.",
-          "audioFile": "sv-tak-c1.mp3"
-        },
-        {
-          "id": "sv-tak-c2",
-          "sv": "Titta upp mot vårt tak.",
-          "en": "Look up toward our ceiling.",
-          "audioFile": "sv-tak-c2.mp3"
-        }
-      ]
-    },
-    {
-      "id": "sv-mat",
-      "sv": "mat",
-      "en": "food",
-      "partOfSpeech": "noun",
-      "gender": "en",
-      "cefr": "A0",
-      "inflections": {
-        "definite": "maten",
-        "plural": null,
-        "definitePlural": null,
-        "present": null,
-        "past": null,
-        "supine": null,
-        "imperative": null,
-        "neuter": null,
-        "pluralAdj": null
-      },
-      "ipa": "/mɑːt/",
-      "frequencyRank": 115,
-      "unitId": "sec0-unit1",
-      "audioFile": "sv-mat.mp3",
-      "distractors": [
-        "matt",
-        "vatten",
-        "en frukost"
-      ],
-      "chunks": [
-        {
-          "id": "sv-mat-c1",
-          "sv": "Vi lagar god mat ikväll.",
-          "en": "We are cooking good food tonight.",
-          "audioFile": "sv-mat-c1.mp3"
-        },
-        {
-          "id": "sv-mat-c2",
-          "sv": "Varm mat gör mig glad.",
-          "en": "Warm food makes me happy.",
-          "audioFile": "sv-mat-c2.mp3"
-        }
-      ]
-    },
-    {
-      "id": "sv-matt",
-      "sv": "matt",
-      "en": "exhausted / faint",
-      "partOfSpeech": "adjective",
-      "gender": null,
-      "cefr": "A0",
-      "inflections": {
-        "definite": null,
-        "plural": null,
-        "definitePlural": null,
-        "present": null,
-        "past": null,
-        "supine": null,
-        "imperative": null,
-        "neuter": "matt",
-        "pluralAdj": "matta"
-      },
-      "ipa": "/matː/",
-      "frequencyRank": 116,
-      "unitId": "sec0-unit1",
-      "audioFile": "sv-matt.mp3",
-      "distractors": [
-        "mat",
-        "hungrig",
-        "kall"
-      ],
-      "chunks": [
-        {
-          "id": "sv-matt-c1",
-          "sv": "Jag känner mig lite matt.",
-          "en": "I feel a little exhausted.",
-          "audioFile": "sv-matt-c1.mp3"
-        },
-        {
-          "id": "sv-matt-c2",
-          "sv": "Efter resan var han matt.",
-          "en": "After the trip he was exhausted.",
-          "audioFile": "sv-matt-c2.mp3"
-        }
-      ]
-    },
-    {
-      "id": "sv-vila",
-      "sv": "att vila",
-      "en": "to rest",
-      "partOfSpeech": "verb",
-      "gender": null,
-      "cefr": "A0",
-      "inflections": {
-        "definite": null,
-        "plural": null,
-        "definitePlural": null,
-        "present": "vilar",
-        "past": "vilade",
-        "supine": "vilat",
-        "imperative": "vila",
-        "neuter": null,
-        "pluralAdj": null
-      },
-      "ipa": "/ˈviːla/",
-      "frequencyRank": 117,
-      "unitId": "sec0-unit1",
-      "audioFile": "sv-vila.mp3",
-      "distractors": [
-        "en villa",
-        "att sova",
-        "att arbeta"
-      ],
-      "chunks": [
-        {
-          "id": "sv-vila-c1",
-          "sv": "Jag behöver vila en timme.",
-          "en": "I need to rest for an hour.",
-          "audioFile": "sv-vila-c1.mp3"
-        },
-        {
-          "id": "sv-vila-c2",
-          "sv": "Vi vilar hemma på kvällen.",
-          "en": "We rest at home in the evening.",
-          "audioFile": "sv-vila-c2.mp3"
-        }
-      ]
-    },
-    {
-      "id": "sv-villa",
-      "sv": "en villa",
-      "en": "a detached house",
-      "partOfSpeech": "noun",
-      "gender": "en",
-      "cefr": "A0",
-      "inflections": {
-        "definite": "villan",
-        "plural": "villor",
-        "definitePlural": "villorna",
-        "present": null,
-        "past": null,
-        "supine": null,
-        "imperative": null,
-        "neuter": null,
-        "pluralAdj": null
-      },
-      "ipa": "/ˈvɪlːa/",
-      "frequencyRank": 118,
-      "unitId": "sec0-unit1",
-      "audioFile": "sv-villa.mp3",
-      "distractors": [
-        "att vila",
-        "ett hus",
-        "en gata"
-      ],
-      "chunks": [
-        {
-          "id": "sv-villa-c1",
-          "sv": "De bor i en vit villa.",
-          "en": "They live in a white detached house.",
-          "audioFile": "sv-villa-c1.mp3"
-        },
-        {
-          "id": "sv-villa-c2",
-          "sv": "Villan ligger vid en skola.",
-          "en": "The house is next to a school.",
-          "audioFile": "sv-villa-c2.mp3"
-        }
-      ]
-    },
-    {
-      "id": "sv-aka",
-      "sv": "att åka",
-      "en": "to travel / go by vehicle",
-      "partOfSpeech": "verb",
-      "gender": null,
-      "cefr": "A0",
-      "inflections": {
-        "definite": null,
-        "plural": null,
-        "definitePlural": null,
-        "present": "åker",
-        "past": "åkte",
-        "supine": "åkt",
-        "imperative": "åk",
-        "neuter": null,
-        "pluralAdj": null
-      },
-      "ipa": "/ˈoːka/",
-      "frequencyRank": 119,
-      "unitId": "sec0-unit1",
-      "audioFile": "sv-aka.mp3",
-      "distractors": [
-        "att gå",
-        "att komma",
-        "att bo"
-      ],
-      "chunks": [
-        {
-          "id": "sv-aka-c1",
-          "sv": "Vi åker båt till ön.",
-          "en": "We travel by boat to the island.",
-          "audioFile": "sv-aka-c1.mp3"
-        },
-        {
-          "id": "sv-aka-c2",
-          "sv": "Imorgon åker jag till Malmö.",
-          "en": "Tomorrow I am going to Malmö.",
-          "audioFile": "sv-aka-c2.mp3"
-        }
-      ]
-    },
-    {
       "id": "sv-bat",
       "sv": "en båt",
       "en": "a boat",
+      "ru": "лодка",
       "partOfSpeech": "noun",
       "gender": "en",
       "cefr": "A0",
@@ -637,22 +541,24 @@
       "unitId": "sec0-unit1",
       "audioFile": "sv-bat.mp3",
       "distractors": [
-        "att åka",
-        "ett hus",
-        "en gata"
+        "en räv",
+        "ett hår",
+        "en sked"
       ],
       "chunks": [
         {
           "id": "sv-bat-c1",
-          "sv": "En blå båt glider fram.",
-          "en": "A blue boat glides forward.",
-          "audioFile": "sv-bat-c1.mp3"
+          "sv": "Jag har en båt.",
+          "en": "I have a boat.",
+          "ru": "У меня есть лодка.",
+          "audioFile": "sv-bat-c1-v2.mp3"
         },
         {
           "id": "sv-bat-c2",
-          "sv": "Båten väntar vid bryggan.",
-          "en": "The boat is waiting at the dock.",
-          "audioFile": "sv-bat-c2.mp3"
+          "sv": "Båten är blå.",
+          "en": "The boat is blue.",
+          "ru": "Лодка синяя.",
+          "audioFile": "sv-bat-c2-v2.mp3"
         }
       ]
     },
@@ -660,6 +566,7 @@
       "id": "sv-alg",
       "sv": "en älg",
       "en": "a moose",
+      "ru": "лось",
       "partOfSpeech": "noun",
       "gender": "en",
       "cefr": "A0",
@@ -679,22 +586,24 @@
       "unitId": "sec0-unit1",
       "audioFile": "sv-alg.mp3",
       "distractors": [
-        "ett ägg",
-        "en hund",
-        "en katt"
+        "en räv",
+        "en gris",
+        "en ko"
       ],
       "chunks": [
         {
           "id": "sv-alg-c1",
           "sv": "En stor älg står i skogen.",
           "en": "A big moose stands in the forest.",
+          "ru": "Большой лось стоит в лесу.",
           "audioFile": "sv-alg-c1.mp3"
         },
         {
           "id": "sv-alg-c2",
-          "sv": "Såg du älgen igår kväll?",
-          "en": "Did you see the moose last night?",
-          "audioFile": "sv-alg-c2.mp3"
+          "sv": "Ser du en älg?",
+          "en": "Do you see a moose?",
+          "ru": "Ты видишь лося?",
+          "audioFile": "sv-alg-c2-v2.mp3"
         }
       ]
     },
@@ -702,6 +611,7 @@
       "id": "sv-oga",
       "sv": "ett öga",
       "en": "an eye",
+      "ru": "глаз",
       "partOfSpeech": "noun",
       "gender": "ett",
       "cefr": "A0",
@@ -722,21 +632,23 @@
       "audioFile": "sv-oga.mp3",
       "distractors": [
         "ett öra",
-        "ett år",
-        "ett äpple"
+        "ett hår",
+        "ett kök"
       ],
       "chunks": [
         {
           "id": "sv-oga-c1",
-          "sv": "Hon blinkar med ett öga.",
-          "en": "She blinks with one eye.",
-          "audioFile": "sv-oga-c1.mp3"
+          "sv": "Jag har ett blått öga.",
+          "en": "I have one blue eye.",
+          "ru": "У меня один голубой глаз.",
+          "audioFile": "sv-oga-c1-v2.mp3"
         },
         {
           "id": "sv-oga-c2",
-          "sv": "Barnets öga är klarblått.",
-          "en": "The child's eye is bright blue.",
-          "audioFile": "sv-oga-c2.mp3"
+          "sv": "Ett öga är litet.",
+          "en": "An eye is small.",
+          "ru": "Глаз маленький.",
+          "audioFile": "sv-oga-c2-v2.mp3"
         }
       ]
     },
@@ -744,6 +656,7 @@
       "id": "sv-ora",
       "sv": "ett öra",
       "en": "an ear",
+      "ru": "ухо",
       "partOfSpeech": "noun",
       "gender": "ett",
       "cefr": "A0",
@@ -764,21 +677,23 @@
       "audioFile": "sv-ora.mp3",
       "distractors": [
         "ett öga",
-        "att höra",
-        "ett namn"
+        "ett hår",
+        "ett bär"
       ],
       "chunks": [
         {
           "id": "sv-ora-c1",
           "sv": "Hunden har ett mjukt öra.",
           "en": "The dog has a soft ear.",
+          "ru": "У собаки мягкое ухо.",
           "audioFile": "sv-ora-c1.mp3"
         },
         {
           "id": "sv-ora-c2",
-          "sv": "Han viskar i mitt öra.",
-          "en": "He whispers in my ear.",
-          "audioFile": "sv-ora-c2.mp3"
+          "sv": "Mitt öra är kallt.",
+          "en": "My ear is cold.",
+          "ru": "Моё ухо холодное.",
+          "audioFile": "sv-ora-c2-v2.mp3"
         }
       ]
     },
@@ -786,6 +701,7 @@
       "id": "sv-kok",
       "sv": "ett kök",
       "en": "a kitchen",
+      "ru": "кухня",
       "partOfSpeech": "noun",
       "gender": "ett",
       "cefr": "A0",
@@ -805,106 +721,24 @@
       "unitId": "sec0-unit2",
       "audioFile": "sv-kok.mp3",
       "distractors": [
-        "kaffe",
-        "kött",
-        "ett hus"
+        "en kyrka",
+        "en skola",
+        "ett öga"
       ],
       "chunks": [
         {
           "id": "sv-kok-c1",
           "sv": "Vi har ett ljust kök.",
           "en": "We have a bright kitchen.",
+          "ru": "У нас светлая кухня.",
           "audioFile": "sv-kok-c1.mp3"
         },
         {
           "id": "sv-kok-c2",
-          "sv": "Kaffet står inne i köket.",
-          "en": "The coffee is inside the kitchen.",
-          "audioFile": "sv-kok-c2.mp3"
-        }
-      ]
-    },
-    {
-      "id": "sv-gata",
-      "sv": "en gata",
-      "en": "a street",
-      "partOfSpeech": "noun",
-      "gender": "en",
-      "cefr": "A0",
-      "inflections": {
-        "definite": "gatan",
-        "plural": "gator",
-        "definitePlural": "gatorna",
-        "present": null,
-        "past": null,
-        "supine": null,
-        "imperative": null,
-        "neuter": null,
-        "pluralAdj": null
-      },
-      "ipa": "/ˈɡɑːta/",
-      "frequencyRank": 125,
-      "unitId": "sec0-unit2",
-      "audioFile": "sv-gata.mp3",
-      "distractors": [
-        "en skola",
-        "gärna",
-        "en villa"
-      ],
-      "chunks": [
-        {
-          "id": "sv-gata-c1",
-          "sv": "De går längs en lugn gata.",
-          "en": "They walk along a quiet street.",
-          "audioFile": "sv-gata-c1.mp3"
-        },
-        {
-          "id": "sv-gata-c2",
-          "sv": "Vår gata ligger i centrum.",
-          "en": "Our street is in the center.",
-          "audioFile": "sv-gata-c2.mp3"
-        }
-      ]
-    },
-    {
-      "id": "sv-garna",
-      "sv": "gärna",
-      "en": "gladly / willingly",
-      "partOfSpeech": "adverb",
-      "gender": null,
-      "cefr": "A0",
-      "inflections": {
-        "definite": null,
-        "plural": null,
-        "definitePlural": null,
-        "present": null,
-        "past": null,
-        "supine": null,
-        "imperative": null,
-        "neuter": null,
-        "pluralAdj": null
-      },
-      "ipa": "/ˈjæːɳa/",
-      "frequencyRank": 126,
-      "unitId": "sec0-unit2",
-      "audioFile": "sv-garna.mp3",
-      "distractors": [
-        "en stjärna",
-        "alltid",
-        "ofta"
-      ],
-      "chunks": [
-        {
-          "id": "sv-garna-c1",
-          "sv": "Jag dricker gärna en kopp te.",
-          "en": "I would gladly drink a cup of tea.",
-          "audioFile": "sv-garna-c1.mp3"
-        },
-        {
-          "id": "sv-garna-c2",
-          "sv": "Hon hjälper gärna sina vänner.",
-          "en": "She gladly helps her friends.",
-          "audioFile": "sv-garna-c2.mp3"
+          "sv": "Mitt kök är litet.",
+          "en": "My kitchen is small.",
+          "ru": "Моя кухня маленькая.",
+          "audioFile": "sv-kok-c2-v2.mp3"
         }
       ]
     },
@@ -912,6 +746,7 @@
       "id": "sv-skola",
       "sv": "en skola",
       "en": "a school",
+      "ru": "школа",
       "partOfSpeech": "noun",
       "gender": "en",
       "cefr": "A0",
@@ -931,21 +766,23 @@
       "unitId": "sec0-unit2",
       "audioFile": "sv-skola.mp3",
       "distractors": [
-        "en sked",
-        "en gata",
-        "en bok"
+        "en kyrka",
+        "ett kök",
+        "en sked"
       ],
       "chunks": [
         {
           "id": "sv-skola-c1",
-          "sv": "Barnen går till en skola.",
-          "en": "The children go to a school.",
-          "audioFile": "sv-skola-c1.mp3"
+          "sv": "Det är en skola.",
+          "en": "It is a school.",
+          "ru": "Это школа.",
+          "audioFile": "sv-skola-c1-v2.mp3"
         },
         {
           "id": "sv-skola-c2",
           "sv": "Skolan börjar klockan åtta.",
           "en": "School starts at eight o'clock.",
+          "ru": "Школа начинается в восемь часов.",
           "audioFile": "sv-skola-c2.mp3"
         }
       ]
@@ -954,6 +791,7 @@
       "id": "sv-sked",
       "sv": "en sked",
       "en": "a spoon",
+      "ru": "ложка",
       "partOfSpeech": "noun",
       "gender": "en",
       "cefr": "A0",
@@ -973,22 +811,24 @@
       "unitId": "sec0-unit2",
       "audioFile": "sv-sked.mp3",
       "distractors": [
-        "en skola",
-        "en kopp",
-        "ett glas"
+        "en skinka",
+        "en sjal",
+        "en skola"
       ],
       "chunks": [
         {
           "id": "sv-sked-c1",
-          "sv": "Jag äter soppan med en sked.",
-          "en": "I eat the soup with a spoon.",
-          "audioFile": "sv-sked-c1.mp3"
+          "sv": "Jag har en sked.",
+          "en": "I have a spoon.",
+          "ru": "У меня есть ложка.",
+          "audioFile": "sv-sked-c1-v2.mp3"
         },
         {
           "id": "sv-sked-c2",
-          "sv": "Lägg skeden bredvid koppen.",
-          "en": "Put the spoon beside the cup.",
-          "audioFile": "sv-sked-c2.mp3"
+          "sv": "Nu tar jag en sked.",
+          "en": "Now I take a spoon.",
+          "ru": "Сейчас я беру ложку.",
+          "audioFile": "sv-sked-c2-v2.mp3"
         }
       ]
     },
@@ -996,6 +836,7 @@
       "id": "sv-sju",
       "sv": "sju",
       "en": "seven",
+      "ru": "семь",
       "partOfSpeech": "numeral",
       "gender": null,
       "cefr": "A0",
@@ -1016,21 +857,23 @@
       "audioFile": "sv-sju.mp3",
       "distractors": [
         "tjugo",
-        "en skjorta",
-        "en timme"
+        "tio",
+        "tre"
       ],
       "chunks": [
         {
           "id": "sv-sju-c1",
           "sv": "En vecka har sju dagar.",
           "en": "A week has seven days.",
+          "ru": "В неделе семь дней.",
           "audioFile": "sv-sju-c1.mp3"
         },
         {
           "id": "sv-sju-c2",
-          "sv": "Frukosten serveras klockan sju.",
-          "en": "Breakfast is served at seven o'clock.",
-          "audioFile": "sv-sju-c2.mp3"
+          "sv": "Klockan är sju.",
+          "en": "It is seven o'clock.",
+          "ru": "Сейчас семь часов.",
+          "audioFile": "sv-sju-c2-v2.mp3"
         }
       ]
     },
@@ -1038,6 +881,7 @@
       "id": "sv-tjugo",
       "sv": "tjugo",
       "en": "twenty",
+      "ru": "двадцать",
       "partOfSpeech": "numeral",
       "gender": null,
       "cefr": "A0",
@@ -1058,20 +902,22 @@
       "audioFile": "sv-tjugo.mp3",
       "distractors": [
         "sju",
-        "en dag",
-        "en månad"
+        "tolv",
+        "hundra"
       ],
       "chunks": [
         {
           "id": "sv-tjugo-c1",
-          "sv": "Jag har tjugo nya böcker.",
-          "en": "I have twenty new books.",
-          "audioFile": "sv-tjugo-c1.mp3"
+          "sv": "Jag är tjugo år.",
+          "en": "I am twenty years old.",
+          "ru": "Мне двадцать лет.",
+          "audioFile": "sv-tjugo-c1-v2.mp3"
         },
         {
           "id": "sv-tjugo-c2",
           "sv": "Vi väntar i tjugo minuter.",
           "en": "We wait for twenty minutes.",
+          "ru": "Мы ждём двадцать минут.",
           "audioFile": "sv-tjugo-c2.mp3"
         }
       ]
@@ -1080,6 +926,7 @@
       "id": "sv-stjarna",
       "sv": "en stjärna",
       "en": "a star",
+      "ru": "звезда",
       "partOfSpeech": "noun",
       "gender": "en",
       "cefr": "A0",
@@ -1099,78 +946,39 @@
       "unitId": "sec0-unit2",
       "audioFile": "sv-stjarna.mp3",
       "distractors": [
-        "gärna",
-        "ljus",
-        "en natt"
+        "en sjal",
+        "en tjej",
+        "en räv"
       ],
       "chunks": [
         {
           "id": "sv-stjarna-c1",
-          "sv": "En klar stjärna lyser ikväll.",
-          "en": "A bright star shines tonight.",
-          "audioFile": "sv-stjarna-c1.mp3"
+          "sv": "Jag ser en stjärna.",
+          "en": "I see a star.",
+          "ru": "Я вижу звезду.",
+          "audioFile": "sv-stjarna-c1-v2.mp3"
         },
         {
           "id": "sv-stjarna-c2",
-          "sv": "Stjärnan syns på mörk himmel.",
-          "en": "The star is visible in the dark sky.",
-          "audioFile": "sv-stjarna-c2.mp3"
+          "sv": "Ikväll ser vi en stjärna.",
+          "en": "Tonight we see a star.",
+          "ru": "Сегодня вечером мы видим звезду.",
+          "audioFile": "sv-stjarna-c2-v2.mp3"
         }
       ]
     },
     {
-      "id": "sv-ljus",
-      "sv": "ljus",
-      "en": "bright / light",
-      "partOfSpeech": "adjective",
-      "gender": null,
-      "cefr": "A0",
-      "inflections": {
-        "definite": null,
-        "plural": null,
-        "definitePlural": null,
-        "present": null,
-        "past": null,
-        "supine": null,
-        "imperative": null,
-        "neuter": "ljust",
-        "pluralAdj": "ljusa"
-      },
-      "ipa": "/jʉːs/",
-      "frequencyRank": 132,
-      "unitId": "sec0-unit2",
-      "audioFile": "sv-ljus.mp3",
-      "distractors": [
-        "ny",
-        "stor",
-        "varm"
-      ],
-      "chunks": [
-        {
-          "id": "sv-ljus-c1",
-          "sv": "Sommaren i Sverige är ljus.",
-          "en": "Summer in Sweden is bright.",
-          "audioFile": "sv-ljus-c1.mp3"
-        },
-        {
-          "id": "sv-ljus-c2",
-          "sv": "Vi sitter i ett ljust rum.",
-          "en": "We are sitting in a bright room.",
-          "audioFile": "sv-ljus-c2.mp3"
-        }
-      ]
-    },
-    {
-      "id": "sv-skjorta",
-      "sv": "en skjorta",
-      "en": "a shirt",
+      "id": "sv-is",
+      "sv": "en is",
+      "en": "ice",
+      "ru": "лёд",
       "partOfSpeech": "noun",
       "gender": "en",
       "cefr": "A0",
       "inflections": {
-        "definite": "skjortan",
-        "plural": "skjortor",
-        "definitePlural": "skjortorna",
+        "definite": "isen",
+        "plural": "isar",
+        "definitePlural": "isarna",
         "present": null,
         "past": null,
         "supine": null,
@@ -1178,27 +986,614 @@
         "neuter": null,
         "pluralAdj": null
       },
-      "ipa": "/ˈɧʊʈːa/",
-      "frequencyRank": 133,
-      "unitId": "sec0-unit2",
-      "audioFile": "sv-skjorta.mp3",
+      "ipa": "/iːs/",
+      "frequencyRank": 134,
+      "unitId": "sec0-unit1",
+      "audioFile": "sv-is.mp3",
       "distractors": [
-        "en sked",
-        "sju",
+        "en ko",
+        "en gris",
+        "en båt"
+      ],
+      "chunks": [
+        {
+          "id": "sv-is-c1",
+          "sv": "Isen är kall.",
+          "en": "The ice is cold.",
+          "ru": "Лёд холодный.",
+          "audioFile": "sv-is-c1.mp3"
+        },
+        {
+          "id": "sv-is-c2",
+          "sv": "Jag vill ha is.",
+          "en": "I want ice.",
+          "ru": "Я хочу лёд.",
+          "audioFile": "sv-is-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-ko",
+      "sv": "en ko",
+      "en": "a cow",
+      "ru": "корова",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A0",
+      "inflections": {
+        "definite": "kon",
+        "plural": "kor",
+        "definitePlural": "korna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/kuː/",
+      "frequencyRank": 135,
+      "unitId": "sec0-unit1",
+      "audioFile": "sv-ko.mp3",
+      "distractors": [
+        "en gris",
+        "en räv",
+        "en älg"
+      ],
+      "chunks": [
+        {
+          "id": "sv-ko-c1",
+          "sv": "Det är en ko.",
+          "en": "It is a cow.",
+          "ru": "Это корова.",
+          "audioFile": "sv-ko-c1.mp3"
+        },
+        {
+          "id": "sv-ko-c2",
+          "sv": "Kon äter gräs.",
+          "en": "The cow eats grass.",
+          "ru": "Корова ест траву.",
+          "audioFile": "sv-ko-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-gris",
+      "sv": "en gris",
+      "en": "a pig",
+      "ru": "свинья",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A0",
+      "inflections": {
+        "definite": "grisen",
+        "plural": "grisar",
+        "definitePlural": "grisarna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ɡriːs/",
+      "frequencyRank": 136,
+      "unitId": "sec0-unit1",
+      "audioFile": "sv-gris.mp3",
+      "distractors": [
+        "en ko",
+        "en get",
+        "en räv"
+      ],
+      "chunks": [
+        {
+          "id": "sv-gris-c1",
+          "sv": "Det är en gris.",
+          "en": "It is a pig.",
+          "ru": "Это свинья.",
+          "audioFile": "sv-gris-c1.mp3"
+        },
+        {
+          "id": "sv-gris-c2",
+          "sv": "Grisen är rosa.",
+          "en": "The pig is pink.",
+          "ru": "Свинья розовая.",
+          "audioFile": "sv-gris-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-har-hair",
+      "sv": "ett hår",
+      "en": "hair",
+      "ru": "волосы",
+      "partOfSpeech": "noun",
+      "gender": "ett",
+      "cefr": "A0",
+      "inflections": {
+        "definite": "håret",
+        "plural": "hår",
+        "definitePlural": "håren",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/hoːr/",
+      "frequencyRank": 137,
+      "unitId": "sec0-unit1",
+      "audioFile": "sv-har-hair.mp3",
+      "distractors": [
+        "ett öga",
+        "ett öra",
+        "ett bär"
+      ],
+      "chunks": [
+        {
+          "id": "sv-har-hair-c1",
+          "sv": "Hon har långt hår.",
+          "en": "She has long hair.",
+          "ru": "У неё длинные волосы.",
+          "audioFile": "sv-har-hair-c1.mp3"
+        },
+        {
+          "id": "sv-har-hair-c2",
+          "sv": "Mitt hår är svart.",
+          "en": "My hair is black.",
+          "ru": "Мои волосы чёрные.",
+          "audioFile": "sv-har-hair-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-bar-berry",
+      "sv": "ett bär",
+      "en": "a berry",
+      "ru": "ягода",
+      "partOfSpeech": "noun",
+      "gender": "ett",
+      "cefr": "A0",
+      "inflections": {
+        "definite": "bäret",
+        "plural": "bär",
+        "definitePlural": "bären",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/bæːr/",
+      "frequencyRank": 138,
+      "unitId": "sec0-unit1",
+      "audioFile": "sv-bar-berry.mp3",
+      "distractors": [
+        "ett hår",
+        "ett öra",
+        "en skinka"
+      ],
+      "chunks": [
+        {
+          "id": "sv-bar-berry-c1",
+          "sv": "Jag äter ett bär.",
+          "en": "I am eating a berry.",
+          "ru": "Я ем ягоду.",
+          "audioFile": "sv-bar-berry-c1.mp3"
+        },
+        {
+          "id": "sv-bar-berry-c2",
+          "sv": "Bäret är rött.",
+          "en": "The berry is red.",
+          "ru": "Ягода красная.",
+          "audioFile": "sv-bar-berry-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-rav",
+      "sv": "en räv",
+      "en": "a fox",
+      "ru": "лиса",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A0",
+      "inflections": {
+        "definite": "räven",
+        "plural": "rävar",
+        "definitePlural": "rävarna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/rɛːv/",
+      "frequencyRank": 139,
+      "unitId": "sec0-unit1",
+      "audioFile": "sv-rav.mp3",
+      "distractors": [
+        "en älg",
+        "en gris",
+        "en get"
+      ],
+      "chunks": [
+        {
+          "id": "sv-rav-c1",
+          "sv": "Jag ser en räv.",
+          "en": "I see a fox.",
+          "ru": "Я вижу лису.",
+          "audioFile": "sv-rav-c1.mp3"
+        },
+        {
+          "id": "sv-rav-c2",
+          "sv": "Räven är röd.",
+          "en": "The fox is red.",
+          "ru": "Лиса рыжая.",
+          "audioFile": "sv-rav-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-get",
+      "sv": "en get",
+      "en": "a goat",
+      "ru": "коза",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A0",
+      "inflections": {
+        "definite": "geten",
+        "plural": "getter",
+        "definitePlural": "getterna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/jeːt/",
+      "frequencyRank": 140,
+      "unitId": "sec0-unit2",
+      "audioFile": "sv-get.mp3",
+      "distractors": [
+        "en ko",
+        "en gris",
+        "en älg"
+      ],
+      "chunks": [
+        {
+          "id": "sv-get-c1",
+          "sv": "Det är en get.",
+          "en": "It is a goat.",
+          "ru": "Это коза.",
+          "audioFile": "sv-get-c1.mp3"
+        },
+        {
+          "id": "sv-get-c2",
+          "sv": "Geten är vit.",
+          "en": "The goat is white.",
+          "ru": "Коза белая.",
+          "audioFile": "sv-get-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-kora",
+      "sv": "att köra",
+      "en": "to drive",
+      "ru": "водить машину",
+      "partOfSpeech": "verb",
+      "gender": null,
+      "cefr": "A0",
+      "inflections": {
+        "definite": null,
+        "plural": null,
+        "definitePlural": null,
+        "present": "kör",
+        "past": "körde",
+        "supine": "kört",
+        "imperative": "kör",
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈɕøːra/",
+      "frequencyRank": 141,
+      "unitId": "sec0-unit2",
+      "audioFile": "sv-kora.mp3",
+      "distractors": [
+        "att gå",
+        "att äta",
+        "att sova"
+      ],
+      "chunks": [
+        {
+          "id": "sv-kora-c1",
+          "sv": "Jag kör bil.",
+          "en": "I drive a car.",
+          "ru": "Я вожу машину.",
+          "audioFile": "sv-kora-c1.mp3"
+        },
+        {
+          "id": "sv-kora-c2",
+          "sv": "Idag kör jag bil.",
+          "en": "Today I am driving a car.",
+          "ru": "Сегодня я еду на машине.",
+          "audioFile": "sv-kora-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-kyrka",
+      "sv": "en kyrka",
+      "en": "a church",
+      "ru": "церковь",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A0",
+      "inflections": {
+        "definite": "kyrkan",
+        "plural": "kyrkor",
+        "definitePlural": "kyrkorna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈɕʏrːka/",
+      "frequencyRank": 142,
+      "unitId": "sec0-unit2",
+      "audioFile": "sv-kyrka.mp3",
+      "distractors": [
+        "en skola",
+        "ett kök",
         "en stjärna"
       ],
       "chunks": [
         {
-          "id": "sv-skjorta-c1",
-          "sv": "Han köper en vit skjorta.",
-          "en": "He buys a white shirt.",
-          "audioFile": "sv-skjorta-c1.mp3"
+          "id": "sv-kyrka-c1",
+          "sv": "Det är en gammal kyrka.",
+          "en": "It is an old church.",
+          "ru": "Это старая церковь.",
+          "audioFile": "sv-kyrka-c1.mp3"
         },
         {
-          "id": "sv-skjorta-c2",
-          "sv": "Den nya skjortan är skön.",
-          "en": "The new shirt is comfortable.",
-          "audioFile": "sv-skjorta-c2.mp3"
+          "id": "sv-kyrka-c2",
+          "sv": "Kyrkan är vit.",
+          "en": "The church is white.",
+          "ru": "Церковь белая.",
+          "audioFile": "sv-kyrka-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-skinka",
+      "sv": "en skinka",
+      "en": "a ham",
+      "ru": "ветчина",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A0",
+      "inflections": {
+        "definite": "skinkan",
+        "plural": "skinkor",
+        "definitePlural": "skinkorna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ˈɧɪŋːka/",
+      "frequencyRank": 143,
+      "unitId": "sec0-unit2",
+      "audioFile": "sv-skinka.mp3",
+      "distractors": [
+        "ett bär",
+        "en sked",
+        "en is"
+      ],
+      "chunks": [
+        {
+          "id": "sv-skinka-c1",
+          "sv": "Jag äter skinka.",
+          "en": "I eat ham.",
+          "ru": "Я ем ветчину.",
+          "audioFile": "sv-skinka-c1.mp3"
+        },
+        {
+          "id": "sv-skinka-c2",
+          "sv": "Nu äter vi skinka.",
+          "en": "Now we are eating ham.",
+          "ru": "Сейчас мы едим ветчину.",
+          "audioFile": "sv-skinka-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-sjal",
+      "sv": "en sjal",
+      "en": "a shawl",
+      "ru": "шаль",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A0",
+      "inflections": {
+        "definite": "sjalen",
+        "plural": "sjalar",
+        "definitePlural": "sjalarna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ɧɑːl/",
+      "frequencyRank": 144,
+      "unitId": "sec0-unit2",
+      "audioFile": "sv-sjal.mp3",
+      "distractors": [
+        "en sked",
+        "en stjärna",
+        "ett hår"
+      ],
+      "chunks": [
+        {
+          "id": "sv-sjal-c1",
+          "sv": "Hon har en röd sjal.",
+          "en": "She has a red shawl.",
+          "ru": "У неё красная шаль.",
+          "audioFile": "sv-sjal-c1.mp3"
+        },
+        {
+          "id": "sv-sjal-c2",
+          "sv": "Sjalen är varm.",
+          "en": "The shawl is warm.",
+          "ru": "Шаль тёплая.",
+          "audioFile": "sv-sjal-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-tjej",
+      "sv": "en tjej",
+      "en": "a girl",
+      "ru": "девушка",
+      "partOfSpeech": "noun",
+      "gender": "en",
+      "cefr": "A0",
+      "inflections": {
+        "definite": "tjejen",
+        "plural": "tjejer",
+        "definitePlural": "tjejerna",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/ɕɛjː/",
+      "frequencyRank": 145,
+      "unitId": "sec0-unit2",
+      "audioFile": "sv-tjej.mp3",
+      "distractors": [
+        "en ko",
+        "en skola",
+        "en sjal"
+      ],
+      "chunks": [
+        {
+          "id": "sv-tjej-c1",
+          "sv": "En tjej läser en bok.",
+          "en": "A girl is reading a book.",
+          "ru": "Девушка читает книгу.",
+          "audioFile": "sv-tjej-c1.mp3"
+        },
+        {
+          "id": "sv-tjej-c2",
+          "sv": "Tjejen är glad.",
+          "en": "The girl is happy.",
+          "ru": "Девушка рада.",
+          "audioFile": "sv-tjej-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-djur",
+      "sv": "ett djur",
+      "en": "an animal",
+      "ru": "животное",
+      "partOfSpeech": "noun",
+      "gender": "ett",
+      "cefr": "A0",
+      "inflections": {
+        "definite": "djuret",
+        "plural": "djur",
+        "definitePlural": "djuren",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/jʉːr/",
+      "frequencyRank": 146,
+      "unitId": "sec0-unit2",
+      "audioFile": "sv-djur.mp3",
+      "distractors": [
+        "ett ljud",
+        "ett hår",
+        "ett kök"
+      ],
+      "chunks": [
+        {
+          "id": "sv-djur-c1",
+          "sv": "En ko är ett djur.",
+          "en": "A cow is an animal.",
+          "ru": "Корова — это животное.",
+          "audioFile": "sv-djur-c1.mp3"
+        },
+        {
+          "id": "sv-djur-c2",
+          "sv": "Jag ser ett djur.",
+          "en": "I see an animal.",
+          "ru": "Я вижу животное.",
+          "audioFile": "sv-djur-c2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "sv-ljud",
+      "sv": "ett ljud",
+      "en": "a sound",
+      "ru": "звук",
+      "partOfSpeech": "noun",
+      "gender": "ett",
+      "cefr": "A0",
+      "inflections": {
+        "definite": "ljudet",
+        "plural": "ljud",
+        "definitePlural": "ljuden",
+        "present": null,
+        "past": null,
+        "supine": null,
+        "imperative": null,
+        "neuter": null,
+        "pluralAdj": null
+      },
+      "ipa": "/jʉːd/",
+      "frequencyRank": 147,
+      "unitId": "sec0-unit2",
+      "audioFile": "sv-ljud.mp3",
+      "distractors": [
+        "ett djur",
+        "ett öra",
+        "ett kök"
+      ],
+      "chunks": [
+        {
+          "id": "sv-ljud-c1",
+          "sv": "Jag hör ett ljud.",
+          "en": "I hear a sound.",
+          "ru": "Я слышу звук.",
+          "audioFile": "sv-ljud-c1.mp3"
+        },
+        {
+          "id": "sv-ljud-c2",
+          "sv": "Nu hör jag ett ljud.",
+          "en": "Now I hear a sound.",
+          "ru": "Сейчас я слышу звук.",
+          "audioFile": "sv-ljud-c2.mp3"
         }
       ]
     }
@@ -1259,6 +1654,861 @@
       "ipaB": "/ɕøːt/",
       "enB": "howled",
       "audioB": "mp-tjot.mp3"
+    }
+  ],
+  "soundItems": [
+    {
+      "id": "snd-letter-a",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "A",
+      "audioFile": "letter-a.mp3",
+      "confusables": [
+        "Å",
+        "Ä",
+        "E"
+      ]
+    },
+    {
+      "id": "snd-letter-b",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "B",
+      "audioFile": "letter-b.mp3",
+      "confusables": [
+        "P",
+        "D",
+        "V"
+      ]
+    },
+    {
+      "id": "snd-letter-c",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "C",
+      "audioFile": "letter-c.mp3",
+      "confusables": [
+        "S",
+        "E",
+        "Z"
+      ]
+    },
+    {
+      "id": "snd-letter-d",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "D",
+      "audioFile": "letter-d.mp3",
+      "confusables": [
+        "T",
+        "B",
+        "G"
+      ]
+    },
+    {
+      "id": "snd-letter-e",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "E",
+      "audioFile": "letter-e.mp3",
+      "confusables": [
+        "Ä",
+        "I",
+        "A"
+      ]
+    },
+    {
+      "id": "snd-letter-f",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "F",
+      "audioFile": "letter-f.mp3",
+      "confusables": [
+        "S",
+        "V",
+        "H"
+      ]
+    },
+    {
+      "id": "snd-letter-g",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "G",
+      "audioFile": "letter-g.mp3",
+      "confusables": [
+        "J",
+        "K",
+        "D"
+      ]
+    },
+    {
+      "id": "snd-letter-h",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "H",
+      "audioFile": "letter-h.mp3",
+      "confusables": [
+        "Å",
+        "K",
+        "F"
+      ]
+    },
+    {
+      "id": "snd-letter-i",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "I",
+      "audioFile": "letter-i.mp3",
+      "confusables": [
+        "E",
+        "Y",
+        "J"
+      ]
+    },
+    {
+      "id": "snd-letter-j",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "J",
+      "audioFile": "letter-j.mp3",
+      "confusables": [
+        "G",
+        "I",
+        "Y"
+      ]
+    },
+    {
+      "id": "snd-letter-k",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "K",
+      "audioFile": "letter-k.mp3",
+      "confusables": [
+        "Q",
+        "G",
+        "H"
+      ]
+    },
+    {
+      "id": "snd-letter-l",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "L",
+      "audioFile": "letter-l.mp3",
+      "confusables": [
+        "N",
+        "M",
+        "R"
+      ]
+    },
+    {
+      "id": "snd-letter-m",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "M",
+      "audioFile": "letter-m.mp3",
+      "confusables": [
+        "N",
+        "L",
+        "B"
+      ]
+    },
+    {
+      "id": "snd-letter-n",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "N",
+      "audioFile": "letter-n.mp3",
+      "confusables": [
+        "M",
+        "L",
+        "R"
+      ]
+    },
+    {
+      "id": "snd-letter-o",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "O",
+      "audioFile": "letter-o.mp3",
+      "confusables": [
+        "U",
+        "Å",
+        "Ö"
+      ]
+    },
+    {
+      "id": "snd-letter-p",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "P",
+      "audioFile": "letter-p.mp3",
+      "confusables": [
+        "B",
+        "T",
+        "D"
+      ]
+    },
+    {
+      "id": "snd-letter-q",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "Q",
+      "audioFile": "letter-q.mp3",
+      "confusables": [
+        "K",
+        "U",
+        "O"
+      ]
+    },
+    {
+      "id": "snd-letter-r",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "R",
+      "audioFile": "letter-r.mp3",
+      "confusables": [
+        "L",
+        "S",
+        "N"
+      ]
+    },
+    {
+      "id": "snd-letter-s",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "S",
+      "audioFile": "letter-s.mp3",
+      "confusables": [
+        "F",
+        "C",
+        "X"
+      ]
+    },
+    {
+      "id": "snd-letter-t",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "T",
+      "audioFile": "letter-t.mp3",
+      "confusables": [
+        "D",
+        "P",
+        "E"
+      ]
+    },
+    {
+      "id": "snd-letter-u",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "U",
+      "audioFile": "letter-u.mp3",
+      "confusables": [
+        "Y",
+        "O",
+        "Ö"
+      ]
+    },
+    {
+      "id": "snd-letter-v",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "V",
+      "audioFile": "letter-v.mp3",
+      "confusables": [
+        "W",
+        "F",
+        "B"
+      ]
+    },
+    {
+      "id": "snd-letter-w",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "W",
+      "audioFile": "letter-w.mp3",
+      "confusables": [
+        "V",
+        "X",
+        "Y"
+      ]
+    },
+    {
+      "id": "snd-letter-x",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "X",
+      "audioFile": "letter-x.mp3",
+      "confusables": [
+        "S",
+        "K",
+        "Z"
+      ]
+    },
+    {
+      "id": "snd-letter-y",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "Y",
+      "audioFile": "letter-y.mp3",
+      "confusables": [
+        "U",
+        "I",
+        "Ö"
+      ]
+    },
+    {
+      "id": "snd-letter-z",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "Z",
+      "audioFile": "letter-z.mp3",
+      "confusables": [
+        "S",
+        "C",
+        "X"
+      ]
+    },
+    {
+      "id": "snd-letter-ao",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "Å",
+      "audioFile": "letter-ao.mp3",
+      "confusables": [
+        "O",
+        "Ä",
+        "A"
+      ]
+    },
+    {
+      "id": "snd-letter-ae",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "Ä",
+      "audioFile": "letter-ae.mp3",
+      "confusables": [
+        "E",
+        "Å",
+        "Ö"
+      ]
+    },
+    {
+      "id": "snd-letter-oe",
+      "unitId": "sec0-unit1",
+      "kind": "letter",
+      "text": "Ö",
+      "audioFile": "letter-oe.mp3",
+      "confusables": [
+        "Ä",
+        "U",
+        "O"
+      ]
+    },
+    {
+      "id": "snd-word-baot",
+      "unitId": "sec0-unit1",
+      "kind": "sound",
+      "text": "båt",
+      "audioFile": "tok-baot.mp3",
+      "en": "boat",
+      "ru": "лодка",
+      "grapheme": "å",
+      "confusables": [
+        "ä",
+        "ö",
+        "a"
+      ]
+    },
+    {
+      "id": "snd-word-haor",
+      "unitId": "sec0-unit1",
+      "kind": "sound",
+      "text": "hår",
+      "audioFile": "tok-haor.mp3",
+      "en": "hair",
+      "ru": "волосы",
+      "grapheme": "å",
+      "confusables": [
+        "ä",
+        "ö",
+        "u"
+      ]
+    },
+    {
+      "id": "snd-word-aelg",
+      "unitId": "sec0-unit1",
+      "kind": "sound",
+      "text": "älg",
+      "audioFile": "tok-aelg.mp3",
+      "en": "moose",
+      "ru": "лось",
+      "grapheme": "ä",
+      "confusables": [
+        "å",
+        "ö",
+        "i"
+      ]
+    },
+    {
+      "id": "snd-word-raev",
+      "unitId": "sec0-unit1",
+      "kind": "sound",
+      "text": "räv",
+      "audioFile": "tok-raev.mp3",
+      "en": "fox",
+      "ru": "лиса",
+      "grapheme": "ä",
+      "confusables": [
+        "å",
+        "ö",
+        "a"
+      ]
+    },
+    {
+      "id": "snd-word-baer",
+      "unitId": "sec0-unit1",
+      "kind": "sound",
+      "text": "bär",
+      "audioFile": "tok-baer.mp3",
+      "en": "berry",
+      "ru": "ягода",
+      "grapheme": "ä",
+      "confusables": [
+        "å",
+        "ö",
+        "o"
+      ]
+    },
+    {
+      "id": "snd-word-oega",
+      "unitId": "sec0-unit1",
+      "kind": "sound",
+      "text": "öga",
+      "audioFile": "tok-oega.mp3",
+      "en": "eye",
+      "ru": "глаз",
+      "grapheme": "ö",
+      "confusables": [
+        "å",
+        "ä",
+        "u"
+      ]
+    },
+    {
+      "id": "snd-word-oera",
+      "unitId": "sec0-unit1",
+      "kind": "sound",
+      "text": "öra",
+      "audioFile": "tok-oera.mp3",
+      "en": "ear",
+      "ru": "ухо",
+      "grapheme": "ö",
+      "confusables": [
+        "å",
+        "ä",
+        "y"
+      ]
+    },
+    {
+      "id": "snd-word-ko",
+      "unitId": "sec0-unit2",
+      "kind": "sound",
+      "text": "ko",
+      "audioFile": "tok-ko.mp3",
+      "en": "cow",
+      "ru": "корова",
+      "grapheme": "k",
+      "soundKey": "k-hard",
+      "confusables": [
+        "g",
+        "sk",
+        "tj"
+      ]
+    },
+    {
+      "id": "snd-word-koek",
+      "unitId": "sec0-unit2",
+      "kind": "sound",
+      "text": "kök",
+      "audioFile": "tok-koek.mp3",
+      "en": "kitchen",
+      "ru": "кухня",
+      "grapheme": "k",
+      "soundKey": "tj",
+      "confusables": [
+        "g",
+        "sk",
+        "sj"
+      ]
+    },
+    {
+      "id": "snd-word-koera",
+      "unitId": "sec0-unit2",
+      "kind": "sound",
+      "text": "köra",
+      "audioFile": "tok-koera.mp3",
+      "en": "to drive",
+      "ru": "водить",
+      "grapheme": "k",
+      "soundKey": "tj",
+      "confusables": [
+        "g",
+        "sk",
+        "sj"
+      ]
+    },
+    {
+      "id": "snd-word-kyrka",
+      "unitId": "sec0-unit2",
+      "kind": "sound",
+      "text": "kyrka",
+      "audioFile": "tok-kyrka.mp3",
+      "en": "church",
+      "ru": "церковь",
+      "grapheme": "k",
+      "soundKey": "tj",
+      "confusables": [
+        "g",
+        "sk",
+        "sj"
+      ]
+    },
+    {
+      "id": "snd-word-gris",
+      "unitId": "sec0-unit2",
+      "kind": "sound",
+      "text": "gris",
+      "audioFile": "tok-gris.mp3",
+      "en": "pig",
+      "ru": "свинья",
+      "grapheme": "g",
+      "soundKey": "g-hard",
+      "confusables": [
+        "k",
+        "t",
+        "b"
+      ]
+    },
+    {
+      "id": "snd-word-get",
+      "unitId": "sec0-unit2",
+      "kind": "sound",
+      "text": "get",
+      "audioFile": "tok-get.mp3",
+      "en": "goat",
+      "ru": "коза",
+      "grapheme": "g",
+      "soundKey": "j",
+      "confusables": [
+        "k",
+        "sk",
+        "h"
+      ]
+    },
+    {
+      "id": "snd-word-skola",
+      "unitId": "sec0-unit2",
+      "kind": "sound",
+      "text": "skola",
+      "audioFile": "tok-skola.mp3",
+      "en": "school",
+      "ru": "школа",
+      "grapheme": "sk",
+      "soundKey": "sk-hard",
+      "confusables": [
+        "sj",
+        "k",
+        "tj"
+      ]
+    },
+    {
+      "id": "snd-word-sked",
+      "unitId": "sec0-unit2",
+      "kind": "sound",
+      "text": "sked",
+      "audioFile": "mp-sked.mp3",
+      "en": "spoon",
+      "ru": "ложка",
+      "grapheme": "sk",
+      "soundKey": "sj",
+      "confusables": [
+        "k",
+        "g",
+        "tj"
+      ]
+    },
+    {
+      "id": "snd-word-skinka",
+      "unitId": "sec0-unit2",
+      "kind": "sound",
+      "text": "skinka",
+      "audioFile": "tok-skinka.mp3",
+      "en": "ham",
+      "ru": "ветчина",
+      "grapheme": "sk",
+      "soundKey": "sj",
+      "confusables": [
+        "k",
+        "g",
+        "tj"
+      ]
+    },
+    {
+      "id": "snd-word-sju",
+      "unitId": "sec0-unit2",
+      "kind": "sound",
+      "text": "sju",
+      "audioFile": "mp-sju.mp3",
+      "en": "seven",
+      "ru": "семь",
+      "grapheme": "sj",
+      "soundKey": "sj",
+      "confusables": [
+        "tj",
+        "lj",
+        "dj"
+      ]
+    },
+    {
+      "id": "snd-word-sjal",
+      "unitId": "sec0-unit2",
+      "kind": "sound",
+      "text": "sjal",
+      "audioFile": "tok-sjal.mp3",
+      "en": "shawl",
+      "ru": "шаль",
+      "grapheme": "sj",
+      "soundKey": "sj",
+      "confusables": [
+        "tj",
+        "lj",
+        "hj"
+      ]
+    },
+    {
+      "id": "snd-word-stjaerna",
+      "unitId": "sec0-unit2",
+      "kind": "sound",
+      "text": "stjärna",
+      "audioFile": "mp-stjarna.mp3",
+      "en": "star",
+      "ru": "звезда",
+      "grapheme": "stj",
+      "soundKey": "sj",
+      "confusables": [
+        "tj",
+        "hj",
+        "dj"
+      ]
+    },
+    {
+      "id": "snd-word-skjorta",
+      "unitId": "sec0-unit2",
+      "kind": "sound",
+      "text": "skjorta",
+      "audioFile": "mp-skjorta.mp3",
+      "en": "shirt",
+      "ru": "рубашка",
+      "grapheme": "skj",
+      "soundKey": "sj",
+      "confusables": [
+        "tj",
+        "lj",
+        "dj"
+      ]
+    },
+    {
+      "id": "snd-word-tjugo",
+      "unitId": "sec0-unit2",
+      "kind": "sound",
+      "text": "tjugo",
+      "audioFile": "sv-tjugo.mp3",
+      "en": "twenty",
+      "ru": "двадцать",
+      "grapheme": "tj",
+      "soundKey": "tj",
+      "confusables": [
+        "sj",
+        "dj",
+        "lj"
+      ]
+    },
+    {
+      "id": "snd-word-tjej",
+      "unitId": "sec0-unit2",
+      "kind": "sound",
+      "text": "tjej",
+      "audioFile": "tok-tjej.mp3",
+      "en": "girl",
+      "ru": "девушка",
+      "grapheme": "tj",
+      "soundKey": "tj",
+      "confusables": [
+        "sj",
+        "dj",
+        "hj"
+      ]
+    },
+    {
+      "id": "snd-word-djur",
+      "unitId": "sec0-unit2",
+      "kind": "sound",
+      "text": "djur",
+      "audioFile": "tok-djur.mp3",
+      "en": "animal",
+      "ru": "животное",
+      "grapheme": "dj",
+      "soundKey": "j",
+      "confusables": [
+        "sj",
+        "tj",
+        "stj"
+      ]
+    },
+    {
+      "id": "snd-word-ljud",
+      "unitId": "sec0-unit2",
+      "kind": "sound",
+      "text": "ljud",
+      "audioFile": "tok-ljud.mp3",
+      "en": "sound",
+      "ru": "звук",
+      "grapheme": "lj",
+      "soundKey": "j",
+      "confusables": [
+        "sj",
+        "tj",
+        "stj"
+      ]
+    },
+    {
+      "id": "snd-word-hjaerta",
+      "unitId": "sec0-unit2",
+      "kind": "sound",
+      "text": "hjärta",
+      "audioFile": "tok-hjaerta.mp3",
+      "en": "heart",
+      "ru": "сердце",
+      "grapheme": "hj",
+      "soundKey": "j",
+      "confusables": [
+        "sj",
+        "tj",
+        "stj"
+      ]
+    },
+    {
+      "id": "snd-len-hal",
+      "unitId": "sec0-unit1",
+      "kind": "length",
+      "text": "hal",
+      "audioFile": "mp-hal.mp3",
+      "en": "slippery",
+      "ru": "скользкий",
+      "vowelLength": "long",
+      "partnerId": "snd-len-hall",
+      "confusables": [
+        "hall"
+      ]
+    },
+    {
+      "id": "snd-len-hall",
+      "unitId": "sec0-unit1",
+      "kind": "length",
+      "text": "hall",
+      "audioFile": "mp-hall.mp3",
+      "en": "hallway",
+      "ru": "прихожая",
+      "vowelLength": "short",
+      "partnerId": "snd-len-hal",
+      "confusables": [
+        "hal"
+      ]
+    },
+    {
+      "id": "snd-len-glas",
+      "unitId": "sec0-unit1",
+      "kind": "length",
+      "text": "glas",
+      "audioFile": "mp-glas.mp3",
+      "en": "glass",
+      "ru": "стакан",
+      "vowelLength": "long",
+      "partnerId": "snd-len-glass",
+      "confusables": [
+        "glass"
+      ]
+    },
+    {
+      "id": "snd-len-glass",
+      "unitId": "sec0-unit1",
+      "kind": "length",
+      "text": "glass",
+      "audioFile": "mp-glass.mp3",
+      "en": "ice cream",
+      "ru": "мороженое",
+      "vowelLength": "short",
+      "partnerId": "snd-len-glas",
+      "confusables": [
+        "glas"
+      ]
+    },
+    {
+      "id": "snd-len-tak",
+      "unitId": "sec0-unit1",
+      "kind": "length",
+      "text": "tak",
+      "audioFile": "mp-tak.mp3",
+      "en": "roof",
+      "ru": "крыша",
+      "vowelLength": "long",
+      "partnerId": "snd-len-tack",
+      "confusables": [
+        "tack"
+      ]
+    },
+    {
+      "id": "snd-len-tack",
+      "unitId": "sec0-unit1",
+      "kind": "length",
+      "text": "tack",
+      "audioFile": "mp-tack.mp3",
+      "en": "thanks",
+      "ru": "спасибо",
+      "vowelLength": "short",
+      "partnerId": "snd-len-tak",
+      "confusables": [
+        "tak"
+      ]
+    },
+    {
+      "id": "snd-len-mat",
+      "unitId": "sec0-unit1",
+      "kind": "length",
+      "text": "mat",
+      "audioFile": "mp-mat.mp3",
+      "en": "food",
+      "ru": "еда",
+      "vowelLength": "long",
+      "partnerId": "snd-len-matt",
+      "confusables": [
+        "matt"
+      ]
+    },
+    {
+      "id": "snd-len-matt",
+      "unitId": "sec0-unit1",
+      "kind": "length",
+      "text": "matt",
+      "audioFile": "mp-matt.mp3",
+      "en": "exhausted",
+      "ru": "обессиленный",
+      "vowelLength": "short",
+      "partnerId": "snd-len-mat",
+      "confusables": [
+        "mat"
+      ]
     }
   ]
 }
