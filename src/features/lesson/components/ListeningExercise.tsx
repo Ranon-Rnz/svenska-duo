@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { audioService } from '../../../core/audio/audioService'
 import { sfxService } from '../../../core/audio/sfxService'
-import { resolveSwedishWordAudio } from '../../../core/audio/wordAudioMap'
+import { playTileTap } from '../../../core/audio/tileAudio'
 import type {
   ListeningExercise as ListeningModel,
   TileToken,
@@ -70,12 +70,7 @@ export function ListeningExercise({
   const handleTapTile = (tok: TileToken) => {
     if (locked) return
     if (hapticsEnabled) void triggerSelectionHaptic()
-    const tileAudio = resolveSwedishWordAudio(tok.text)
-    if (tileAudio) {
-      void audioService.playWord(tok.text, tileAudio, { speed: 'normal' })
-    } else {
-      sfxService.playTapClick()
-    }
+    playTileTap(tok.text, selectedSet.has(tok.id))
     onToggleToken(tok.id)
   }
 

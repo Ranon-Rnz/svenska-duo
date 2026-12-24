@@ -43,6 +43,7 @@ import {
 } from '../../core/haptics/hapticsService'
 import type { LessonNodeSpec, Lexeme, SoundItem } from '../../core/types/domain'
 import { SOUND_ITEMS_BY_ID } from '../../data/curriculum/curriculumRegistry'
+import { V2_DRILLS } from '../../core/v2/v2Service'
 import { db } from '../../data/db'
 import { seedCurriculumIfNeeded } from '../../data/seed/seedData'
 import { useAppStore } from '../../data/stores/useAppStore'
@@ -233,6 +234,7 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
         soundItems: (node.soundIds ?? [])
           .map((id) => SOUND_ITEMS_BY_ID.get(id))
           .filter((item): item is SoundItem => Boolean(item)),
+        v2Drills: V2_DRILLS,
         language: useAppStore.getState().language,
       })
 
@@ -356,6 +358,12 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
     )
   }, [])
 
+  const clearTokens = useCallback(() => {
+    audioService.stop()
+    sfxService.playRemoveClick()
+    setSelectedTokenIds([])
+  }, [])
+
   const canCheck = useMemo(() => {
     if (!currentItem || feedback || submitting) return false
     switch (currentItem.kind) {
@@ -417,6 +425,12 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
       correctAnswerDisplay = correctOpt?.text ?? currentItem.targetText
     } else if (currentItem.kind === 'sound_choice') {
       isCorrect = selectedOptionId === currentItem.correctOptionId
+      const labelKey = currentItem.options.find(
+        (o) => o.id === currentItem.correctOptionId,
+      )?.labelKey
+      if (labelKey) {
+        correctAnswerDisplay = `${currentItem.targetText} — ${t(`lesson.sound.${labelKey}`)}`
+      }
     } else if (currentItem.kind === 'tile_assembly') {
       const bankMap = new Map(currentItem.bankTokens.map((tok) => [tok.id, tok.text]))
       const chosenTexts = selectedTokenIds
@@ -897,7 +911,7 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
                       locked={feedback !== null}
                       isCorrectResult={feedback ? feedback.correct : null}
                       onToggleToken={toggleToken}
-                      onClearTokens={() => setSelectedTokenIds([])}
+                      onClearTokens={clearTokens}
                     />
                   )}
 
@@ -910,7 +924,7 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
                       isCorrectResult={feedback ? feedback.correct : null}
                       onSelectOption={setSelectedOptionId}
                       onToggleToken={toggleToken}
-                      onClearTokens={() => setSelectedTokenIds([])}
+                      onClearTokens={clearTokens}
                     />
                   )}
 

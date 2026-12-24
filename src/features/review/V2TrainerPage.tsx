@@ -15,7 +15,7 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { audioService } from '../../core/audio/audioService'
 import { sfxService } from '../../core/audio/sfxService'
-import { resolveSwedishWordAudio } from '../../core/audio/wordAudioMap'
+import { playTileTap } from '../../core/audio/tileAudio'
 import { markPracticeNodeCompleted } from '../../core/fsrs'
 import {
   triggerCorrectHaptic,
@@ -187,12 +187,7 @@ export function V2TrainerPage() {
   const handleToggleToken = (tok: V2TileToken) => {
     if (gradeResult) return
     if (hapticsEnabled) void triggerSelectionHaptic()
-    const tileAudio = resolveSwedishWordAudio(tok.text)
-    if (tileAudio) {
-      void audioService.playWord(tok.text, tileAudio, { speed: 'normal' })
-    } else {
-      sfxService.playTapClick()
-    }
+    playTileTap(tok.text, selectedSet.has(tok.id))
     setSelectedTokenIds((prev) =>
       prev.includes(tok.id)
         ? prev.filter((id) => id !== tok.id)

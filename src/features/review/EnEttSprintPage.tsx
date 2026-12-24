@@ -16,6 +16,7 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { audioService } from '../../core/audio/audioService'
 import { sfxService } from '../../core/audio/sfxService'
+import { resolveSwedishWordAudio } from '../../core/audio/wordAudioMap'
 import {
   computeEnEttRoundXp,
   generateEnEttQueue,
@@ -35,7 +36,6 @@ import {
   triggerWrongHaptic,
 } from '../../core/haptics/hapticsService'
 import type { EnEttStats } from '../../core/types/domain'
-import extraWordAudioMap from '../../data/curriculum/word-audio-map.json'
 import { seedCurriculumIfNeeded } from '../../data/seed/seedData'
 import { useAppStore } from '../../data/stores/useAppStore'
 import { DuoButton } from '../../ui/components/DuoButton'
@@ -55,13 +55,6 @@ interface CardFeedback {
   expected: NounGender
   fullIndefiniteForm: string
   definiteForm: string | null
-}
-
-const BARE_WORD_AUDIO_MAP = extraWordAudioMap as Record<string, string>
-
-function lookupBareAudioOnly(promptWord: string): string | undefined {
-  const key = promptWord.trim().toLowerCase()
-  return BARE_WORD_AUDIO_MAP[key]
 }
 
 export function EnEttSprintPage() {
@@ -233,7 +226,7 @@ export function EnEttSprintPage() {
 
   const currentCard = queue[currentIndex] ?? null
   const bareAudioFile = useMemo(
-    () => (currentCard ? lookupBareAudioOnly(currentCard.promptWord) : undefined),
+    () => (currentCard ? resolveSwedishWordAudio(currentCard.promptWord) : undefined),
     [currentCard],
   )
 

@@ -6,7 +6,8 @@ export interface AudioPlayOptions {
 
 export interface AudioPlayResult {
   played: boolean
-  mode: 'asset' | 'silent-fallback'
+  /** `superseded`: another clip or stop() took over before this one started. */
+  mode: 'asset' | 'silent-fallback' | 'superseded'
 }
 
 export interface AudioService {
@@ -82,13 +83,17 @@ class OfflineAudioService implements AudioService {
         } catch {
           // Ignore cleanup errors on superseded audio elements.
         }
-        return { played: false, mode: 'silent-fallback' }
+        return { played: false, mode: 'superseded' }
       }
       return { played: true, mode: 'asset' }
     } catch {
+      // A failed load clears activeAudio through its error event; stop() leaves no error.
+      const superseded =
+        audio !== null && this.activeAudio !== audio && audio.error === null
       if (audio && this.activeAudio === audio) {
         this.stop()
       }
+      if (superseded) return { played: false, mode: 'superseded' }
       return { played: false, mode: 'silent-fallback' }
     }
   }

@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { audioService } from '../../../core/audio/audioService'
 import { sfxService } from '../../../core/audio/sfxService'
-import { resolveSwedishWordAudio } from '../../../core/audio/wordAudioMap'
+import { playSwedishWord } from '../../../core/audio/tileAudio'
 import type { MultipleChoiceExercise as MultipleChoiceModel } from '../../../core/exercises/exerciseEngine'
 import { triggerSelectionHaptic } from '../../../core/haptics/hapticsService'
 import { useAppStore } from '../../../data/stores/useAppStore'
@@ -54,15 +54,8 @@ export function MultipleChoiceExercise({
     if (locked) return
     if (hapticsEnabled) void triggerSelectionHaptic()
     onSelect(optionId)
-    const resolvedFile =
-      audioFile ??
-      (exercise.direction === 'en_to_sv'
-        ? resolveSwedishWordAudio(audioTextSv ?? optionText)
-        : undefined)
-    if (resolvedFile) {
-      void audioService.playWord(audioTextSv ?? optionText, resolvedFile, {
-        speed: 'normal',
-      })
+    if (exercise.direction === 'en_to_sv') {
+      void playSwedishWord(audioTextSv ?? optionText, audioFile)
     } else {
       sfxService.playTapClick()
     }

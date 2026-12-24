@@ -3,8 +3,7 @@ import { LayoutGroup, motion } from 'framer-motion'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { audioService } from '../../../core/audio/audioService'
-import { sfxService } from '../../../core/audio/sfxService'
-import { resolveSwedishWordAudio } from '../../../core/audio/wordAudioMap'
+import { playTileTap } from '../../../core/audio/tileAudio'
 import type {
   TileAssemblyExercise as TileAssemblyModel,
   TileToken,
@@ -63,16 +62,7 @@ export function TileAssemblyExercise({
   const handleTapToken = (tok: TileToken) => {
     if (locked) return
     if (hapticsEnabled) void triggerSelectionHaptic()
-    if (exercise.direction === 'en_to_sv') {
-      const tileAudio = resolveSwedishWordAudio(tok.text)
-      if (tileAudio) {
-        void audioService.playWord(tok.text, tileAudio, { speed: 'normal' })
-      } else {
-        sfxService.playTapClick()
-      }
-    } else {
-      sfxService.playTapClick()
-    }
+    playTileTap(tok.text, selectedSet.has(tok.id), exercise.direction === 'en_to_sv')
     onToggleToken(tok.id)
   }
 

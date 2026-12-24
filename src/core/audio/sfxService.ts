@@ -83,6 +83,13 @@ class WebAudioSfxService {
     this.scheduleTone(ctx, 540, 0, 0.045, 0.055, 'triangle', 320)
   }
 
+  /** Barely audible tick for taking a tile back. */
+  playRemoveClick(): void {
+    const ctx = this.getContext()
+    if (!ctx) return
+    this.scheduleTone(ctx, 300, 0, 0.03, 0.022, 'triangle', 210)
+  }
+
   playCorrectChime(): void {
     const ctx = this.getContext()
     if (!ctx) return

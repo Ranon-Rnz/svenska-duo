@@ -20,17 +20,11 @@ const SWEDISH_WORD_AUDIO_MAP: Map<string, string> = (() => {
     }
   }
 
-  // 2. Lexeme exact forms & bare stems (stripping en / ett / att)
+  // 2. Lexeme exact forms. A bare word never borrows the recording of "en / ett / att" form.
   for (const lex of MERGED_LEXEMES) {
     const exactKey = normalizeSwedishAudioKey(lex.sv)
     if (exactKey && !map.has(exactKey)) {
       map.set(exactKey, lex.audioFile)
-    }
-    const bareKey = normalizeSwedishAudioKey(
-      lex.sv.replace(/^(en|ett|att)\s+/i, ''),
-    )
-    if (bareKey && !map.has(bareKey)) {
-      map.set(bareKey, lex.audioFile)
     }
     for (const chunk of lex.chunks) {
       const chunkKey = normalizeSwedishAudioKey(chunk.sv)

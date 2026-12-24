@@ -1,6 +1,7 @@
 import { getTranslation, resolveTranslation } from '../i18n/translation.ts'
 import {
-  LEVEL_PROFILES,
+  WEAK_DRILL_SLOTS,
+  getLevelProfile,
   isAtMostLevel,
   resolveSessionLevel,
   type ExerciseSlot,
@@ -13,6 +14,7 @@ import {
 } from './soundExercises.ts'
 import type {
   AppLanguage,
+  CefrLevel,
   FSRSCardRecord,
   LessonNodeSpec,
   LessonProgress,
@@ -21,6 +23,7 @@ import type {
   PhraseChunk,
   SoundItem,
 } from '../types/domain'
+import type { V2DrillItem } from '../v2/v2Engine'
 
 export type ExerciseMode = 'lesson' | 'unit_review' | 'weak_drill'
 export type LessonStepNumber = 1 | 2 | 3
@@ -159,6 +162,8 @@ export interface GenerateLessonSessionInput {
   lessonStep?: LessonStepNumber
   /** Letters and sounds of the node (A0 only). */
   soundItems?: readonly SoundItem[]
+  /** Word-order drills; A2 lessons borrow one subordinate clause from them. */
+  v2Drills?: readonly V2DrillItem[]
   /** Interface language; translations fall back to English when Russian is missing. */
   language?: AppLanguage
 }
@@ -720,6 +725,35 @@ function pickDistractorTokens(
 
 const MAX_RUSSIAN_TARGET_TOKENS = 4
 
+/** A conjunction inside the phrase (not its first word) opens a subordinate clause. */
+const SUBORDINATE_CLAUSE_RE =
+  /\s(att (jag|du|han|hon|vi|ni|de|det|den|man|alla)|som|eftersom|när|om (jag|du|han|hon|vi|ni|de|det|man)|innan|medan|därför att|även om|så att|fast)\s/iu
+
+function buildSubordinateOrderExercise(
+  id: string,
+  drill: V2DrillItem,
+  shuffle: <T>(items: readonly T[]) => T[],
+  language: AppLanguage,
+): TileAssemblyExercise {
+  const translation = resolveTranslation(drill, language)
+  return {
+    id,
+    kind: 'tile_assembly',
+    direction: 'en_to_sv',
+    translationLang: translation.lang,
+    // Word order has no FSRS card of its own.
+    lexemeId: '',
+    promptText: translation.text,
+    targetText: drill.targetTokens.join(' '),
+    sourceSentence: translation.text,
+    targetSentence: drill.targetSv,
+    audioTextSv: drill.targetSv,
+    audioFile: drill.audioFile,
+    correctTokens: drill.targetTokens,
+    bankTokens: shuffle(drill.targetTokens.map((text, idx) => ({ id: `${id}-c${idx}`, text }))),
+  }
+}
+
 function buildTileAssemblyExercise(
   id: string,
   lexeme: Lexeme,
@@ -727,10 +761,15 @@ function buildTileAssemblyExercise(
   allLexemes: readonly Lexeme[],
   rng: () => number,
   language: AppLanguage,
+  preferSubordinate: boolean,
 ): TileAssemblyExercise {
+  const subordinate = preferSubordinate
+    ? lexeme.chunks.filter((c) => SUBORDINATE_CLAUSE_RE.test(c.sv))
+    : []
+  const candidates = subordinate.length > 0 ? subordinate : lexeme.chunks
   const chunk =
-    lexeme.chunks.length > 0
-      ? lexeme.chunks[Math.floor(rng() * lexeme.chunks.length)]
+    candidates.length > 0
+      ? candidates[Math.floor(rng() * candidates.length)]
       : {
           id: `${lexeme.id}-fallback`,
           sv: lexeme.sv,
@@ -1078,11 +1117,13 @@ function orderSoundItems(items: readonly SoundItem[], rng: () => number): SoundI
 
 interface ProfileSessionContext {
   slots: readonly ExerciseSlot[]
+  level: CefrLevel
   lessonStep: LessonStepNumber
   targets: readonly Lexeme[]
   introLexemes: readonly Lexeme[]
   reviewLexemes: readonly Lexeme[]
   soundItems: readonly SoundItem[]
+  subordinateDrills: readonly V2DrillItem[]
   distractorPool: readonly Lexeme[]
   svLookup: Map<string, Lexeme>
   language: AppLanguage
@@ -1096,9 +1137,10 @@ function buildProfileExercises(ctx: ProfileSessionContext): ExerciseItem[] {
   const reviewQueue = [...ctx.reviewLexemes]
   const sounds = orderSoundItems(ctx.soundItems, rng)
   const articleWords = targets.filter(canBuildArticleExercise)
-  const typingWords = [...(ctx.introLexemes.length > 0 ? ctx.introLexemes : targets)].sort(
-    (a, b) => Number(isShortWord(a)) - Number(isShortWord(b)),
-  )
+  // A0 words may come up in a weak drill, but they are never typed.
+  const typingWords = (ctx.introLexemes.length > 0 ? ctx.introLexemes : targets)
+    .filter((lex) => lex.cefr !== 'A0')
+    .sort((a, b) => Number(isShortWord(a)) - Number(isShortWord(b)))
   const shuffle = <T>(list: readonly T[]): T[] => shuffleWithPrng(list, rng)
 
   let targetCursor = 0
@@ -1111,6 +1153,10 @@ function buildProfileExercises(ctx: ProfileSessionContext): ExerciseItem[] {
     if (slot === 'sound' && sounds.length === 0) slot = 'listen_word'
     if (slot === 'article' && articleWords.length === 0) slot = 'choose_swedish'
     if (slot === 'match' && activePool.length < 4) slot = 'choose_translation'
+    if (slot === 'subordinate_order' && ctx.subordinateDrills.length === 0) {
+      slot = 'tiles_swedish'
+    }
+    if (TYPING_SLOTS.has(slot) && typingWords.length === 0) slot = 'listen_word'
 
     if (slot === 'sound') {
       const item = sounds[soundCursor % sounds.length]
@@ -1125,6 +1171,11 @@ function buildProfileExercises(ctx: ProfileSessionContext): ExerciseItem[] {
     }
     if (slot === 'match') {
       return buildMatchPairsExercise(nextId('match'), shuffle(activePool), rng, language)
+    }
+    if (slot === 'subordinate_order') {
+      const drill =
+        ctx.subordinateDrills[Math.floor(rng() * ctx.subordinateDrills.length)]
+      return buildSubordinateOrderExercise(nextId('order'), drill, shuffle, language)
     }
     if (TYPING_SLOTS.has(slot)) {
       const word = typingWords[typingCursor % typingWords.length]
@@ -1162,6 +1213,7 @@ function buildProfileExercises(ctx: ProfileSessionContext): ExerciseItem[] {
           distractorPool,
           rng,
           language,
+          ctx.level === 'A2' || ctx.level === 'B1',
         )
       default:
         return buildMultipleChoiceExercise(
@@ -1194,6 +1246,7 @@ export function generateLessonSession(
     targetCount,
     lessonStep = 1,
     soundItems = [],
+    v2Drills = [],
     language = 'en',
   } = input
 
@@ -1202,7 +1255,6 @@ export function generateLessonSession(
   }
 
   const rng = createPrng(seed)
-  const svLookup = buildLookupBySv(allLexemes)
   const desiredTotal = Math.max(
     6,
     Math.min(12, targetCount ?? (mode === 'lesson' ? 11 : 10)),
@@ -1220,7 +1272,6 @@ export function generateLessonSession(
       : []
 
   const shuffledTargets = shuffleWithPrng(targetLexemes, rng)
-  const activePool = [...shuffledTargets, ...hybridReview]
 
   const session: ExerciseItem[] = []
   let seq = 0
@@ -1241,248 +1292,43 @@ export function generateLessonSession(
   }
 
   const level = resolveSessionLevel(targetLexemes.map((l) => l.cefr))
-  const profile = LEVEL_PROFILES[level]
-  if (profile && mode !== 'weak_drill') {
+  const context: Omit<ProfileSessionContext, 'slots'> = {
+    level,
+    lessonStep,
+    targets: shuffledTargets,
+    introLexemes,
+    reviewLexemes: hybridReview,
+    soundItems,
+    subordinateDrills: v2Drills.filter(
+      (drill) => drill.category === 'biff' || drill.category === 'indirect_question',
+    ),
     // Words above the learner's level would make a wrong option easy to spot.
-    const levelPool = allLexemes.filter((l) => isAtMostLevel(l.cefr, level))
+    distractorPool: allLexemes.filter((l) => isAtMostLevel(l.cefr, level)),
+    svLookup: buildLookupBySv(allLexemes),
+    language,
+    rng,
+    nextId,
+  }
+
+  if (mode !== 'weak_drill') {
+    const profile = getLevelProfile(level)
     return [
       ...session,
       ...buildProfileExercises({
+        ...context,
         slots: fitSlots(
           mode === 'lesson' ? profile.lesson[lessonStep - 1] : profile.review,
           desiredTotal - session.length,
         ),
-        lessonStep,
-        targets: shuffledTargets,
-        introLexemes,
-        reviewLexemes: hybridReview,
-        soundItems,
-        distractorPool: levelPool,
-        svLookup,
-        language,
-        rng,
-        nextId,
       }),
     ]
   }
 
-  // Helper to cycle cleanly through activePool / shuffledTargets
-  let cursor = 0
-  const pickNextLexeme = (preferPool: Lexeme[] = activePool): Lexeme => {
-    const item = preferPool[cursor % preferPool.length]
-    cursor += 1
-    return item
-  }
-
-  const remainingSlots = Math.max(4, desiredTotal - session.length)
-
-  // Determine slot counts for Phases B, C, D
-  // Guarantee coverage of all 5 interactive quiz kinds whenever pool allows
-  const hasMatchPairs = activePool.length >= 4
-  const phaseBAndC: ExerciseItem[] = []
-  const phaseD: ExerciseItem[] = []
-
-  // Step 3 prioritizes typed active recall (up to 3 slots); Steps 1 & 2 reserve 2 slots
-  const desiredTypeSlots = mode === 'lesson' && lessonStep === 3 ? 3 : 2
-  const typeCount = Math.min(
-    desiredTypeSlots,
-    Math.max(1, Math.floor(remainingSlots * (lessonStep === 3 ? 0.34 : 0.25))),
-  )
-  const nonTypeSlots = remainingSlots - typeCount
-
-  // Build Phase D (placed at the end after recognition & construction)
-  const rawPhaseDPool =
-    introLexemes.length > 0
-      ? introLexemes
-      : lessonStep === 3 && hybridReview.length > 0
-        ? [...shuffledTargets, hybridReview[0]]
-        : shuffledTargets
-  const phaseDPool = [
-    ...rawPhaseDPool.filter(
-      (l) => l.sv.replace(/^(en|ett|att)\s+/i, '').trim().length >= 4,
-    ),
-    ...rawPhaseDPool.filter(
-      (l) => l.sv.replace(/^(en|ett|att)\s+/i, '').trim().length < 4,
-    ),
-  ]
-  for (let i = 0; i < typeCount; i += 1) {
-    // Prefer introduced or target lexemes for typing
-    const lex = phaseDPool[i % phaseDPool.length]
-    phaseD.push(buildTypeAnswerExercise(nextId('type'), lex, i % 2 === 1, language))
-  }
-
-  // Build Phase B (recognition & listening) + Phase C (tile_assembly)
-  if (mode === 'weak_drill') {
-    // Weak Drill: heavy on tile_assembly, listening, type_answer, match_pairs (no intro)
-    const pattern: Array<'tile_assembly' | 'listening' | 'multiple_choice' | 'type_answer'> = [
-      'tile_assembly',
-      'listening',
-      'tile_assembly',
-      'listening',
-      'multiple_choice',
-      'tile_assembly',
-      'listening',
-      'type_answer',
-    ]
-    let matchPlaced = false
-    for (let i = 0; i < nonTypeSlots; i += 1) {
-      if (hasMatchPairs && !matchPlaced && i === 2) {
-        const pairCandidates = shuffleWithPrng(activePool, rng)
-        phaseBAndC.push(buildMatchPairsExercise(nextId('match'), pairCandidates, rng, language))
-        matchPlaced = true
-        continue
-      }
-      const kind = pattern[i % pattern.length]
-      const lex = pickNextLexeme()
-      if (kind === 'tile_assembly') {
-        phaseBAndC.push(
-          buildTileAssemblyExercise(
-            nextId('tile'),
-            lex,
-            i % 2 === 0 ? 'sv_to_en' : 'en_to_sv',
-            allLexemes,
-            rng,
-            language,
-          ),
-        )
-      } else if (kind === 'listening') {
-        phaseBAndC.push(
-          buildListeningExercise(
-            nextId('listen'),
-            lex,
-            i % 3 === 0 ? 'tile_assembly' : 'multiple_choice',
-            allLexemes,
-            svLookup,
-            rng,
-          ),
-        )
-      } else if (kind === 'type_answer') {
-        phaseBAndC.push(buildTypeAnswerExercise(nextId('type'), lex, true, language))
-      } else {
-        phaseBAndC.push(
-          buildMultipleChoiceExercise(
-            nextId('mc'),
-            lex,
-            i % 2 === 0 ? 'sv_to_en' : 'en_to_sv',
-            allLexemes,
-            svLookup,
-            rng,
-            language,
-          ),
-        )
-      }
-    }
-  } else {
-    // Lesson or Unit Review: structured progression tailored by lessonStep (1 / 2 / 3)
-    const orderedKinds: Array<'multiple_choice' | 'listening' | 'match_pairs' | 'tile_assembly'> = []
-    if (mode === 'lesson' && lessonStep === 2) {
-      if (nonTypeSlots >= 1) orderedKinds.push('listening')
-      if (nonTypeSlots >= 2) orderedKinds.push('tile_assembly')
-      if (nonTypeSlots >= 3 && hasMatchPairs) orderedKinds.push('match_pairs')
-      if (nonTypeSlots >= 4) orderedKinds.push('listening')
-    } else if (mode === 'lesson' && lessonStep === 3) {
-      if (nonTypeSlots >= 1) orderedKinds.push('tile_assembly')
-      if (nonTypeSlots >= 2) orderedKinds.push('listening')
-      if (nonTypeSlots >= 3) orderedKinds.push('tile_assembly')
-      if (nonTypeSlots >= 4) orderedKinds.push('multiple_choice')
-    } else {
-      if (nonTypeSlots >= 1) orderedKinds.push('multiple_choice')
-      if (nonTypeSlots >= 2) orderedKinds.push('listening')
-      if (nonTypeSlots >= 3 && hasMatchPairs) orderedKinds.push('match_pairs')
-      if (nonTypeSlots >= 4) orderedKinds.push('tile_assembly')
-    }
-
-    const fillerCycle: Array<'multiple_choice' | 'tile_assembly' | 'listening'> =
-      mode === 'lesson' && lessonStep === 2
-        ? ['listening', 'tile_assembly', 'multiple_choice', 'tile_assembly']
-        : mode === 'lesson' && lessonStep === 3
-          ? ['tile_assembly', 'listening', 'tile_assembly', 'multiple_choice']
-          : ['multiple_choice', 'tile_assembly', 'listening', 'tile_assembly']
-    let fillerIdx = 0
-    while (orderedKinds.length < nonTypeSlots) {
-      orderedKinds.push(fillerCycle[fillerIdx % fillerCycle.length])
-      fillerIdx += 1
-    }
-
-    // Prioritize hybridReview lexemes in middle slots so review words always appear
-    const reviewQueue = [...hybridReview]
-    let mcCount = 0
-    let tileCount = 0
-
-    for (let i = 0; i < orderedKinds.length; i += 1) {
-      const kind = orderedKinds[i]
-      if (kind === 'match_pairs') {
-        const pairPool = shuffleWithPrng(activePool, rng)
-        phaseBAndC.push(buildMatchPairsExercise(nextId('match'), pairPool, rng, language))
-        continue
-      }
-
-      // Introduce introLexemes early in recognition, weave reviewQueue in mid-slots
-      let lex: Lexeme
-      if (i === 0 && introLexemes.length > 0) {
-        lex = introLexemes[0]
-      } else if (reviewQueue.length > 0 && i >= (lessonStep === 3 ? 1 : 2)) {
-        lex = reviewQueue.shift() as Lexeme
-      } else {
-        lex = pickNextLexeme(shuffledTargets)
-      }
-
-      if (kind === 'multiple_choice') {
-        const dir: ExerciseDirection = mcCount % 2 === 0 ? 'sv_to_en' : 'en_to_sv'
-        mcCount += 1
-        phaseBAndC.push(
-          buildMultipleChoiceExercise(
-            nextId('mc'),
-            lex,
-            dir,
-            allLexemes,
-            svLookup,
-            rng,
-            language,
-          ),
-        )
-      } else if (kind === 'listening') {
-        const variant =
-          lessonStep === 2
-            ? i % 2 === 0
-              ? 'tile_assembly'
-              : 'multiple_choice'
-            : i % 2 === 1
-              ? 'tile_assembly'
-              : 'multiple_choice'
-        phaseBAndC.push(
-          buildListeningExercise(
-            nextId('listen'),
-            lex,
-            variant,
-            allLexemes,
-            svLookup,
-            rng,
-          ),
-        )
-      } else {
-        const dir: ExerciseDirection =
-          lessonStep === 3
-            ? 'en_to_sv'
-            : tileCount % 2 === 0
-              ? 'en_to_sv'
-              : 'sv_to_en'
-        tileCount += 1
-        phaseBAndC.push(
-          buildTileAssemblyExercise(
-            nextId('tile'),
-            lex,
-            dir,
-            allLexemes,
-            rng,
-            language,
-          ),
-        )
-      }
-    }
-  }
-
-  return [...session, ...phaseBAndC, ...phaseD]
+  // Weak Drill: tiles, listening and typing over the words that keep slipping.
+  return buildProfileExercises({
+    ...context,
+    slots: fitSlots(WEAK_DRILL_SLOTS, desiredTotal),
+  })
 }
 
 // ---------------------------------------------------------------------------
