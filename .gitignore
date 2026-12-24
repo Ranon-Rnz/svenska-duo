@@ -23,6 +23,7 @@ android/local.properties
 # Python Content Pipeline
 content-pipeline/.venv/
 scripts/content-pipeline/.venv/
+scripts/content-pipeline/.audio-tmp/
 __pycache__/
 *.pyc
 .pytest_cache/

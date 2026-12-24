@@ -37,10 +37,19 @@ def test_starter_bundle_validates_and_audio_jobs_cover_all_assets() -> None:
     bundle = CurriculumBundle.model_validate(raw)
     jobs = collect_audio_jobs(bundle)
 
-    assert len(bundle.lexemes) == 112
-    assert len(bundle.minimalPairs) == 12
-    # 112 lexemes + 224 chunks + 17 guidebook examples + 24 minimal pair audio files
-    assert len(jobs) == 377
+    examples = [
+        ex
+        for section in bundle.sections
+        for unit in section.units
+        for tip in unit.guidebook
+        for ex in tip.examples
+    ]
+    expected = {lex.audioFile for lex in bundle.lexemes}
+    expected |= {chunk.audioFile for lex in bundle.lexemes for chunk in lex.chunks}
+    expected |= {ex.audioFile for ex in examples}
+    expected |= {name for pair in bundle.minimalPairs for name in (pair.audioA, pair.audioB)}
+    assert {job.filename for job in jobs} == expected
+    assert len(jobs) == len(expected)
     assert any(j.voice == "sv-SE-SofieNeural" for j in jobs)
     assert any(j.voice == "sv-SE-MattiasNeural" for j in jobs)
 
