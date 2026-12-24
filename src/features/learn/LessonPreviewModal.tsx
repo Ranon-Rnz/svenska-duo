@@ -108,6 +108,8 @@ export function LessonPreviewModal({
         const currentStep = Math.min(totalSteps, stepsDone + 1)
         const isLockedPreview = exploreMode && node.status === 'locked'
         const practiceType = node.practiceType
+        // A0 trains sounds and has no typing.
+        const isSoundSection = node.id.startsWith('sec0-')
 
         const badgeLabel = isLockedPreview
           ? t('learn.lessonPreview.badgePreview')
@@ -247,7 +249,9 @@ export function LessonPreviewModal({
                     ? t('learn.lessonPreview.step1Focus')
                     : currentStep === 2
                       ? t('learn.lessonPreview.step2Focus')
-                      : t('learn.lessonPreview.step3Focus')}
+                      : isSoundSection
+                        ? t('learn.lessonPreview.step3FocusSounds')
+                        : t('learn.lessonPreview.step3Focus')}
                 </p>
               </div>
               <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
@@ -328,8 +332,16 @@ export function LessonPreviewModal({
                 <span>{t('learn.lessonPreview.mixListening')}</span>
               </div>
               <div className="flex items-center gap-2.5 text-sm font-bold">
-                <Keyboard className="h-4 w-4 shrink-0 text-duo-purple" aria-hidden="true" />
-                <span>{t('learn.lessonPreview.mixForced')}</span>
+                {isSoundSection ? (
+                  <Volume2 className="h-4 w-4 shrink-0 text-duo-purple" aria-hidden="true" />
+                ) : (
+                  <Keyboard className="h-4 w-4 shrink-0 text-duo-purple" aria-hidden="true" />
+                )}
+                <span>
+                  {isSoundSection
+                    ? t('learn.lessonPreview.mixSounds')
+                    : t('learn.lessonPreview.mixForced')}
+                </span>
               </div>
             </DuoCard>
           )}

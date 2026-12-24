@@ -38,6 +38,7 @@ import { DuoCard } from '../../ui/components/DuoCard'
 import { ProgressBar } from '../../ui/components/ProgressBar'
 import { SwedishFlagIcon } from '../../ui/components/SwedishFlagIcon'
 import { cn } from '../../ui/utils/cn'
+import { FeedbackCard } from '../feedback/FeedbackCard'
 
 export interface ProfilePageProps {
   stats: UserStats
@@ -815,6 +816,8 @@ export function ProfilePage({ stats }: ProfilePageProps) {
           </DuoButton>
         </div>
       </DuoCard>
+
+      <FeedbackCard />
     </div>
   )
 }

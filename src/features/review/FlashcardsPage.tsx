@@ -35,12 +35,14 @@ import {
 import type { FsrsRatingKey, Lexeme } from '../../core/types/domain'
 import { seedCurriculumIfNeeded } from '../../data/seed/seedData'
 import { useAppStore } from '../../data/stores/useAppStore'
+import type { FeedbackContext } from '../../data/feedback/feedbackService'
 import { DuoButton } from '../../ui/components/DuoButton'
 import { DuoCard } from '../../ui/components/DuoCard'
 import { ProgressBar } from '../../ui/components/ProgressBar'
 import { useBackButtonHandler } from '../../ui/hooks/useAndroidBackButton'
 import { useContentTranslation } from '../../ui/hooks/useContentTranslation'
 import { cn } from '../../ui/utils/cn'
+import { FeedbackFlagButton } from '../feedback/FeedbackFlagButton'
 
 type FlashcardMode = 'due' | 'weak' | 'ahead'
 
@@ -355,6 +357,14 @@ export function FlashcardsPage() {
     )
   }
 
+  const feedbackContext: FeedbackContext = {
+    screen: 'flashcards',
+    unitId: currentItem?.lexeme.unitId,
+    nodeId: nodeId ?? undefined,
+    lexemeId: currentItem?.lexeme.id,
+    taskText: currentItem ? `${currentItem.lexeme.sv} — ${currentItem.lexeme.en}` : undefined,
+  }
+
   return (
     <div
       className="flex min-h-dvh w-full flex-col bg-canvas-light text-[#3C3C3C] dark:bg-canvas-dark dark:text-white"
@@ -426,6 +436,7 @@ export function FlashcardsPage() {
               <VolumeX className="h-5 w-5" aria-hidden="true" />
             )}
           </button>
+          <FeedbackFlagButton context={feedbackContext} />
         </header>
 
         {/* Loading State */}

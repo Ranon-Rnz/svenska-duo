@@ -32,12 +32,14 @@ import {
 import { db } from '../../data/db'
 import { seedCurriculumIfNeeded } from '../../data/seed/seedData'
 import { useAppStore } from '../../data/stores/useAppStore'
+import type { FeedbackContext } from '../../data/feedback/feedbackService'
 import { DuoButton } from '../../ui/components/DuoButton'
 import { DuoCard } from '../../ui/components/DuoCard'
 import { ProgressBar } from '../../ui/components/ProgressBar'
 import { useBackButtonHandler } from '../../ui/hooks/useAndroidBackButton'
 import { useContentTranslation } from '../../ui/hooks/useContentTranslation'
 import { cn } from '../../ui/utils/cn'
+import { FeedbackFlagButton } from '../feedback/FeedbackFlagButton'
 
 interface RoundFeedback {
   correct: boolean
@@ -241,6 +243,14 @@ export function MinimalPairsPage() {
     )
   }
 
+  const feedbackContext: FeedbackContext = {
+    screen: 'minimal_pairs',
+    unitId: currentQuestion?.pair.unitId,
+    taskText: currentQuestion
+      ? `[${currentQuestion.pair.id}] ${currentQuestion.pair.wordA} / ${currentQuestion.pair.wordB} → ${currentQuestion.targetWord}`
+      : undefined,
+  }
+
   return (
     <div
       className="flex min-h-dvh w-full flex-col bg-canvas-light text-[#3C3C3C] dark:bg-canvas-dark dark:text-white"
@@ -282,6 +292,7 @@ export function MinimalPairsPage() {
                 )}
               </div>
             </div>
+            <FeedbackFlagButton context={feedbackContext} />
           </header>
         )}
 

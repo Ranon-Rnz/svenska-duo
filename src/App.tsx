@@ -6,6 +6,7 @@ import { lazy, Suspense, useEffect, useMemo } from 'react'
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { sfxService } from './core/audio/sfxService'
 import { db } from './data/db'
+import { useFeedbackFlush } from './features/feedback/useFeedbackFlush'
 import {
   DEFAULT_USER_STATS,
   seedCurriculumIfNeeded,
@@ -270,6 +271,7 @@ function AppRoutes() {
 
 export default function App() {
   useSyncDocumentTheme()
+  useFeedbackFlush()
 
   useEffect(() => {
     void seedCurriculumIfNeeded()

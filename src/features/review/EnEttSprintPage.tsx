@@ -38,11 +38,13 @@ import {
 import type { EnEttStats } from '../../core/types/domain'
 import { seedCurriculumIfNeeded } from '../../data/seed/seedData'
 import { useAppStore } from '../../data/stores/useAppStore'
+import type { FeedbackContext } from '../../data/feedback/feedbackService'
 import { DuoButton } from '../../ui/components/DuoButton'
 import { DuoCard } from '../../ui/components/DuoCard'
 import { useBackButtonHandler } from '../../ui/hooks/useAndroidBackButton'
 import { useContentTranslation } from '../../ui/hooks/useContentTranslation'
 import { cn } from '../../ui/utils/cn'
+import { FeedbackFlagButton } from '../feedback/FeedbackFlagButton'
 
 const SPRINT_DURATION_SECONDS = 60
 const EDGE_DEADZONE_PX = 24
@@ -87,6 +89,8 @@ export function EnEttSprintPage() {
   const [dragOffsetX, setDragOffsetX] = useState(0)
 
   const [exitConfirmOpen, setExitConfirmOpen] = useState(false)
+  const [feedbackOpen, setFeedbackOpen] = useState(false)
+  const paused = exitConfirmOpen || feedbackOpen
   const exitDialogRef = useRef<HTMLDialogElement>(null)
   const pressedOutsideRef = useRef(false)
   const completionSavedRef = useRef(false)
@@ -153,9 +157,9 @@ export function EnEttSprintPage() {
     }
   }, [startNewRound])
 
-  // 60s Countdown Timer — pauses cleanly while exitConfirmOpen is true
+  // 60s Countdown Timer — pauses cleanly while a dialog is open
   useEffect(() => {
-    if (loading || sessionDone || exitConfirmOpen || queue.length === 0) {
+    if (loading || sessionDone || paused || queue.length === 0) {
       return undefined
     }
     const interval = window.setInterval(() => {
@@ -167,7 +171,7 @@ export function EnEttSprintPage() {
       })
     }, 1000)
     return () => window.clearInterval(interval)
-  }, [exitConfirmOpen, loading, queue.length, sessionDone])
+  }, [paused, loading, queue.length, sessionDone])
 
   useEffect(() => {
     if (!loading && !sessionDone && queue.length > 0 && timeLeft === 0) {
@@ -179,14 +183,14 @@ export function EnEttSprintPage() {
 
   // Advance after brief feedback — pauses cleanly if exit dialog is open
   useEffect(() => {
-    if (!feedback || sessionDone || exitConfirmOpen) return undefined
+    if (!feedback || sessionDone || paused) return undefined
     const timer = window.setTimeout(() => {
       setFeedback(null)
       setDragOffsetX(0)
       setCurrentIndex((idx) => (idx + 1 < queue.length ? idx + 1 : 0))
     }, FEEDBACK_ADVANCE_MS)
     return () => window.clearTimeout(timer)
-  }, [exitConfirmOpen, feedback, queue.length, sessionDone])
+  }, [paused, feedback, queue.length, sessionDone])
 
   // Persist summary once session finishes
   useEffect(() => {
@@ -232,7 +236,7 @@ export function EnEttSprintPage() {
 
   // Optional bare-word audio reveal only when a bare MP3 (without en/ett) exists
   useEffect(() => {
-    if (!currentCard || !bareAudioFile || sessionDone || loading || exitConfirmOpen) {
+    if (!currentCard || !bareAudioFile || sessionDone || loading || paused) {
       return undefined
     }
     const timer = window.setTimeout(() => {
@@ -241,10 +245,10 @@ export function EnEttSprintPage() {
       })
     }, 90)
     return () => window.clearTimeout(timer)
-  }, [bareAudioFile, currentCard, exitConfirmOpen, loading, sessionDone])
+  }, [bareAudioFile, currentCard, paused, loading, sessionDone])
 
   const handleAnswer = (chosen: NounGender) => {
-    if (!currentCard || feedback || sessionDone || exitConfirmOpen || loading) {
+    if (!currentCard || feedback || sessionDone || paused || loading) {
       return
     }
     setDragOffsetX(0)
@@ -286,7 +290,7 @@ export function EnEttSprintPage() {
   }
 
   const handleCardPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (feedback || sessionDone || exitConfirmOpen || loading) return
+    if (feedback || sessionDone || paused || loading) return
     const viewportWidth = window.innerWidth || 390
     const nearEdge =
       e.clientX < EDGE_DEADZONE_PX ||
@@ -366,6 +370,14 @@ export function EnEttSprintPage() {
   const swipeHintSide =
     dragOffsetX <= -24 ? 'en' : dragOffsetX >= 24 ? 'ett' : null
 
+  const feedbackContext: FeedbackContext = {
+    screen: 'en_ett_sprint',
+    unitId: currentCard?.lexeme.unitId,
+    nodeId: nodeId ?? undefined,
+    lexemeId: currentCard?.lexeme.id,
+    taskText: currentCard ? currentCard.lexeme.sv : undefined,
+  }
+
   return (
     <div
       className="flex min-h-dvh w-full flex-col bg-canvas-light text-[#3C3C3C] dark:bg-canvas-dark dark:text-white"
@@ -377,7 +389,7 @@ export function EnEttSprintPage() {
     >
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col">
         {!sessionDone && (
-          <header className="relative z-10 mb-4 flex items-center justify-between gap-2.5">
+          <header className="relative z-10 mb-4 flex items-center justify-between gap-1.5">
             <button
               type="button"
               onClick={handleRequestExit}
@@ -387,7 +399,7 @@ export function EnEttSprintPage() {
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               <div
                 data-testid="sprint-timer"
                 role="timer"
@@ -423,7 +435,7 @@ export function EnEttSprintPage() {
               <button
                 type="button"
                 onClick={handleFinishEarly}
-                className="min-h-[44px] rounded-xl border-2 border-border-light bg-card-light px-3 text-xs font-extrabold text-duo-blue uppercase dark:border-border-dark dark:bg-card-dark"
+                className="min-h-[44px] rounded-xl border-2 border-border-light bg-card-light px-2 text-xs font-extrabold text-duo-blue uppercase dark:border-border-dark dark:bg-card-dark"
               >
                 {t('review.enEttSprint.finishEarly')}
               </button>
@@ -432,6 +444,7 @@ export function EnEttSprintPage() {
                 {correctCount}/{attemptsCount}
               </span>
             )}
+            <FeedbackFlagButton context={feedbackContext} onOpenChange={setFeedbackOpen} />
           </header>
         )}
 

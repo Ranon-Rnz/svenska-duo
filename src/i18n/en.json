@@ -72,7 +72,9 @@
       "startV2": "Launch V2 Trainer",
       "startFlashcards": "Launch FSRS Flashcards",
       "practiceAgain": "Practice Again",
-      "close": "Close"
+      "close": "Close",
+      "mixSounds": "Letters and sounds",
+      "step3FocusSounds": "Sounds and first phrases"
     },
     "guidebookModal": {
       "badge": "Unit {{order}} Grammar & Tips",
@@ -576,7 +578,32 @@
       "imperative": "Imperative",
       "neuter": "Ett-form",
       "pluralAdj": "Plural form"
-    }
+    },
+    "filterSheet": {
+      "open": "Filter and sort",
+      "openActive": "Filter and sort (active)",
+      "title": "Filter & sort",
+      "level": "Level",
+      "anyLevel": "All",
+      "category": "Category",
+      "categories": {
+        "all": "All",
+        "en": "en words",
+        "ett": "ett words",
+        "verb": "Verbs",
+        "other": "Other"
+      },
+      "sort": "Order",
+      "sorts": {
+        "course": "As in the course",
+        "alphabet": "A–Ö",
+        "weak": "Weak first",
+        "recent": "Recently practised"
+      },
+      "reset": "Reset",
+      "show": "Show {{count}}"
+    },
+    "showMore": "Show more ({{count}} left)"
   },
   "profile": {
     "title": "Learner Profile",
@@ -760,5 +787,36 @@
       "playNormal": "Play audio",
       "playSlow": "Play slowly"
     }
+  },
+  "feedback": {
+    "title": "Feedback",
+    "cardBody": "Found a mistake in Swedish or in the app? Tell us in a couple of words.",
+    "cardCta": "Write feedback",
+    "reportTask": "Report a problem with this task",
+    "categoryLabel": "What is it about?",
+    "categories": {
+      "swedish_error": "Swedish mistake",
+      "bug": "App bug",
+      "suggestion": "Suggestion"
+    },
+    "messageLabel": "Your message",
+    "placeholders": {
+      "swedish_error": "What is wrong and how should it be?",
+      "bug": "What did you do and what happened?",
+      "suggestion": "What would make the app better?"
+    },
+    "privacy": "Sent with your message: the app version, the interface language, the screen and task you report, and your account ID if you are signed in.",
+    "send": "Send",
+    "sending": "Sending...",
+    "result": {
+      "sent": "Thank you! Your feedback has been sent.",
+      "queued": "Could not send it right now. The feedback is saved on this device and will be sent automatically.",
+      "not_configured": "Sending is not set up in this version of the app. The feedback is saved on this device only and has not been sent.",
+      "queue_full": "Could not save the feedback: too many messages are waiting to be sent. Connect to the internet and try again."
+    },
+    "taskAttached": "The task on your screen will be attached"
+  },
+  "common": {
+    "close": "Close"
   }
 }

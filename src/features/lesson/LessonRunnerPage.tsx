@@ -47,11 +47,13 @@ import { V2_DRILLS } from '../../core/v2/v2Service'
 import { db } from '../../data/db'
 import { seedCurriculumIfNeeded } from '../../data/seed/seedData'
 import { useAppStore } from '../../data/stores/useAppStore'
+import type { FeedbackContext } from '../../data/feedback/feedbackService'
 import { DuoButton } from '../../ui/components/DuoButton'
 import { DuoCard } from '../../ui/components/DuoCard'
 import { useBackButtonHandler } from '../../ui/hooks/useAndroidBackButton'
 import { useContentTranslation } from '../../ui/hooks/useContentTranslation'
 import { cn } from '../../ui/utils/cn'
+import { FeedbackFlagButton } from '../feedback/FeedbackFlagButton'
 import { IntroExerciseCard } from './components/IntroExerciseCard'
 import { ListeningExercise } from './components/ListeningExercise'
 import { MatchPairsExercise } from './components/MatchPairsExercise'
@@ -701,6 +703,17 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
   const accuracyPercent =
     mainGradedCount > 0 ? Math.round((mainCorrectCount / mainGradedCount) * 100) : 100
 
+  const feedbackContext: FeedbackContext = {
+    screen: exerciseMode === 'weak_drill' ? 'weak_drill' : 'lesson',
+    sectionId: nodeSpec?.unitId.split('-')[0],
+    unitId: nodeSpec?.unitId,
+    nodeId: nodeSpec?.id,
+    lexemeId: currentItem?.lexemeId,
+    taskText: currentItem
+      ? `[${currentItem.kind}] ${currentItem.promptText} → ${currentItem.targetText}`
+      : undefined,
+  }
+
   return (
     <div
       className="flex min-h-dvh w-full flex-col bg-canvas-light text-[#3C3C3C] dark:bg-canvas-dark dark:text-white"
@@ -793,6 +806,7 @@ export function LessonRunnerPage({ mode }: LessonRunnerPageProps) {
                 )}
               </div>
             </div>
+            <FeedbackFlagButton context={feedbackContext} />
           </header>
         )}
 

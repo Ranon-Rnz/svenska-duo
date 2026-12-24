@@ -1,26 +1,33 @@
-import { ChevronDown, Search, Turtle, Volume2 } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { ChevronDown, Search, SlidersHorizontal, Turtle, Volume2 } from 'lucide-react'
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { audioService } from '../../core/audio/audioService'
 import { formatIntervalLabel, isCardDue } from '../../core/fsrs'
-import type {
-  FSRSCardRecord,
-  Lexeme,
-  WordMasteryBucket,
-} from '../../core/types/domain'
+import type { FSRSCardRecord, Lexeme } from '../../core/types/domain'
+import { MERGED_UNITS } from '../../data/curriculum/curriculumRegistry'
 import { DuoCard } from '../../ui/components/DuoCard'
 import { MasteryBar } from '../../ui/components/MasteryBar'
 import { useContentTranslation } from '../../ui/hooks/useContentTranslation'
 import { cn } from '../../ui/utils/cn'
+import { WordsFilterSheet } from './WordsFilterSheet'
+import {
+  DEFAULT_WORDS_FILTER,
+  buildCourseOrder,
+  isWordsFilterActive,
+  selectWords,
+  type WordStatusFilter,
+} from './wordsFilter'
 
 export interface WordsPageProps {
   lexemes: Lexeme[]
   cards: FSRSCardRecord[]
 }
 
-type FilterOption = 'all' | 'learning' | 'weak' | 'mastered'
+const COURSE_ORDER = buildCourseOrder(MERGED_UNITS)
+/** Cards rendered at once; more are added while scrolling. */
+const PAGE_SIZE = 40
 
-const FILTERS: { id: FilterOption; labelKey: string }[] = [
+const STATUS_FILTERS: { id: WordStatusFilter; labelKey: string }[] = [
   { id: 'all', labelKey: 'words.filterAll' },
   { id: 'learning', labelKey: 'words.filterLearning' },
   { id: 'weak', labelKey: 'words.filterWeak' },
@@ -52,7 +59,12 @@ export function WordsPage({ lexemes, cards }: WordsPageProps) {
   const { t } = useTranslation()
   const translate = useContentTranslation()
   const [query, setQuery] = useState('')
-  const [filter, setFilter] = useState<FilterOption>('all')
+  const [status, setStatus] = useState<WordStatusFilter>('all')
+  const [wordsFilter, setWordsFilter] = useState(DEFAULT_WORDS_FILTER)
+  const [filterSheetOpen, setFilterSheetOpen] = useState(false)
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
+  const loadMoreRef = useRef<HTMLButtonElement>(null)
+  const deferredQuery = useDeferredValue(query)
   const [playingKey, setPlayingKey] = useState<string | null>(null)
   const [expandedId, setExpandedId] = useState<string | null>(null)
 
@@ -64,42 +76,40 @@ export function WordsPage({ lexemes, cards }: WordsPageProps) {
     return map
   }, [cards])
 
-  const filteredLexemes = useMemo(() => {
-    const normalized = query.trim().toLowerCase()
-    return lexemes.filter((item) => {
-      const card = cardByLexemeId.get(item.id)
-      const bucket: WordMasteryBucket = card?.bucket ?? 'new'
+  const filteredLexemes = useMemo(
+    () =>
+      selectWords({
+        lexemes,
+        cardByLexemeId,
+        courseOrder: COURSE_ORDER,
+        status,
+        filter: wordsFilter,
+        query: deferredQuery,
+      }),
+    [lexemes, cardByLexemeId, status, wordsFilter, deferredQuery],
+  )
 
-      if (filter !== 'all' && bucket !== filter) {
-        return false
-      }
-      if (!normalized) return true
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE)
+  }, [status, wordsFilter, deferredQuery])
 
-      if (
-        item.sv.toLowerCase().includes(normalized) ||
-        item.en.toLowerCase().includes(normalized) ||
-        item.ru?.toLowerCase().includes(normalized)
-      ) {
-        return true
-      }
+  const hasMore = filteredLexemes.length > visibleCount
+  useEffect(() => {
+    const trigger = loadMoreRef.current
+    if (!hasMore || !trigger) return undefined
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisibleCount((count) => count + PAGE_SIZE)
+        }
+      },
+      { rootMargin: '600px' },
+    )
+    observer.observe(trigger)
+    return () => observer.disconnect()
+  }, [hasMore, visibleCount])
 
-      const infValues = Object.values(item.inflections)
-      if (
-        infValues.some(
-          (val) => typeof val === 'string' && val.toLowerCase().includes(normalized),
-        )
-      ) {
-        return true
-      }
-
-      return item.chunks.some(
-        (chunk) =>
-          chunk.sv.toLowerCase().includes(normalized) ||
-          chunk.en.toLowerCase().includes(normalized) ||
-          chunk.ru?.toLowerCase().includes(normalized),
-      )
-    })
-  }, [lexemes, cardByLexemeId, filter, query])
+  const filterActive = isWordsFilterActive(wordsFilter)
 
   const handlePlay = async (
     key: string,
@@ -125,32 +135,57 @@ export function WordsPage({ lexemes, cards }: WordsPageProps) {
         </p>
       </header>
 
-      {/* Search Bar */}
-      <div className="relative">
-        <Search
-          className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#777777] dark:text-[#AFAFAF]"
-          aria-hidden="true"
-        />
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={t('words.searchPlaceholder')}
-          aria-label={t('words.searchPlaceholder')}
-          className="min-h-[46px] w-full rounded-2xl border-2 border-border-light bg-card-light pr-4 pl-10 text-sm font-semibold text-[#3C3C3C] placeholder:text-[#8E8E8E] focus:border-duo-blue focus:outline-none dark:border-border-dark dark:bg-card-dark dark:text-white dark:placeholder:text-[#7E9099]"
-        />
+      {/* Search Bar & Filter */}
+      <div className="flex items-center gap-2.5">
+        <div className="relative min-w-0 flex-1">
+          <Search
+            className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#777777] dark:text-[#AFAFAF]"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t('words.searchPlaceholder')}
+            aria-label={t('words.searchPlaceholder')}
+            className="min-h-[46px] w-full rounded-2xl border-2 border-border-light bg-card-light pr-4 pl-10 text-sm font-semibold text-[#3C3C3C] placeholder:text-[#8E8E8E] focus:border-duo-blue focus:outline-none dark:border-border-dark dark:bg-card-dark dark:text-white dark:placeholder:text-[#7E9099]"
+          />
+        </div>
+        <button
+          type="button"
+          onClick={() => setFilterSheetOpen(true)}
+          aria-haspopup="dialog"
+          aria-label={
+            filterActive ? t('words.filterSheet.openActive') : t('words.filterSheet.open')
+          }
+          className={cn(
+            'relative flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-2xl border-2 transition-colors',
+            filterActive
+              ? 'border-duo-blue bg-duo-blue/15 text-duo-blue'
+              : 'border-border-light bg-card-light text-[#777777] dark:border-border-dark dark:bg-card-dark dark:text-[#AFAFAF]',
+          )}
+        >
+          <SlidersHorizontal className="h-5 w-5" aria-hidden="true" />
+          {filterActive && (
+            <span
+              data-testid="words-filter-dot"
+              className="absolute -top-1 -right-1 h-3 w-3 rounded-full border-2 border-canvas-light bg-duo-green dark:border-canvas-dark"
+              aria-hidden="true"
+            />
+          )}
+        </button>
       </div>
 
-      {/* Filter Pills */}
+      {/* Status Pills */}
       <div className="flex flex-wrap gap-2">
-        {FILTERS.map((item) => {
-          const active = filter === item.id
+        {STATUS_FILTERS.map((item) => {
+          const active = status === item.id
           return (
             <button
               key={item.id}
               type="button"
               onClick={() => {
-                setFilter(item.id)
+                setStatus(item.id)
               }}
               className={cn(
                 'min-h-[44px] rounded-xl border-2 px-3.5 text-xs font-extrabold tracking-wide uppercase select-none transition-colors',
@@ -172,7 +207,7 @@ export function WordsPage({ lexemes, cards }: WordsPageProps) {
         </DuoCard>
       ) : (
         <ul className="space-y-3">
-          {filteredLexemes.map((item) => {
+          {filteredLexemes.slice(0, visibleCount).map((item) => {
             const card = cardByLexemeId.get(item.id)
             const strengthPercent = card?.strengthPercent ?? 0
             const bucket = card?.bucket ?? 'new'
@@ -408,6 +443,24 @@ export function WordsPage({ lexemes, cards }: WordsPageProps) {
           })}
         </ul>
       )}
+      {hasMore && (
+        <button
+          ref={loadMoreRef}
+          type="button"
+          onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+          className="min-h-[44px] w-full text-sm font-extrabold text-duo-blue"
+        >
+          {t('words.showMore', { count: filteredLexemes.length - visibleCount })}
+        </button>
+      )}
+
+      <WordsFilterSheet
+        open={filterSheetOpen}
+        value={wordsFilter}
+        resultCount={filteredLexemes.length}
+        onChange={setWordsFilter}
+        onClose={() => setFilterSheetOpen(false)}
+      />
     </div>
   )
 }
