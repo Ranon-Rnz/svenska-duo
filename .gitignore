@@ -33,3 +33,9 @@ yarn-debug.log*
 pnpm-debug.log*
 .DS_Store
 Thumbs.db
+ 
+# Claude Code local files and worktrees 
+.claude/
+ 
+# Claude Code local files and worktrees 
+.claude/
