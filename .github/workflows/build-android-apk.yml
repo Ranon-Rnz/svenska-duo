@@ -52,6 +52,12 @@ jobs:
       - name: Install npm dependencies
         run: npm ci
 
+      - name: Type-check
+        run: npx tsc --noEmit
+
+      - name: Run unit tests
+        run: node --test tests/*.test.ts
+
       - name: Build web bundle
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
@@ -64,6 +70,21 @@ jobs:
             npx cap add android
           fi
           npx cap sync android
+
+      - name: Restore stable debug signing key (optional)
+        env:
+          DEBUG_KEYSTORE_B64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$DEBUG_KEYSTORE_B64" ]; then
+            mkdir -p "$HOME/.android"
+            printf '%s' "$DEBUG_KEYSTORE_B64" | base64 --decode --ignore-garbage > "$HOME/.android/debug.keystore"
+            chmod 600 "$HOME/.android/debug.keystore"
+            # Fail early when the secret is damaged instead of shipping a differently signed APK.
+            keytool -list -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey > /dev/null
+            echo "Stable debug keystore restored."
+          else
+            echo "ANDROID_DEBUG_KEYSTORE_B64 is not set; Gradle will generate a one-off debug key."
+          fi
 
       - name: Setup Gradle cache
         uses: gradle/actions/setup-gradle@v6
